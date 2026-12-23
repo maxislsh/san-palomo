@@ -1548,3 +1548,10 @@ world.js:01111/10000/10000/10000/10000/10000/01111	01111/10000/10000/01110/00001
 world.js:10001/10001/10001/11111/10001/10001/10001	10001/11001/10101/10101/10011/10001/10001
 world.js:11111/10001/10001/10001/10001/10001/10001	11110/10001/10001/11110/10000/10000/10000
 world.js:00111/01001/01001/01001/01001/01001/10001	10000/10000/10000/10000/10000/10000/11111
+На экран «Домой»	Add to Home Screen
+Игра откроется на весь экран, без строки адреса, и запустится даже без интернета.	The game opens full screen, with no address bar, and starts even without internet.
+Нажми «Поделиться» (квадрат со стрелкой) в Safari	Tap Share (the square with an arrow) in Safari
+Выбери «На экран „Домой“»	Choose “Add to Home Screen”
+Открывай игру с новой иконки	Open the game from the new icon
+Сначала скопировать сохранение	Copy your save first
+У иконки своё сохранение. Чтобы не потерять прогресс, скопируй код здесь и вставь его в настройках после первого запуска с иконки.	The icon keeps its own save. To carry your progress over, copy the code here and paste it in Settings after you first launch from the icon.

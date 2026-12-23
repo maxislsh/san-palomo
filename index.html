@@ -12,6 +12,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Extra+Condensed:wght@600;700;800&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="icon" href="icons/192.png">
+<meta name="apple-mobile-web-app-title" content="Сан-Паломо">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
 <canvas id="c" aria-label="Игровой мир"></canvas>
@@ -52,7 +57,7 @@
 
 <main id="start">
   <div class="t"><h1>Сан-<br>Паломо</h1><p>Город у моря, где любую машину можно одолжить. Макс Вега вернулся домой, а его улицу держит банда «Шакалы».</p>
-    <div class="go"><button id="bPlay" class="pri" disabled>Строю город…</button><button id="bNew" hidden>Начать заново</button><button id="bSet">Настройки</button><button id="bHelp">Управление</button><button id="bLang"></button></div></div>
+    <div class="go"><button id="bPlay" class="pri" disabled>Строю город…</button><button id="bNew" hidden>Начать заново</button><button id="bSet">Настройки</button><button id="bHelp">Управление</button><button id="bLang"></button><button id="bHome" hidden>На экран «Домой»</button></div></div>
 </main>
 <div id="fade"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
