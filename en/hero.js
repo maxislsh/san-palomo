@@ -16,7 +16,6 @@ const SK = {
   sho: ['Shooting', 'Tighter spread, faster fire, more damage', 'hits, hunting and the range', '#7cc7ff'],
   drv: ['Driving', 'More grip and speed, softer crashes', 'miles behind the wheel', '#ffc65c']
 };
-const HAIR = { wavy: 'Wavy', short: 'Short', buzz: 'Buzz cut', bald: 'Bald', tail: 'Ponytail', afro: 'Afro', mohawk: 'Mohawk', dread: 'Dreadlocks' };
 const HCOL = { '#4b3423': 'Brown', '#17110d': 'Black', '#d9b15e': 'Blond', '#a8451c': 'Ginger', '#b9b5ac': 'Gray', '#2fae5a': 'Green', '#ff5fa2': 'Pink', '#3a7bff': 'Blue' };
 const BEARD = { stub: 'Stubble', none: 'Clean-shaven', must: 'Mustache', goat: 'Goatee', full: 'Beard' };
 const TATTOO = { 0: ['No tattoos', 0], 1: ['Forearms: waves', 150], 2: ['Shoulders: pelican', 200], 3: ['Full sleeves', 400] };
@@ -64,14 +63,14 @@ function fitMenu(title, key, L, back, own) { // L: [код, имя, цена]
   [...$('ml').children].forEach((b, i) => { const l = L[i - pay.length]; if (l && String(l[0]) === String(sel)) b.classList.add('on'); }); HERO.view(['hs', 'hc', 'bd', 'hat', 'eye'].includes(key));
 }
 const owned = key => k => G.hero.own.includes(key + k), never = () => false, row = o => Object.entries(o).map(([k, v]) => [k, v[0], v[1]]);
-function menuBarber() { HERO.view(true); openMenu('Sharp Max', 'Same name as yours. Cuts fast, talks faster. Try it first, pay later.', [['Haircut', '$40', () => fitMenu('Haircut', 'hs', Object.entries(HAIR).map(([k, n]) => [k, n, 40]), menuBarber, never)], ['Hair color', '$30', () => fitMenu('Hair color', 'hc', Object.entries(HCOL).map(([k, n]) => [k, n, 30]), menuBarber, never)], ['Beard and mustache', '$20', () => fitMenu('Beard and mustache', 'bd', Object.entries(BEARD).map(([k, n]) => [k, n, 20]), menuBarber, never)], ['Tattoos', 'from $150', () => { fitMenu('Tattoos', 'tt', row(TATTOO), menuBarber, owned('tt')); $('mp').hidden = false; $('mp').textContent = 'They show with short sleeves.'; }]]); HERO.view(true); }
-const outfits = all => HOF.filter(o => ['runner', 'avia', 'gala', 'mash', 'santa', 'medic', 'fireman', 'cop1'].includes(o[0]) ? player.outfits.includes(o[0]) : all || player.outfits.includes(o[0])).map(([k, t, p]) => [k, t, p]);
+function menuBarber() { HERO.view(true); openMenu('Sharp Max', 'Same name as yours. Cuts fast, talks faster. Try it first, pay later.', [['Haircut', '$40', () => fitMenu('Haircut', 'hs', Object.entries(CHAR.hair()).map(([k, n]) => [k, n, 40]), menuBarber, never)], ['Hair color', '$30', () => fitMenu('Hair color', 'hc', Object.entries(HCOL).map(([k, n]) => [k, n, 30]), menuBarber, never)], ...(CHAR.f() ? [] : [['Beard and mustache', '$20', () => fitMenu('Beard and mustache', 'bd', Object.entries(BEARD).map(([k, n]) => [k, n, 20]), menuBarber, never)]]), ['Tattoos', 'from $150', () => { fitMenu('Tattoos', 'tt', row(TATTOO), menuBarber, owned('tt')); $('mp').hidden = false; $('mp').textContent = 'They show with short sleeves.'; }]]); HERO.view(true); }
+const outfits = all => HOF.filter(o => ['runner', 'avia', 'gala', 'mash', 'santa', 'medic', 'fireman', 'cop1', 'roba', 'jailer'].includes(o[0]) ? player.outfits.includes(o[0]) : all || player.outfits.includes(o[0])).map(([k, t, p]) => [k, t, p]);
 function menuClothes() { const t = G.shopT || 'Fancy Crab', b = () => { G.shopT = t; menuClothes(); }; openMenu(t, 'Trying on is free.', [['Clothes', '', () => fitMenu('Clothes', 'look', outfits(true), b, k => player.outfits.includes(k))], ['Hats', '', () => fitMenu('Hats', 'hat', row(HEAD), b, owned('hat'))], ['Glasses', '', () => fitMenu('Glasses', 'eye', row(EYEW), b, owned('eye'))]]); HERO.view(); }
 function menuWardrobe() { openMenu('Wardrobe', '', [['Clothes', '', () => fitMenu('Wardrobe: clothes', 'look', outfits(), menuWardrobe, k => player.outfits.includes(k))], ['Hats', '', () => fitMenu('Wardrobe: hats', 'hat', row(HEAD).filter(l => !l[2] || owned('hat')(l[0])), menuWardrobe, owned('hat'))], ['Glasses', '', () => fitMenu('Wardrobe: glasses', 'eye', row(EYEW).filter(l => !l[2] || owned('eye')(l[0])), menuWardrobe, owned('eye'))]]); HERO.view(); }
 
 /* ---------- окно героя ---------- */
 function skillRows() { const d = document.createElement('div'); d.className = 'skl'; const R = [...Object.entries(SK).map(([k, v]) => [v[0], G.hero.sk[k], v[1], 'Grows with: ' + v[2], v[3]]), ['Respect', HERO.res(), `Crew size: up to ${HERO.slots()}. The fourth joins at 45, the fifth at 80`, 'Grows with: missions, districts and gang bosses', '#c9a2ff']]; for (const [n, v, a, b, c] of R) { const e = document.createElement('section'); e.innerHTML = `<b>${n}</b><em>${Math.floor(v)}</em><i><u style="width:${v}%;background:${c}"></u></i><p>${a}</p><small>${b}</small>`; d.append(e); } return d; }
-const menuHero = back => openMenu('Max Vega', '', [skillRows(), ...(back ? [['Back', '', back]] : [])]);
+const menuHero = back => openMenu('Max Vega', '', [skillRows(), ['Looks and name', '', () => CHAR.open(), !!player.car], ...(back ? [['Back', '', back]] : [])]);
 
 /* ---------- качалка ---------- */
 const GYM = { left() { if (G.hero.day !== G.day) { G.hero.day = G.day; G.hero.n = 0; } return SETS - G.hero.n; } };

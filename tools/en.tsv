@@ -3247,3 +3247,197 @@ ${0} в час	${0} an hour
 Погода: молнии над городом. Электричество бесплатное, но сразу всё.	Weather: lightning over the city. Free electricity, but all at once.
 Погода: туман. Если вы видите эту вывеску, вы уже приехали.	Weather: fog. If you can see this sign, you have already arrived.
 Погода: туман такой, что пеликаны ходят с фонариком.	Weather: fog so thick the pelicans carry torches.
+Обычное	Average
+Стройное	Slim
+Спортивное	Athletic
+Крупное	Large
+Первый	First
+Второй	Second
+Третий	Third
+Четвёртый	Fourth
+Пятый	Fifth
+Шестой	Sixth
+Зачёс	Swept back
+Чёлка	Fringe
+Длинные	Long
+Коса	Braid
+Каре	Bob
+Короткое каре	Short bob
+Артём	Adam
+Денис	Denis
+Тимур	Tim
+Стас	Stan
+Марк	Mark
+Илья	Eli
+Диего	Diego
+Кира	Kira
+Алиса	Alice
+Мила	Mila
+Ева	Eva
+Карина	Karina
+Лея	Leah
+Марта	Martha
+Яна	Yana
+Вега	Vega
+Макса	Max
+Максу	Max
+: назад	: back
+: дальше	: next
+Имя	Name
+Случайный персонаж	Random character
+Создай персонажа	Create your character
+Внешность и имя	Looks and name
+Пол	Sex
+Мужской	Male
+Женский	Female
+Лицо	Face
+Возраст	Age
+Молодой	Young
+Зрелый	Mature
+Кожа	Skin
+Глаза	Eyes
+Голубые	Blue
+Карие	Brown
+Волосы	Hair colour
+Телосложение	Build
+Худи	Hoodie
+Начать игру	Start the game
+Отменить	Cancel
+Теперь тебя зовут {0} {1}	You are {0} {1} now
+Старик Хрящ	Old Gristle
+Сержант Степаныч	Sergeant Stepanych
+Бык	Bull
+Тюремная роба	Prison overalls
+Форма охранника	Guard uniform
+Подкоп	Tunnel
+Через стену	Over the wall
+В форме охранника	In a guard uniform
+Договорились	Made a deal
+ТЮРЬМА «ПЕЛИКАНЬЯ СКАЛА»	PELICAN ROCK PRISON
+«Сижу тут с тех пор, как город был деревней. Отсюда уходят четырьмя дорогами».	"I've been here since the city was a village. There are four roads out."
+вырыто {0}%	{0}% dug
+ложка есть	you have a spoon
+нужна ложка	you need a spoon
+Подкоп: за плакатом в твоей камере стена мягкая	Tunnel: the wall behind the poster in your cell is soft
+ночью	at night
+Стена: с ящиков на сарай, с сарая на стену. Берегись прожекторов	Wall: from the crates to the shed, from the shed to the wall. Mind the searchlights
+форма на тебе	you're wearing the uniform
+работа {0} из 2	work {0} of 2
+Форма: поработай в прачечной дважды, там сушится чужая	Uniform: work in the laundry twice, somebody's uniform is drying there
+Степаныч у ворот: он честный, но недорогой	Stepanych at the gate: he's honest, but not expensive
+Спасибо, дед	Thanks, old man
+Койка	Bunk
+День прошёл не зря, можно спать.	The day wasn't wasted, time to sleep.
+Начальник требует, чтобы днём ты был занят: прачечная, турник или драка.	The warden wants you busy during the day: laundry, barbell or a fight.
+Спать до утра	Sleep until morning
+−1 день	−1 day
+сначала дело	do something first
+Проснуться среди ночи	Wake up in the middle of the night
+Ночь. Прожекторы шарят по двору	Night. Searchlights are sweeping the yard
+Ещё посижу	I'll sit a while
+Повар Лаврентий	Lavrenty the cook
+«Сегодня каша. Вчера была каша. Завтра сюрприз: каша».	"Porridge today. Porridge yesterday. Tomorrow is a surprise: porridge."
+Каша: здоровье	Porridge: health
+Каша держит форму тарелки. Ты тоже держишься	The porridge keeps the shape of the plate. You're holding up too
+Лишняя ложка	A spare spoon
+Ложка спрятана в рукав. Загляни за плакат в своей камере	The spoon is up your sleeve. Look behind the poster in your cell
+Я не голоден	I'm not hungry
+«Я человек строгий. Но у меня трое детей и лодка».	"I'm a strict man. But I have three kids and a boat."
+Приоткрыть калитку	Open the gate a crack
+Спросить про лодку	Ask about the boat
+«Называется „Пенсия“. Течёт»	"She's called Pension. She leaks"
+Хорошего дежурства	Have a quiet shift
+Тюрьма «Пеликанья скала»	Pelican Rock Prison
+Начальник не удивлён: сюда иногда просятся сами. Говорят, за тишиной.	The warden isn't surprised: some people ask to come in. For the quiet, they say.
+Сдаться добровольно	Turn yourself in
+2 дня	2 days
+Способы побега	Ways to escape
+{0} из 4	{0} of 4
+Лучше на волю	Better to stay free
+Суд Сан-Паломо	San Palomo Court
+Судья: «Опять Вега. Я уже выучил вашу фамилию по буквам»	Judge: "Vega again. I can spell your name by heart now"
+Судья: «Прокурор просит строго. Прокурор всегда просит строго»	Judge: "The prosecutor asks for a strict sentence. He always does"
+Судья: «У вас есть выбор. У меня обед»	Judge: "You have a choice. I have lunch"
+Внести залог	Pay bail
+Денег не хватает. Судья вздыхает.	Not enough money. The judge sighs.
+Залог внесён. Судья просит больше не заходить	Bail paid. The judge asks you not to drop by again
+Отсидеть: «Пеликанья скала»	Serve time: Pelican Rock
+{0} дн.	{0} days
+Общественные работы	Community service
+красить забор	paint a fence
+Восемь часов красил забор. Забор доволен	Eight hours of painting a fence. The fence is pleased
+Молча уйти через туалет	Slip out through the bathroom
+Корпус Б	Block B
+ДО КОНЦА СРОКА ОСТАЛОСЬ: МНОГО	TIME LEFT TO SERVE: PLENTY
+МЫ ЛЮБИМ КАШУ	WE LOVE PORRIDGE
+ЛОС-ОЛЬМОС	LOS OLMOS
+Поговорить с Хрящом	Talk to Gristle
+Работать в прачечной	Work in the laundry
+На сегодня хватит. Можно спать	Enough for today. You can sleep
+Стащить форму охранника	Swipe the guard uniform
+Сидит как влитая. Иди к воротам, не беги и не подходи к охране близко	Fits like a glove. Head for the gate, don't run and keep away from the guards
+Копать за плакатом	Dig behind the poster
+Пеликанья скала	Pelican Rock
+Срок: {0} дн.	Sentence: {0} days
+Отбывай дни или ищи способ сбежать. Старик Хрящ в камере напротив знает все	Serve your days or find a way out. Old Gristle in the opposite cell knows everything
+Поймали!	Caught!
+Карцер и лишний день. Осталось: {0}	Solitary and an extra day. Left: {0}
+Войти в корпус	Enter the block
+Козырнуть и пройти в калитку	Salute and walk out of the gate
+Бык отдыхает	Bull is resting
+Вызвать Быка на бой	Challenge Bull to a fight
+Штанга подождёт до завтра	The barbell can wait until tomorrow
+Жать штангу	Bench press
+День закрыт, можно спать	The day is done, you can sleep
+Займись делом или ищи выход	Do something useful or look for a way out
+Срок: {0} дн. {1}	Sentence: {0} days. {1}
+Тревога	Alarm
+Прожектор нашёл тебя	A searchlight found you
+Охранник узнал свою форму	A guard recognised his own uniform
+Охрана заметила	The guards noticed you
+Стой! А... свой. Смена закончилась?	Stop! Oh... one of ours. Shift over?
+Закончилась. И не начиналась.	It's over. It never started.
+Вот это я понимаю, философ. Проходи.	Now that's philosophy. Go on through.
+Подъём! Каша зовёт	Wake up! Porridge is calling
+Сосед храпел гимн города. Дважды	Your neighbour snored the city anthem. Twice
+Ночью кто-то копал. Говорят, крот	Someone was digging last night. A mole, they say
+Срок вышел!	Your time is up!
+Возьми грязную робу: {0} из 3	Take the dirty overalls: {0} of 3
+Беру	Taking
+Отнеси к машине	Carry them to the machine
+Загружаю	Loading
+На верёвке сохнет чужая форма. Чья бы это?	Somebody's uniform is drying on the line. Whose could it be?
+Чисто. За работу дали $25	All clean. You earned $25 for the work
+Жми кнопку действия, когда шкала зелёная	Press the action button when the bar is green
+Жми E, когда шкала зелёная	Press E when the bar is green
+Повтор {0} из 8	Rep {0} of 8
+Весь двор считал вслух. Сила растёт	The whole yard counted out loud. You're getting stronger
+Штанга сегодня сильнее	The barbell was stronger today
+Новенький? Ну давай, покажи бокс!	New here? Come on, show me some boxing!
+Побей Быка на кулаках	Beat Bull with your fists
+Уважаю! Держи, мне она для каши мала.	Respect! Take this, it's too small for my porridge.
+Бык подарил ложку. Загляни за плакат в своей камере	Bull gave you a spoon. Look behind the poster in your cell
+Двор скинулся на приз: $150	The yard chipped in for a prize: $150
+Ничего, завтра приходи. Кашу ешь!	Never mind, come back tomorrow. Eat your porridge!
+Копай, пока охранник далеко. Когда шаги близко, отойди от плаката	Dig while the guard is far away. When the steps get close, move away from the poster
+Стой у плаката, чтобы копать. Слушай шаги	Stand by the poster to dig. Listen for steps
+Охранник увидел дыру за плакатом	A guard saw the hole behind the poster
+Шаги рядом!	Steps nearby!
+Стена поддалась!	The wall gave way!
+Свобода	Freedom
+Отсидел {0} дн. и вышел честно	Served {0} days and walked out fair and square
+Марко: «Ты вышел! Я соскучился. И кончились фильтры»	Marko: "You're out! I missed you. And we're out of filters"
+На воле!	Free!
+Марко оставил машину. Беги к ней	Marko left a car. Run to it
+Сирена! Уходи от погони	Sirens! Lose the police
+Уезжай подальше от тюрьмы	Drive away from the prison
+Побег удался	Escape complete
+Осталось способов сбежать: {0}. Роба теперь в шкафу	Ways left to escape: {0}. The overalls are in your wardrobe now
+Ты сбежал всеми способами. Начальник тюрьмы пишет о тебе книгу	You've escaped every way there is. The warden is writing a book about you
+Тюрьма	Prison
+Жим	Press
+выйди из машины	get out of the car
+Честный срок	Fair and square
+Отсидеть и выйти через ворота	Serve your time and walk out of the gate
+Четыре дороги	Four roads
+Сбежать из тюрьмы всеми способами	Escape from prison in every possible way

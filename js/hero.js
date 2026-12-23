@@ -16,7 +16,6 @@ const SK = {
   sho: ['Стрельба', 'Пули кучнее, огонь быстрее, урон выше', 'попадания, охота и тир', '#7cc7ff'],
   drv: ['Вождение', 'Машина цепче и резвее, аварии мягче', 'километры за рулём', '#ffc65c']
 };
-const HAIR = { wavy: 'Волнистая', short: 'Короткая', buzz: 'Под машинку', bald: 'Налысо', tail: 'Хвост', afro: 'Афро', mohawk: 'Ирокез', dread: 'Дреды' };
 const HCOL = { '#4b3423': 'Русые', '#17110d': 'Чёрные', '#d9b15e': 'Светлые', '#a8451c': 'Рыжие', '#b9b5ac': 'Седые', '#2fae5a': 'Зелёные', '#ff5fa2': 'Розовые', '#3a7bff': 'Синие' };
 const BEARD = { stub: 'Щетина', none: 'Гладко', must: 'Усы', goat: 'Эспаньолка', full: 'Борода' };
 const TATTOO = { 0: ['Без татуировок', 0], 1: ['Предплечья: волны', 150], 2: ['Плечи: пеликан', 200], 3: ['Рукава целиком', 400] };
@@ -64,14 +63,14 @@ function fitMenu(title, key, L, back, own) { // L: [код, имя, цена]
   [...$('ml').children].forEach((b, i) => { const l = L[i - pay.length]; if (l && String(l[0]) === String(sel)) b.classList.add('on'); }); HERO.view(['hs', 'hc', 'bd', 'hat', 'eye'].includes(key));
 }
 const owned = key => k => G.hero.own.includes(key + k), never = () => false, row = o => Object.entries(o).map(([k, v]) => [k, v[0], v[1]]);
-function menuBarber() { HERO.view(true); openMenu('Острый Макс', 'Однофамилец. Стрижёт быстро, говорит ещё быстрее. Сначала примерь, потом плати.', [['Причёска', '$40', () => fitMenu('Причёска', 'hs', Object.entries(HAIR).map(([k, n]) => [k, n, 40]), menuBarber, never)], ['Цвет волос', '$30', () => fitMenu('Цвет волос', 'hc', Object.entries(HCOL).map(([k, n]) => [k, n, 30]), menuBarber, never)], ['Борода и усы', '$20', () => fitMenu('Борода и усы', 'bd', Object.entries(BEARD).map(([k, n]) => [k, n, 20]), menuBarber, never)], ['Татуировки', 'от $150', () => { fitMenu('Татуировки', 'tt', row(TATTOO), menuBarber, owned('tt')); $('mp').hidden = false; $('mp').textContent = 'Видны в одежде с коротким рукавом.'; }]]); HERO.view(true); }
-const outfits = all => HOF.filter(o => ['runner', 'avia', 'gala', 'mash', 'santa', 'medic', 'fireman', 'cop1'].includes(o[0]) ? player.outfits.includes(o[0]) : all || player.outfits.includes(o[0])).map(([k, t, p]) => [k, t, p]);
+function menuBarber() { HERO.view(true); openMenu('Острый Макс', 'Однофамилец. Стрижёт быстро, говорит ещё быстрее. Сначала примерь, потом плати.', [['Причёска', '$40', () => fitMenu('Причёска', 'hs', Object.entries(CHAR.hair()).map(([k, n]) => [k, n, 40]), menuBarber, never)], ['Цвет волос', '$30', () => fitMenu('Цвет волос', 'hc', Object.entries(HCOL).map(([k, n]) => [k, n, 30]), menuBarber, never)], ...(CHAR.f() ? [] : [['Борода и усы', '$20', () => fitMenu('Борода и усы', 'bd', Object.entries(BEARD).map(([k, n]) => [k, n, 20]), menuBarber, never)]]), ['Татуировки', 'от $150', () => { fitMenu('Татуировки', 'tt', row(TATTOO), menuBarber, owned('tt')); $('mp').hidden = false; $('mp').textContent = 'Видны в одежде с коротким рукавом.'; }]]); HERO.view(true); }
+const outfits = all => HOF.filter(o => ['runner', 'avia', 'gala', 'mash', 'santa', 'medic', 'fireman', 'cop1', 'roba', 'jailer'].includes(o[0]) ? player.outfits.includes(o[0]) : all || player.outfits.includes(o[0])).map(([k, t, p]) => [k, t, p]);
 function menuClothes() { const t = G.shopT || 'Модный Краб', b = () => { G.shopT = t; menuClothes(); }; openMenu(t, 'Примерка бесплатно.', [['Одежда', '', () => fitMenu('Одежда', 'look', outfits(true), b, k => player.outfits.includes(k))], ['Головные уборы', '', () => fitMenu('Головные уборы', 'hat', row(HEAD), b, owned('hat'))], ['Очки', '', () => fitMenu('Очки', 'eye', row(EYEW), b, owned('eye'))]]); HERO.view(); }
 function menuWardrobe() { openMenu('Шкаф', '', [['Одежда', '', () => fitMenu('Шкаф: одежда', 'look', outfits(), menuWardrobe, k => player.outfits.includes(k))], ['Головные уборы', '', () => fitMenu('Шкаф: головные уборы', 'hat', row(HEAD).filter(l => !l[2] || owned('hat')(l[0])), menuWardrobe, owned('hat'))], ['Очки', '', () => fitMenu('Шкаф: очки', 'eye', row(EYEW).filter(l => !l[2] || owned('eye')(l[0])), menuWardrobe, owned('eye'))]]); HERO.view(); }
 
 /* ---------- окно героя ---------- */
 function skillRows() { const d = document.createElement('div'); d.className = 'skl'; const R = [...Object.entries(SK).map(([k, v]) => [v[0], G.hero.sk[k], v[1], 'Растёт: ' + v[2], v[3]]), ['Авторитет', HERO.res(), `Бойцов в команде: до ${HERO.slots()}. Четвёртый с 45, пятый с 80`, 'Растёт: задания, районы и главари банд', '#c9a2ff']]; for (const [n, v, a, b, c] of R) { const e = document.createElement('section'); e.innerHTML = `<b>${n}</b><em>${Math.floor(v)}</em><i><u style="width:${v}%;background:${c}"></u></i><p>${a}</p><small>${b}</small>`; d.append(e); } return d; }
-const menuHero = back => openMenu('Макс Вега', '', [skillRows(), ...(back ? [['Назад', '', back]] : [])]);
+const menuHero = back => openMenu('Макс Вега', '', [skillRows(), ['Внешность и имя', '', () => CHAR.open(), !!player.car], ...(back ? [['Назад', '', back]] : [])]);
 
 /* ---------- качалка ---------- */
 const GYM = { left() { if (G.hero.day !== G.day) { G.hero.day = G.day; G.hero.n = 0; } return SETS - G.hero.n; } };
