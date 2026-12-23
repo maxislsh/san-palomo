@@ -1826,3 +1826,87 @@ world.js:00111/01001/01001/01001/01001/01001/10001	10000/10000/10000/10000/10000
 Эффекты: свечение, лучи, тени в углах	Effects: glow, sun rays, corner shadows
 лёгкие	light
 полные	full
+Бунгало у моря	Seaside Bungalow
+Деревянный дом прямо на песке. За окном прибой.	A wooden house right on the sand. Surf outside the window.
+Шале «Белый хребет»	White Ridge Chalet
+Тёплый сруб у подножия канатки. До лыж два шага.	A warm log house at the foot of the lift. Two steps from the skis.
+Пентхаус в Даунтауне	Downtown Penthouse
+Последний этаж небоскрёба. Весь город лежит под ногами.	The top floor of a skyscraper. The whole city lies at your feet.
+Дом бывшего врага: бассейн, колонны и вид на весь залив.	Your old enemy's house: a pool, columns and a view of the whole bay.
+Бетон и дуб	Concrete and oak
+Морская соль	Sea salt
+Горный сруб	Mountain logs
+Белый мрамор	White marble
+Закат	Sunset
+Джунгли	Jungle
+Кровать	Bed
+Раскладушка	Camp bed
+Дубовая кровать	Oak bed
+Королевская ракушка	Royal seashell
+Диван	Sofa
+Диван с историей	Sofa with a past
+Велюровый угловой	Velour corner sofa
+Кожаный «Капитан»	Leather Captain
+Музыка и телевизор	Music and TV
+Телевизор с усами	TV with rabbit ears
+Плазма с приставкой	Flat screen and console
+Стена звука	Wall of sound
+Кухня	Kitchen
+Плитка и мини-холодильник	Hot plate and mini fridge
+Кухня «Модерн»	Modern kitchen
+Кухня шеф-повара	Chef's kitchen
+Для души	For fun
+Силовой тренажёр	Weight bench
+Автомат «Пеликан-83»	Pelican-83 arcade
+Аквариум с твоим уловом	Aquarium with your catch
+Уют	Decor
+Пальмы и плетёный ковёр	Palms and a wicker rug
+Картины и торшеры	Paintings and floor lamps
+Неон и фламинго	Neon and flamingos
+Обставить дом	Furnish the house
+Приготовить еду	Cook a meal
+Ты сыт	You're full
+Яичница по-паломски. Здоровье восстановлено.	Eggs, Palomo style. Health restored.
+Тако с собой к себе. Здоровье восстановлено.	Tacos to go, to your own table. Health restored.
+Марко такое не приготовит. Здоровье восстановлено.	Marko can't cook like this. Health restored.
+Включить музыку	Turn on music
+Музыка выключена	Music off
+Отдохнуть	Relax
+В аквариуме видов рыбы: {0} из {1}. Лови новых	Kinds of fish in the aquarium: {0} of {1}. Go catch more
+Рыба пока из магазина. Поймай свою	Store-bought fish for now. Catch your own
+Автомат просит монетку. Монетка будет завтра	The machine wants a coin. You'll have one tomorrow
+На сегодня хватит. Мышцы гудят	That's enough for today. Muscles are humming
+Сила +3. Завтра можно ещё	Strength +3. More tomorrow
+Новый рекорд в «Пеликане»! Марко проспорил тебе ${0}	New Pelican record! Marko lost a ${0} bet to you
+Выспался. Уют {0}% дал столько же брони	Slept well. {0}% comfort gave you as much armor
+Выспался. Сохранено	Slept well. Saved
+День {0}. Уют {1}%: чем он выше, тем больше брони после сна.	Day {0}. Comfort {1}%: the higher it is, the more armor you get after sleep.
+Пригнать машину к дому	Bring a car to the house
+бесплатно	free
+Какую пригнать?	Which one?
+Будет стоять у входа.	It will wait by the door.
+Марко: «Стоит у дома, ключи внутри»	Marko: "It's by the house, keys inside"
+ Внутри пусто: мебель выберешь сам.	 It's empty inside: you pick the furniture.
+Купить дом	Buy the house
+Новый дом	New home
+Уют {0}%. Мебель можно менять, купленное остаётся твоим.	Comfort {0}%. You can swap furniture, and what you buy stays yours.
+пусто	empty
+Стены и пол	Walls and floor
+Готово	Done
+Нажми на вариант, чтобы примерить.	Tap an option to try it.
+твоё	yours
+Дом на продажу	House for sale
+Войти: {0}	Enter: {0}
+Купить дом: {0}	Buy house: {0}
+ПЕНТХАУС	PENTHOUSE
+ШАЛЕ	CHALET
+БУНГАЛО	BUNGALOW
+Дома	Houses
+Свой угол	A place of my own
+Купить первый дом	Buy your first house
+Дизайнер	Designer
+Довести уют в одном доме до 90%	Bring one house to 90% comfort
+Четыре ключа	Four keys
+Купить все дома	Buy every house
+Денег хватает на свой дом. Ищи зелёные домики со знаком $ на карте	You have enough for your own house. Look for green houses with a $ on the map
+{0} за ${1}	{0} for ${1}
