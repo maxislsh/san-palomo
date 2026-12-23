@@ -114,3 +114,6 @@ TAC оборачивает Ped.combat: укрытия за стенами и м�
 
 ## js/bounty.js: доска розыска
 WANTED: восемь дел, HUNTK: виды погонь (chase, crowd, prof, boat, sniper, lair), LAIR: три логова банд (комнаты lair_*). WANT.tough делает врага, который сдаётся раненым. Счёт в G.ev.wt, награда: наряд bount. Тесты bo.js id | menu | rnd вид, q1.js 1|3|4.
+
+## js/dive.js: подводный мир
+Отдельный кусок моря (DV) на высоте IY+70. DIVE.enter/leave ставит псевдокомнату IN.cur = dive, поэтому город на паузе; player.update, updateCam и IN.sky подменяются, пока DIVE.on. Дно считает DIVE.floor, камни и стены лежат сферами в DIVE.B. DJOB: три дела капитана Нерпы, DIVE.kraken: бой со спрутом. Прогресс в G.ev.dv. Место входа: PIER_ у южного пирса. Тесты dv.js out|look|sub, dq.js 0|1|2, ds.js.
