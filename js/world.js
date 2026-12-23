@@ -385,7 +385,25 @@ const PG = {
   cont() { const g = bx3(2.5, 2.6, 6.1), p = [{ g, c: col('#fff'), m: mx(0, 1.3, 0) }]; for (let z = -2.8; z < 3; z += .55) for (const s of [-1, 1]) p.push({ g: bx3(.08, 2.3, .22), c: col('#d8d8d8'), m: mx(s * 1.27, 1.3, z) }); return mergeGeo(p); }
 };
 const IM = {}, _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = V3(0, 0, 0), _s = V3(1, 1, 1);
-function setProp(p) { _e.set(p.fall, p.r, 0, 'YXZ'); if (p.fall) { _e.set(0, 0, 0); _q.setFromAxisAngle(_v.set(Math.cos(p.fd), 0, -Math.sin(p.fd)), p.fall); _q.multiply(new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), p.r)); } else _q.setFromEuler(_e); p.im.setMatrixAt(p.k, _m.compose(_v.set(p.x, p.y, p.z), _q, _s.setScalar(p.s))); p.im.instanceMatrix.needsUpdate = true; }
+function setProp(p) { _e.set(p.fall, p.r, 0, 'YXZ'); if (p.fall) { _e.set(0, 0, 0); _q.setFromAxisAngle(_v.set(Math.cos(p.fd), 0, -Math.sin(p.fd)), p.fall); _q.multiply(new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), p.r)); } else _q.setFromEuler(_e); _m.compose(_v.set(p.x, p.y, p.z), _q, _s.setScalar(p.s)); if (p.im.thin) { _m.toArray(p.im.thin.A, p.k * 16); THIN.dirty = true; } else { p.im.setMatrixAt(p.k, _m); p.im.instanceMatrix.needsUpdate = true; } }
+/* прореживание: видеокарте отдаём только предметы в кадре и рядом с камерой (от тех, что рядом, нужны тени) */
+const THIN = {
+  L: null, dirty: true, f: new THREE.Frustum(), m: new THREE.Matrix4(), old: new THREE.Matrix4(), far: 0, vis: '',
+  init() { this.L = Object.values(IM); for (const m of this.L) { const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const b = g.boundingSphere, n = m.count, A = m.instanceMatrix.array.slice(); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.thin = { A, n, C: m.instanceColor && m.instanceColor.array.slice(), r: b.center.length() + b.radius }; } },
+  update(cam, far) {
+    if (!this.L) this.init(); cam.updateMatrixWorld(); this.m.multiplyMatrices(cam.projectionMatrix, _m.copy(cam.matrixWorld).invert()); let vis = ''; for (const m of this.L) vis += m.visible ? 1 : 0; if (!this.dirty && far === this.far && vis === this.vis && this.m.equals(this.old)) return;
+    this.dirty = false; this.far = far; this.vis = vis; this.old.copy(this.m); const P = this.f.setFromProjectionMatrix(this.m).planes, cx = cam.position.x, cz = cam.position.z;
+    for (const m of this.L) {
+      if (!m.visible) continue; const { A, n, C, r } = m.thin, B = m.instanceMatrix.array, lim = Math.min(far * 1.05, Math.max(110, r * 230)) ** 2; let k = 0;
+      for (let i = 0, o = 0; i < n; i++, o += 16) {
+        const x = A[o + 12], y = A[o + 13], z = A[o + 14], d = (x - cx) ** 2 + (z - cz) ** 2; if (d > lim) continue;
+        if (d > 5600) { const R_ = r * Math.hypot(A[o], A[o + 1], A[o + 2]); let out = false; for (let q = 0; q < 4; q++) { const p = P[q], v = p.normal; if (v.x * x + v.y * y + v.z * z + p.constant < -R_) { out = true; break; } } if (out) continue; }
+        const w = k * 16; for (let j = 0; j < 16; j++) B[w + j] = A[o + j]; if (C) { const c = m.instanceColor.array; c[k * 3] = C[i * 3]; c[k * 3 + 1] = C[i * 3 + 1]; c[k * 3 + 2] = C[i * 3 + 2]; } k++;
+      }
+      m.count = k; m.instanceMatrix.updateRange.count = k * 16; m.instanceMatrix.needsUpdate = true; if (C) m.instanceColor.needsUpdate = true;
+    }
+  }
+};
 const KNOCK = { lamp: .3, tlight: .3, hydrant: .4, bin: .4, bench: .7, umbrella: .4, cactus: .4 }; const propGrid = new Map();
 // твёрдые предметы: [радиус, высота]; деревья и камни машина не сносит никогда, столбы — только с разгона
 const TRUNK = { palm: [.3, 8], tree: [.32, 5], pine: [.3, 7], rock: [.95, 1], cactus: [.32, 3], lamp: [.16, 7], tlight: [.16, 5.6], hydrant: [.22, .85], bin: [.35, 1], bench: [.3, .9], umbrella: [.09, 2.4] }, trunkGrid = new Map(), HARD = { palm: 1, tree: 1, pine: 1, rock: 1 };
