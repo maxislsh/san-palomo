@@ -2122,3 +2122,77 @@ world.js:00111/01001/01001/01001/01001/01001/10001	10000/10000/10000/10000/10000
 Круг закончен. Можно выйти или прокатиться ещё, это бесплатно	That was a full turn. Get off or go round again for free
 Выйти из кабинки	Leave the cabin
 Сначала спустись с колеса.	Get off the wheel first.
+Кафе «Жирный Пеликан»	The Fat Pelican Diner
+Мастерская «Вега Моторс»	Vega Motors Workshop
+день	daytime
+Новые машинки	New washers
+порошок со складов	detergent from the warehouses
+Пена пошла	Plenty of foam
+Ремонт номеров	Room renovation
+чистое бельё со склада	clean linen from the warehouse
+Подушки взбиты	Pillows fluffed
+ночь	night
+Свет и звук	Lights and sound
+колонки и лимонад из порта	speakers and lemonade from the port
+Басы на месте	The bass is in place
+полотенца от прачки	towels from the laundry
+Полотенца хрустят	Crisp, clean towels
+Большая кухня	Bigger kitchen
+рыба от причала	fish from the pier
+Рыба ещё удивлена	The fish still looks surprised
+Подъёмник и инструмент	Car lift and tools
+запчасти из порта	spare parts from the port
+Марко счастлив	Marco is happy
+{0}: снова открыто	{0}: open again
+{0}: товар закончился, доход упал. Закажи или привези сам	{0}: out of stock, income is down. Order more or bring it yourself
+{0}: касса полная, забери деньги	{0}: the till is full, collect the money
+Деньги копятся в кассе. Забирай сам или найми управляющего	Money builds up in the till. Collect it yourself or hire a manager
+Закрыто после налёта, откроется через {0} ч.	Closed after the raid, opens in {0} h.
+Доход около ${0} в час, людно: {1}. Товара {2}%.	Earns about ${0} an hour, busy: {1}. Stock {2}%.
+ Деньги приносит управляющий.	 The manager brings you the money.
+ В кассе ${0} из {1}.	 In the till: ${0} of {1}.
+Забрать кассу	Empty the till
+Заказать товар	Order stock
+склад полный	stock is full
+Привезти самому: {0}	Bring it yourself: {0}
+Больше дохода с каждого гостя.	More income from every customer.
+Реклама и вывеска	Ads and a sign
+Больше гостей, а у входа горит вывеска.	More customers, and a lit sign by the door.
+Твои люди у дверей. Налёты реже, и часть отобьют без тебя.	Your people at the door. Raids are rarer, and some get beaten without you.
+Управляющий работает	Manager is working
+берёт 15%	takes 15%
+Нанять управляющего	Hire a manager
+Переночевать	Stay the night
+сохранение	save game
+Проложить маршрут	Set a route
+Мой бизнес	My business
+Заработано всего: ${0}	Total earned: ${0}
+Пока ничего своего. Заведения на продажу отмечены на карте зелёным значком.	Nothing of your own yet. Places for sale have a green icon on the map.
+налёт!	raid!
+закрыто	closed
+нет товара	out of stock
+${0} в час	${0} an hour
+касса ${0}	till ${0}
+{0}: {1} идут за твоей кассой! Метка на карте	{0}: {1} are coming for your till! Marked on the map
+{0}: охрана отбила налёт сама	{0}: the guards beat the raid on their own
+{0}: кассу вынесли, заведение закрыто на 6 часов	{0}: the till was robbed, closed for 6 hours
+Поставка: 	Delivery: 
+Фургон ждёт: {0}	The van is waiting: {0}
+Доберись до фургона с товаром и сядь за руль	Get to the van with the goods and take the wheel
+Довези товар: {0}	Deliver the goods: {0}
+{0} хотят твой груз! Уходи или отстреливайся	{0} want your cargo! Outrun them or shoot back
+Склад полный, +${0}	Stock is full, +${0}
+Налёт: 	Raid: 
+Волна {0} из 2	Wave {0} of 2
+Касса наша!	That till is ours!
+Закрываемся на учёт!	Closing for inventory!
+Вега, пора делиться!	Vega, time to share!
+Отбей налёт	Beat back the raid
+Кассу вынесли	The till was robbed
+Ты бросил заведение	You abandoned your place
+купить на карте	buy on the map
+Не на того напали	Wrong guy to rob
+Отбить налёт на свой бизнес	Beat back a raid on your business
+{0}: налёт на кассу!	{0}: the till is being raided!
+{0}: твоё, около ${1} в час	{0}: yours, about ${1} an hour
+Приносит около ${0} каждый игровой час, а с улучшениями вдвое больше.	Earns about ${0} every game hour, and twice as much with upgrades.
