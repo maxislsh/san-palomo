@@ -8,7 +8,7 @@ Object.assign(LOOKS, {
   bomber: { skin: '#e9b793', shirt: '#2f8a4a', pants: '#23232a', shoe: '#f2f2ee', sole: 1, sleeve: 1, hood: '#e8b83c', chain: 1, wide: 1, hair: '#4b3423', eye: '#3f7fb8', wavy: 1, stubble: 1 },
   bare: { skin: '#e9b793', shirt: '#e9b793', pants: '#4a5f82', shoe: '#e9e4d8', tank: 1, shorts: 1, hair: '#4b3423', eye: '#3f7fb8', wavy: 1, stubble: 1 }
 });
-HOF.push(['bare', 'Без рубашки', 0], ['work', 'Комбинезон механика', 250], ['camo', 'Камуфляж охотника', 450], ['winter', 'Тёплый жилет', 500], ['leather', 'Кожаная куртка', 900], ['bomber', 'Бомбер «Кулаков»', 1200]);
+HOF.push(['bare', 'Без рубашки', 0], ['work', 'Комбинезон механика', 250], ['camo', 'Камуфляж охотника', 450], ['winter', 'Тёплый жилет', 500], ['leather', 'Кожаная куртка', 900], ['bomber', 'Бомбер «Кулаков»', 1200], ['avia', 'Лётная куртка отца', 0]);
 
 const SK = {
   str: ['Сила', 'Удар сильнее, плечи шире', 'драки, штанга и груша', '#ff6f4e'],
@@ -65,7 +65,7 @@ function fitMenu(title, key, L, back, own) { // L: [код, имя, цена]
 }
 const owned = key => k => G.hero.own.includes(key + k), never = () => false, row = o => Object.entries(o).map(([k, v]) => [k, v[0], v[1]]);
 function menuBarber() { HERO.view(true); openMenu('Острый Макс', 'Однофамилец. Стрижёт быстро, говорит ещё быстрее. Сначала примерь, потом плати.', [['Причёска', '$40', () => fitMenu('Причёска', 'hs', Object.entries(HAIR).map(([k, n]) => [k, n, 40]), menuBarber, never)], ['Цвет волос', '$30', () => fitMenu('Цвет волос', 'hc', Object.entries(HCOL).map(([k, n]) => [k, n, 30]), menuBarber, never)], ['Борода и усы', '$20', () => fitMenu('Борода и усы', 'bd', Object.entries(BEARD).map(([k, n]) => [k, n, 20]), menuBarber, never)], ['Татуировки', 'от $150', () => { fitMenu('Татуировки', 'tt', row(TATTOO), menuBarber, owned('tt')); $('mp').hidden = false; $('mp').textContent = 'Видны в одежде с коротким рукавом.'; }]]); HERO.view(true); }
-const outfits = all => HOF.filter(o => o[0] === 'runner' ? player.outfits.includes('runner') : all || player.outfits.includes(o[0])).map(([k, t, p]) => [k, t, p]);
+const outfits = all => HOF.filter(o => ['runner', 'avia'].includes(o[0]) ? player.outfits.includes(o[0]) : all || player.outfits.includes(o[0])).map(([k, t, p]) => [k, t, p]);
 function menuClothes() { const t = G.shopT || 'Модный Краб', b = () => { G.shopT = t; menuClothes(); }; openMenu(t, 'Примерка бесплатно.', [['Одежда', '', () => fitMenu('Одежда', 'look', outfits(true), b, k => player.outfits.includes(k))], ['Головные уборы', '', () => fitMenu('Головные уборы', 'hat', row(HEAD), b, owned('hat'))], ['Очки', '', () => fitMenu('Очки', 'eye', row(EYEW), b, owned('eye'))]]); HERO.view(); }
 function menuWardrobe() { openMenu('Шкаф', '', [['Одежда', '', () => fitMenu('Шкаф: одежда', 'look', outfits(), menuWardrobe, k => player.outfits.includes(k))], ['Головные уборы', '', () => fitMenu('Шкаф: головные уборы', 'hat', row(HEAD).filter(l => !l[2] || owned('hat')(l[0])), menuWardrobe, owned('hat'))], ['Очки', '', () => fitMenu('Шкаф: очки', 'eye', row(EYEW).filter(l => !l[2] || owned('eye')(l[0])), menuWardrobe, owned('eye'))]]); HERO.view(); }
 
