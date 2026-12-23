@@ -9,7 +9,7 @@ Object.assign(SAY, {
   fanlate: ['Thanks for the mayor! It\'s easier to breathe.', 'Vega for mayor! Any Vega!']
 });
 const CROWD = { t: 0, D: null, fanT: 20,
-  k() { const h = G.hour, r = WX.rain > .5 ? .6 : 1; return r * (h < 5 ? .35 : h < 7 ? .6 : h < 10 ? 1.25 : h < 12 ? 1 : h < 14 ? 1.2 : h < 17 ? 1 : h < 21.5 ? 1.25 : h < 23 ? .9 : .5); },
+  k() { const h = G.hour, r = (WX.rain > .5 ? .6 : 1) * WTH.crowd(); return r * (h < 5 ? .35 : h < 7 ? .6 : h < 10 ? 1.25 : h < 12 ? 1 : h < 14 ? 1.2 : h < 17 ? 1 : h < 21.5 ? 1.25 : h < 23 ? .9 : .5); },
   cars() { const h = G.hour; return h < 5 ? .4 : h < 7 ? .7 : h < 10 || h >= 16.5 && h < 19.5 ? 1.2 : h > 22.5 ? .6 : 1; },
   M: {}, item(p, k) { const g = this.M[k] || (this.M[k] = { case: () => mergeGeo([{ g: bx3(.1, .3, .42), c: col('#4a3322'), m: mx(0, -.2, 0) }, { g: bx3(.03, .04, .14), c: BLACK, m: mx(0, -.03, 0) }]), cup: () => mergeGeo([{ g: cyl(.045, .035, .13, 9), c: WHITE, m: mx(0, 0, .05) }, { g: cyl(.048, .048, .02, 9), c: col('#5a3a22'), m: mx(0, .07, .05) }]), bag: () => mergeGeo([{ g: bx3(.12, .34, .28), c: col('#e8b83c'), m: mx(0, -.24, 0) }, { g: bx3(.02, .1, .16), c: col('#8a5a30'), m: mx(0, -.04, 0) }]), flow: () => mergeGeo([{ g: cyl(.02, .05, .3, 7), c: col('#e8dcc0'), m: mx(0, .02, .06) }, ...[[0, 0], [.06, .03], [-.05, .04], [.02, -.06], [-.03, -.05]].map(([x, z], i) => ({ g: ico(.05, 0), c: col(['#e2466a', '#ff9ab0', '#ffd35a', '#e2466a', '#ffffff'][i]), m: mx(x, .22, .06 + z) }))]) }[k]()); const m = new THREE.Mesh(g, MATS.plain); p.hand.add(m); p.item = m; },
   // новый прохожий сразу куда-то идёт

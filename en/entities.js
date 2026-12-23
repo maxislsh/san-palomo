@@ -60,7 +60,7 @@ class Car {
   sync(dt) {
     const s = this.s, r = this.root; r.position.set(this.x, this.y + this.kerb, this.z); r.rotation.set(0, 0, 0); r.rotation.order = 'YXZ'; r.rotation.y = this.h; r.rotation.x = this.ptch; r.rotation.z = this.roll; this.sus = damp(this.sus, 0, 7, dt); const lf = this.thr * .025, a = s.bike ? -this.steer * clamp(this.speed / 14, 0, 1) * .62 : clamp(this.yaw * this.speed * .0045, -.09, .09); this.body.rotation.z = damp(this.body.rotation.z, a, 8, dt); this.body.rotation.x = damp(this.body.rotation.x, -lf + (this.hopX || 0), 8, dt); this.body.position.y = this.sus - (this.low || 0); if (this.whl || this.pz || this.pv > .01) STUNT.pose(this); if (this.hopX) this.hopX *= 1 - Math.min(1, dt * 3);
     this.spin += (this.vfNow || 0) * dt / this.s.bike ? (this.vfNow || 0) * dt / .36 : (this.vfNow || 0) * dt / .36; for (const w of this.wheels) { w.rotation.x = this.spin; if (w.userData.f) w.rotation.y = this.steer * .5; }
-    this.lights.visible = this.near && W.night > .25 && this.hp > 0 && (this.ai || this === player.car); if (this.bar) { const on = this.bar.visible = !!this.siren && this.hp > 0; if (on) { const q = Math.floor(G.time * 7) % 2; this.bar.children[q].visible = true; this.bar.children[1 - q].visible = false; } }
+    this.lights.visible = this.near && (W.night > .25 || WTH.dim > .4) && this.hp > 0 && (this.ai || this === player.car); if (this.bar) { const on = this.bar.visible = !!this.siren && this.hp > 0; if (on) { const q = Math.floor(G.time * 7) % 2; this.bar.children[q].visible = true; this.bar.children[1 - q].visible = false; } }
   }
   circles() { const o = this.s.bike ? [.5, -.5] : [this.s.L / 2 - this.s.w, 0, -this.s.L / 2 + this.s.w], S = Math.sin(this.h), C = Math.cos(this.h); return o.map(q => [this.x + S * q, this.z + C * q, q]); }
   push(nx, nz, pen, q, rest = 1.35, other = 0) { // упор в препятствие с нормалью n
@@ -223,6 +223,7 @@ const gridOk = (i, j) => i >= 0 && j >= 0 && i < NI && j < NJ || i >= -10 && i <
 function nextTurn(a) { const di = a.to[0] - a.from[0], dj = a.to[1] - a.from[1], O = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([x, y]) => { const i = a.to[0] + x, j = a.to[1] + y; return !(x === -di && y === -dj) && gridOk(i, j); }); const st = O.find(o => o[0] === di && o[1] === dj); const o = st && chance(.55) ? st : pick(O); a.next = [a.to[0] + o[0], a.to[1] + o[1]]; }
 const LANE = 2.7;
 function drive(c, tx, tz, v, dt) { // руль на точку, газ на скорость
+  if (c.trip || c.ai?.k === 'city' || c.ai?.k === 'traffic') v *= WTH.drv;
   const e = angDiff(c.h, Math.atan2(tx - c.x, tz - c.z)); c.st = clamp(e * 2.4, -1, 1); const f = c.vf; c.thr = clamp((v - f) * .5, -1, 1); c.hb = false; if (f < -.5 && v > 0) c.st *= -1; return e;
 }
 // точка впереди на отрезке A→B: машины держатся улицы и не режут углы через дома

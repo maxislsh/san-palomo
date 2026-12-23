@@ -87,3 +87,6 @@ CROWD — толпа по времени суток (портфели, кофе,
 
 ## js/play.js: казино, клуб «Дуплет», баскетбол
 `PLAY.open(...)` открывает широкое окно с холстом. `menuSlots` (отдача около 90%), `menuRoulette`, `menuBlackjack`, `menuBilliard(соперник)`, `menuTennis(соперник)` (сцена `ttScene` рисуется в самом 3D-зале), `HOOPS` = 10 бросков на площадке `BSK`. Файл грузится последним: `main.js` ждёт `PLAYEND`. Тест `pl.js rooms|out|slots|rul|bj|bil|tt|bask|ph`.
+
+## js/weather.js: стихия
+`WTH`: фронт `k` (clear, rain, storm, fog), вид зависит от места (`face`: city, sea, desert, snow). `WTH.set(вид, секунды)`. Молния `strike`, отключение света `blk`, холод `freeze`, волны `wave` + шейдер моря, радуга. Дождь по-прежнему в `WX`. Тесты `wt.js storm|fog|sand|bliz|sea|dark`, `wt2.js`.

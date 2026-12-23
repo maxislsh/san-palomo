@@ -33,7 +33,7 @@ function boatMesh(type, color) {
 }
 
 /* ---------- физика ---------- */
-const swell = (x, z) => .07 * Math.sin(x * .13 + G.time * 1.1) + .06 * Math.sin(z * .17 - G.time * 1.3) + (WX.rain || 0) * .12 * Math.sin((x + z) * .11 + G.time * 1.9);
+const swell = (x, z) => .07 * Math.sin(x * .13 + G.time * 1.1) + .06 * Math.sin(z * .17 - G.time * 1.3) + (WX.rain || 0) * .12 * Math.sin((x + z) * .11 + G.time * 1.9) + WTH.wave(x, z);
 const deepAt = (x, z) => terrainH(x, z) < SEA - .55, atSea = () => { const p = player.pos(); return !!player.car?.s.boat && terrainH(p.x, p.z) < SEA - .3 || player.mode === 'swim'; };
 class Boat extends Car {
   constructor(...a) { super(...a); this.y = SEA; this.kerb = 0; this.sync(0); }
@@ -54,7 +54,7 @@ class Boat extends Car {
     if (this.hp < s.hp * .4 && this.near && this.y > SEA - 1) { if (chance(dt * 14)) FX.smoke(this.x - S2 * s.L * .4, this.y + 1, this.z - C2 * s.L * .4, 1, dead ? .12 : .35); if (this.hp < s.hp * .18 && this.hp > 0) { FX.fire(this.x - S2 * s.L * .4, this.y + .9, this.z - C2 * s.L * .4, chance(dt * 30) ? 1 : 0, .6); this.burn = (this.burn || 0) + dt; if (this === player.car) toastOnce('burn', 'Катер горит! Прыгай за борт'); if (this.burn > 6) this.explode(); } }
     if (dead) { this.wreck = (this.wreck || 0) + dt; this.y -= dt * .35; this.grounded = true; this.roll = damp(this.roll, .5, .3, dt); if (this.wreck < 6 && chance(dt * 16)) FX.fire(this.x, SEA + .6, this.z, 1, .9); if (this.wreck > 14) return this.remove(); } WAKE.track(this, vf); this.sync(dt);
   }
-  sync(dt) { const r = this.root, q = this.grounded && this.hp > 0 ? 1 : 0, b = swell(this.x, this.z) * q; this.sus = damp(this.sus, 0, 5, dt); r.rotation.order = 'YXZ'; r.position.set(this.x, this.y + b + this.sus * .6, this.z); r.rotation.set(this.ptch + q * Math.sin(G.time * 1.4 + this.z * .2) * .018 - (this.speed > 14 ? q * Math.sin(G.time * 9 + this.x) * .012 : 0), this.h, this.roll + q * Math.sin(G.time * 1.1 + this.x * .2) * .03); this.lights.visible = this.near && W.night > .25 && this.hp > 0 && (!!this.ai || this === player.car); if (this.bar) { const on = this.bar.visible = !!this.siren && this.hp > 0; if (on) { const k = Math.floor(G.time * 7) % 2; this.bar.children[k].visible = true; this.bar.children[1 - k].visible = false; } } }
+  sync(dt) { const r = this.root, q = this.grounded && this.hp > 0 ? 1 : 0, b = swell(this.x, this.z) * q; this.sus = damp(this.sus, 0, 5, dt); r.rotation.order = 'YXZ'; r.position.set(this.x, this.y + b + this.sus * .6, this.z); const gw = q * WTH.gale; r.rotation.set(this.ptch - (gw > .05 ? (swell(this.x + Math.sin(this.h) * 2, this.z + Math.cos(this.h) * 2) - b) * .5 : 0) + q * Math.sin(G.time * 1.4 + this.z * .2) * .018 - (this.speed > 14 ? q * Math.sin(G.time * 9 + this.x) * .012 : 0), this.h, this.roll + q * Math.sin(G.time * 1.1 + this.x * .2) * .03); this.lights.visible = this.near && (W.night > .25 || WTH.dim > .4) && this.hp > 0 && (!!this.ai || this === player.car); if (this.bar) { const on = this.bar.visible = !!this.siren && this.hp > 0; if (on) { const k = Math.floor(G.time * 7) % 2; this.bar.children[k].visible = true; this.bar.children[1 - k].visible = false; } } }
 }
 function rampAt(x, z, y) { let h = -99; for (const r of W.ramps) { const dx = x - r.x, dz = z - r.z, f = dx * r.s + dz * r.c, l = dx * r.c - dz * r.s; if (Math.abs(l) < r.w / 2 && f > -r.l / 2 && f < r.l / 2) { const t = (r.y ?? 0) + r.h * (f / r.l + .5); if (y > t - 1.6 && t > h) h = t; } } return h; }
 

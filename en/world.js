@@ -453,7 +453,7 @@ function buildSky() {
     float H(vec2 p){return ns(p*.16+t*.25)+ns(p*.42-t*.4)*.5+ns(p*1.1+t*.7)*.22;}
     void main(){vec3 V=cameraPosition-w;float D=length(V);V/=D;float a=clamp(60./D,.05,1.);vec2 e=vec2(.6,0.);float b=H(w.xz);vec3 N=normalize(vec3((b-H(w.xz+e.xy))*a,1.,(b-H(w.xz+e.yx))*a));
     vec2 hu=(w.xz-hb.xy)/hb.zw;float dp=(hu.x<0.||hu.y<0.||hu.x>1.||hu.y>1.)?9.:-1.3-(texture2D(hm,hu).r*15.-12.);float sl=1.-smoothstep(0.,3.6,dp);float f=pow(1.-max(dot(N,V),0.),4.);vec3 deep=mix(vec3(.05,.36,.45),vec3(.02,.05,.12),n)*mix(vec3(1.),hor*1.3,.35);vec3 c=mix(deep,mix(hor,top,.35),f*.8+.1);
-    c=mix(c,mix(vec3(.16,.62,.62),vec3(.03,.1,.17),n)*mix(vec3(1.),hor*1.25,.4),sl*.6*(1.-f*.7));vec3 R=reflect(-V,N);c+=sc*pow(max(dot(R,sd),0.),70.)*.9;c+=smoothstep(1.32,1.5,b)*.22*(1.-n*.7)*a;vec3 Ns=normalize(N+vec3(ns(w.xz*3.1+t*1.3)-.5,0.,ns(w.xz*3.4-t*1.1)-.5)*.22);c+=sc*pow(max(dot(reflect(-V,Ns),sd),0.),420.)*1.6*(1.-n*.5);float fw=sin(dp*3.4+t*.9+ns(w.xz*.22)*5.)*.5+.5,fm=smoothstep(.72,1.,fw)*smoothstep(1.5,.2,dp)+smoothstep(.42,.05,dp+ns(w.xz*.8+t*.3)*.3);fm*=step(dp,1.6)*(.55+.45*ns(w.xz*2.3+t*.2));c=mix(c,vec3(1.)*(1.-n*.62)*mix(vec3(1.),hor,.25),clamp(fm,0.,1.)*.75);c=mix(c,hor,smoothstep(120.,fogF*1.6,D));gl_FragColor=vec4(c,mix(mix(.9,.58,sl*(1.-f)),1.,smoothstep(10.,90.,D)));}` })); sea.position.y = SEA; scene.add(sea);
+    c=mix(c,mix(vec3(.16,.62,.62),vec3(.03,.1,.17),n)*mix(vec3(1.),hor*1.25,.4),sl*.6*(1.-f*.7));vec3 R=reflect(-V,N);c+=sc*pow(max(dot(R,sd),0.),70.)*.9;c+=smoothstep(1.32,1.5,b)*.22*(1.-n*.7)*a;vec3 Ns=normalize(N+vec3(ns(w.xz*3.1+t*1.3)-.5,0.,ns(w.xz*3.4-t*1.1)-.5)*.22);c+=sc*pow(max(dot(reflect(-V,Ns),sd),0.),420.)*1.6*(1.-n*.5);float fw=sin(dp*3.4+t*.9+ns(w.xz*.22)*5.)*.5+.5,fm=smoothstep(.72,1.,fw)*smoothstep(1.5,.2,dp)+smoothstep(.42,.05,dp+ns(w.xz*.8+t*.3)*.3);fm*=step(dp,1.6)*(.55+.45*ns(w.xz*2.3+t*.2));c=mix(c,vec3(1.)*(1.-n*.62)*mix(vec3(1.),hor,.25),clamp(fm,0.,1.)*.75);c=mix(c,hor,smoothstep(min(120.,fogF*.19),fogF*mix(1.,1.6,step(200.,fogF)),D));gl_FragColor=vec4(c,mix(mix(.9,.58,sl*(1.-f)),1.,smoothstep(10.,90.,D)));}` })); sea.position.y = SEA; scene.add(sea);
 }
 function setSky(h, px, pz, time) {
   let k = 0; while (SKY[k + 1][0] < h) k++; const a = SKY[k], b = SKY[k + 1], t = (h - a[0]) / (b[0] - a[0]), u = sky.material.uniforms;
@@ -470,7 +470,7 @@ const TL = { t: 0, state(ax) { const c = this.t % 20; return ax === 0 ? c < 8 ? 
 // всё, что целиком дальше тумана, не рисуем
 function cullFar(x, z) { const f = scene.fog.far * 1.12; for (const r of REGM) r.m.visible = Math.hypot(Math.max(r.x0 - x, x - r.x1, 0), Math.max(r.z0 - z, z - r.z1, 0)) < f; }
 let cullT = 0; function updateWorld(dt, time) {
-  TREE.t.value = time;
+  TREE.t.value += dt * (1 + TREE.gust * 1.1); TREE.g.value = 1 + TREE.gust * 2.2;
   cullT -= dt; if (cullT < 0) { cullT = .4; cullFar(cam.position.x, cam.position.z); }
   TL.t += dt; W.tl.forEach((m, k) => m.material.color.copy(TLC[TL.state(k)]));
   W.ferris.children[0].rotation.z = time * .1; W.cabs.forEach((c, k) => { const a = time * .1 + k / 12 * TAU; c.position.set(Math.cos(a) * 15, Math.sin(a) * 15, 0); });

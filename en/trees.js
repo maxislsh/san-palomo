@@ -1,7 +1,7 @@
 'use strict';
 /* Деревья: стволы с корой и листва карточками из data/leaf.webp, качаются на ветру */
 const TREE = {
-  T: { palm: 1, tree: 1, pine: 1, spine: 1, giant: 1, fern: 1 }, t: { value: 0 }, G: {},
+  T: { palm: 1, tree: 1, pine: 1, spine: 1, giant: 1, fern: 1 }, t: { value: 0 }, g: { value: 1 }, gust: 0, G: {},
   // области атласа: [u0, v0, u1, v1]
   A: { palm: [.004, .52, .985, .98], leaf: [.03, .02, .48, .46], pine: [.503, .265, .995, .475], bark: [.51, .01, .99, .24] },
   build(parts) { // {p,n,u,c,i} или {bark: геометрия, m, c}
@@ -25,7 +25,7 @@ const TREE = {
   },
   mats() {
     if (this.m) return; const t = new THREE.Texture(), im = new Image(); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; (REAL.wait = REAL.wait || []).push(new Promise(r => { im.onload = () => { t.image = im; t.needsUpdate = true; r(); }; im.onerror = r; })); im.src = TEXD.leaf; const T = this.t;
-    const wind = m => { m.onBeforeCompile = s => { s.uniforms.wt = T; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float wt;').replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat ph=instanceMatrix[3][0]*.7+instanceMatrix[3][2]*.9,kk=smoothstep(1.,8.,position.y)*.11+length(position.xz)*.012;transformed.x+=sin(wt*1.3+ph)*kk+sin(wt*4.1+ph+position.z*2.)*kk*.25;transformed.z+=cos(wt*1.1+ph)*kk;transformed.y+=sin(wt*2.7+position.x*1.7+ph)*kk*.35;\n#endif'); }; return m; };
+    const wind = m => { m.onBeforeCompile = s => { s.uniforms.wt = T; s.uniforms.wg = this.g; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float wt,wg;').replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat ph=instanceMatrix[3][0]*.7+instanceMatrix[3][2]*.9,kk=smoothstep(1.,8.,position.y)*.11+length(position.xz)*.012;kk*=wg;transformed.x+=sin(wt*1.3+ph)*kk+sin(wt*4.1+ph+position.z*2.)*kk*.25;transformed.z+=cos(wt*1.1+ph)*kk;transformed.y+=sin(wt*2.7+position.x*1.7+ph)*kk*.35;\n#endif'); }; return m; };
     this.m = wind(new THREE.MeshLambertMaterial({ map: t, vertexColors: true, alphaTest: .4, side: THREE.DoubleSide })); this.d = wind(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: .4, side: THREE.DoubleSide }));
   }
 };

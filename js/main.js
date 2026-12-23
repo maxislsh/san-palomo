@@ -6,7 +6,7 @@ R3.outputEncoding = THREE.sRGBEncoding; R3.toneMapping = THREE.ACESFilmicToneMap
 const cam = window.cam = new THREE.PerspectiveCamera(62, 1, .12, 1700);
 const CAM = { yaw: Math.PI, pitch: -.18, dist: 5, far: 0, sh: 0, dir() { return cam.getWorldDirection(new THREE.Vector3()); }, pitchAim() { return this.pitch + .02; } };
 let resK = 1; // чёткость: снижается сама, если кадры не успевают
-function applyGfx() { REAL.set(OPT.hi); R3.setPixelRatio(Math.min(devicePixelRatio, OPT.hi ? 2 : 1.25) * resK); R3.shadowMap.enabled = OPT.hi; if (sun) { sun.castShadow = OPT.hi; scene.fog.far = OPT.hi ? 640 : 400; scene.traverse(o => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.needsUpdate = true); }); } resize(); }
+function applyGfx() { REAL.set(OPT.hi); R3.setPixelRatio(Math.min(devicePixelRatio, OPT.hi ? 2 : 1.25) * resK); R3.shadowMap.enabled = OPT.hi; if (sun) { sun.castShadow = OPT.hi; scene.fog.far = WTH.F0 = OPT.hi ? 640 : 400; scene.traverse(o => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.needsUpdate = true); }); } resize(); }
 function resize() { const w = innerWidth, h = innerHeight; R3.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (FX.a) FX.a.m.material.uniforms.h.value = FX.b.m.material.uniforms.h.value = h * R3.getPixelRatio() * .8; if (BM.on) BM.draw(); } addEventListener('resize', resize);
 
 /* мышь */
