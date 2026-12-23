@@ -12,6 +12,7 @@ const ICONS = {
   stunt: ['job', 'Мотофристайл', g => { ring(g, 5.6, 16.5, 3.6); ring(g, 18.4, 16.5, 3.6); line(g, 2.4, [5.6, 16.5, 10, 10.5, 15.5, 10.5, 18.4, 16.5]); line(g, 2.2, [15.8, 11, 14, 6.4, 17.6, 5.6]); line(g, 2.6, [6, 9, 11, 9.4]); }],
   jump: ['job', 'Особый прыжок', g => { poly(g, [2, 20, 15, 20, 15, 11]); line(g, 2.2, [9, 9.5, 14.5, 4.6, 20.5, 6]); poly(g, [18, 2.2, 23, 7.6, 16.8, 9.6]); }],
   gift: ['job', 'Дед Мороз и подарки', g => { g.fillRect(3.5, 10, 17, 11.5); g.fillRect(2.4, 6.6, 19.2, 2.8); line(g, 2.2, [12, 6.4, 7, 2.2, 5.6, 5.4, 12, 6.4, 17, 2.2, 18.4, 5.4, 12, 6.4]); }],
+  friend: ['svc', 'Друзья и знакомые', g => { g.beginPath(); g.moveTo(12, 20.5); g.bezierCurveTo(-1, 11.5, 4.6, 3, 12, 8.2); g.bezierCurveTo(19.4, 3, 25, 11.5, 12, 20.5); g.fill(); }],
   gold: ['job', 'Налёт на поезд', g => { g.fillRect(2.5, 9, 19, 11); g.lineWidth = 2.4; g.strokeRect(8.6, 5, 6.8, 5); const f = g.fillStyle; g.fillStyle = '#fff1d2'; g.fillRect(10.4, 12.6, 3.2, 3.6); g.fillStyle = f; }],
   sell: ['job', 'Продать машину', g => { carI(g, 9.5); g.font = '700 10px sans-serif'; txt(g, '$', 12, 5.4); }],
   food: ['shop', 'Еда: лечит', g => { g.beginPath(); g.arc(12, 10, 8.4, Math.PI, 0); g.fill(); g.fillRect(3, 11.6, 18, 3); g.beginPath(); g.moveTo(3.6, 16.2); g.lineTo(20.4, 16.2); g.quadraticCurveTo(20, 20.4, 16.5, 20.4); g.lineTo(7.5, 20.4); g.quadraticCurveTo(4, 20.4, 3.6, 16.2); g.fill(); }],
