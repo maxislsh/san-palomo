@@ -79,7 +79,12 @@ const CHART = {
 красил забор|красила забор
 Новенький?|Новенькая?
 Проехал|Проехала
-Берите живым|Берите живой`,
+Берите живым|Берите живой
+Крепкий. Пойдёшь|Крепкая. Пойдёшь
+Куда он делся|Куда она делась
+Он где-то тут|Она где-то тут
+Отвлеки его, я обойду|Отвлеки её, я обойду
+Он в машине!|Она в машине!`,
   en: `Mister Vega|Miss Vega
 Vega's son|Vega's daughter
 What a quick boy|What a quick girl
@@ -99,7 +104,12 @@ Film it, film it, that's him|Film it, film it, that's her
 A well-raised boy|A well-raised girl
 mystery man|mystery girl
 Hey, garage boy|Hey, garage girl
-Wrong guy to rob|Wrong girl to rob`
+Wrong guy to rob|Wrong girl to rob
+Where did he go|Where did she go
+He is around here|She is around here
+Distract him, I'll flank|Distract her, I'll flank
+He's in the car!|She's in the car!
+Young man! This|Young lady! This`
 };
 const CHARX = {
   sh: ['Острый Макс', 'ОСТРЫЙ МАКС', 'Железный Макс', 'Sharp Max', 'SHARP MAX', 'Iron Max'], // это не герой

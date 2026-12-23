@@ -3911,3 +3911,185 @@ R переключает радио: семь станций и новости �
 Пропустить	Skip
 Размер кнопок	Button size
 Подсказки	Hints
+Плащ охотника	Hunter's coat
+Лёва Отмычка	Lyova Lockpick
+Угнал сорок машин и ни одну не заправил.	Stole forty cars and never filled a single tank.
+Тихоня Зоя	Quiet Zoya
+Крадёт кошельки в толпе. Свидетели помнят только одежду.	Lifts wallets in crowds. Witnesses only remember the clothes.
+Профессор Дым	Professor Smoke
+Преподавал химию, пока было где. Бросается гранатами.	Taught chemistry while there was a building to teach in. Throws grenades.
+Боцман Кривой	Crooked Bosun
+Возит контрабанду. По суше ходит плохо, поэтому не ходит.	Runs contraband. Walks badly on land, so he doesn't.
+Ворона	Crow
+Снайпер. Сидит высоко, глядит далеко.	A sniper. Sits high, sees far.
+Игла	Needle
+Правая рука Белой Змеи. Логово Кобр в Даунтауне.	White Snake's right hand. The Cobra lair is downtown.
+Мурена	Moray
+Хозяйка кассы Прибоя. Логово под лодочным сараем.	Runs the Surf gang's cash. The lair is under a boat shed.
+Кувалда	Sledge
+Кузнец Койотов. Дверь открывает головой.	The Coyotes' blacksmith. Opens doors with his head.
+за решёткой	behind bars
+обезврежен	taken down
+Дело ещё не открыто	Case not open yet
+готово	done
+нужно дел: {0}	cases needed: {0}
+Доска розыска	Wanted board
+Живым платят полную цену, иначе половину. Преступник сдаётся, если его ранить, но не добивать. Взрывы сдаться не дают. Поймано: {0}.	Alive pays in full, otherwise half. A criminal gives up when wounded, so don't finish them off. Explosions leave no time to surrender. Caught: {0}.
+Свежий заказ	Fresh contract
+Уйти	Leave
+Награда: ${0} живым, ${1} иначе	Reward: ${0} alive, ${1} otherwise
+Взять заказ	Take the contract
+Лысый	Bald
+Рыжий	Red
+Хромой	Limping
+Тихий	Silent
+Липкий	Sticky
+Сонный	Sleepy
+Двойной	Double
+Нервный	Nervous
+Кактус	Cactus
+Пончик	Donut
+Шуруп	Screw
+Барсук	Badger
+Штопор	Corkscrew
+Борщ	Borscht
+Хватит! Сдаюсь!	Enough! I give up!
+Ладно, ладно! Твоя взяла!	All right, all right! You win!
+Не стреляй! Я люблю жизнь!	Don't shoot! I love life!
+Надень наручники	Put the handcuffs on
+Мой адвокат — моя мама. И она уже едет.	My lawyer is my mom. And she's on her way.
+В камере хоть кормят?	Do they feed you in jail at least?
+Как ты меня нашёл? Ах да, доска.	How did you find me? Oh right, the board.
+Взят живым	Taken alive
+Дело закрыто	Case closed
+Преступник по кличке {0} больше не беспокоит город. Полиция говорит, что сама справилась бы. Когда-нибудь.	A criminal known as {0} no longer troubles the city. Police say they would have managed on their own. Someday.
+Охотник за головами	Bounty hunter
+Доска пуста. Плащ охотника ждёт в шкафу	The board is empty. The hunter's coat is in your wardrobe
+{0} катается по городу. Догони и останови машину	{0} is cruising the city. Catch up and stop the car
+{0}: «Догонишь — подарю брелок!»	{0}: "Catch me and I'll give you a keychain!"
+Преступник ушёл	The criminal got away
+Это не угон, это тест-драйв!	It's not theft, it's a test drive!
+Я её помою! Честно!	I'll wash it! Honest!
+У тебя поворотник не горит!	Your turn signal is out!
+Он выскочил! Рань, но не добивай	The driver jumped out! Wound, don't kill
+красной	red
+синей	blue
+жёлтой	yellow
+белой	white
+зелёной	green
+в чёрной кепке	wears a black cap
+в белой кепке	wears a white cap
+без головного убора	has no hat
+в тёмных очках	wears dark glasses
+без очков	wears no glasses
+Она в {0} одежде	She is dressed in {0}
+Она {0}	She {0}
+Воровка прячется в толпе у пляжа. Доберись туда	The thief is hiding in a crowd by the beach. Get there
+Рация: «Свидетель говорит: {0}»	Radio: "A witness says: {0}"
+Рация: «Ещё примета. {0}»	Radio: "Another clue. {0}"
+Приметы: {0}. Подойди к подозреваемой	Clues: {0}. Walk up to the suspect
+Это она!	That's her!
+Я? Я вообще-то библиотекарь!	Me? I'm actually a librarian!
+Уберите руки, я жду автобус!	Hands off, I'm waiting for a bus!
+Молодой человек! Это моя собственная сумка!	Young man! This is my own bag!
+Я пожалуюсь пеликану!	I'll complain to the pelican!
+Зоя заметила, что её ищут	Zoya noticed someone is looking for her
+Не она. Ещё одна ошибка, и воровка сбежит	Not her. One more mistake and the thief will run
+Толпа разошлась	The crowd has gone
+Пока, растяпа!	Bye, butterfingers!
+Ой. Ну, догоняй!	Oh. Well, catch me!
+Догони воровку!	Catch the thief!
+Воровка скрылась	The thief got away
+{0} окопался в квартале. Доберись туда	{0} is dug in down the block. Get there
+Нас нашли!	They found us!
+Профессор, у нас проверка!	Professor, it's an inspection!
+Профессор Дым: «Тема урока — взрывчатые вещества!»	Professor Smoke: "Today's topic is explosives!"
+Рань преступника, но не добивай	Wound the criminal, don't kill
+Садись в патрульный катер у Южного причала	Take the patrol boat at the South pier
+{0} в море. Догони и подбей катер	{0} is at sea. Catch up and disable the boat
+{0}: «Полундра! За мной хвост!»	{0}: "All hands! There's a tail on us!"
+Семь футов тебе... никуда!	Seven feet of water under your... nowhere!
+Это не контрабанда, это сувениры!	It's not contraband, it's souvenirs!
+Право руля! Или лево? Где у меня лево?	Hard to starboard! Or port? Where is my port?
+Всё, приплыли!	That's it, run aground!
+Подойди к катеру вплотную	Pull up right next to the boat
+Наручники? На воде? Это жестоко.	Handcuffs? At sea? That's cruel.
+Ворону видели над улицей в Даунтауне. Начни с перекрёстка	Crow was seen above a downtown street. Start at the crossroads
+Выйди из машины: дальше пешком	Get out of the car: on foot from here
+Беги от машины к машине. Луч погаснет после выстрела	Run from car to car. The beam goes out after each shot
+Пока луч на тебе, спрячься. После выстрела две секунды тишины	Hide while the beam is on you. After a shot you have two quiet seconds
+Мимо? Не верю.	Missed? I don't believe it.
+Стой ровно!	Stand still!
+Кар!	Caw!
+Укрыт	In cover
+Прячься!	Hide!
+Беги!	Run!
+Ладно. Поговорим внизу.	Fine. Let's talk downstairs.
+Ворона спустилась! Рань, но не добивай	Crow came down! Wound, don't kill
+Логово: {0}	Lair: {0}
+Зачисти прихожую логова	Clear the front room of the lair
+Прорвись через склад	Fight through the storage
+{0}: рань, но не добивай	{0}: wound, don't kill
+Сзади подкрепление!	Backup behind you!
+чёрная дверь в Даунтауне	the black door downtown
+КОБРЫ НЕ СПЯТ	COBRAS NEVER SLEEP
+Игла по громкой связи: «Кто забыл закрыть дверь?»	Needle on the speaker: "Who forgot to close the door?"
+Игла: «Я сейчас спущусь. Нет, вы поднимайтесь!»	Needle: "I'm coming down. No, you come up!"
+Причёску не трогать!	Not the hair!
+Это была моя любимая куртка!	That was my favorite jacket!
+Змея тебя найдёт!	The Snake will find you!
+синяя дверь на Рынке	the blue door in the Market
+ПРИБОЙ ВЕРНЁТСЯ	SURF ALWAYS RETURNS
+Мурена по рации: «У нас гости. Мокрых не пускать!»	Moray on the radio: "We have guests. No wet feet inside!"
+Мурена: «Касса закрыта! Обед!»	Moray: "The till is closed! Lunch break!"
+Я эту кассу пять лет копила!	I saved up that till for five years!
+Осторожно, тут всё застраховано! Мной!	Careful, everything here is insured! By me!
+Отлив, ребята, отлив!	Low tide, boys, low tide!
+железная дверь в Кирпичном районе	the iron door in Bricktown
+СТУЧИ ГРОМЧЕ	KNOCK LOUDER
+Кувалда по трубе: «Кто там скребётся?»	Sledge through the pipe: "Who's scratching out there?"
+Кувалда: «Железо остывает! Быстрее!»	Sledge: "The iron is cooling! Move it!"
+Сейчас я тебя подкую!	I'm going to shoe you!
+Ты мне погнул бороду!	You bent my beard!
+Крепкий. Пойдёшь в подмастерья?	Sturdy. Want to be my apprentice?
+ЧУЖИМ ВХОД\nТОЛЬКО ОДИН РАЗ	STRANGERS MAY\nENTER ONLY ONCE
+НЕ КОРМИТЬ\nНОВИЧКОВ	DO NOT FEED\nTHE NEWBIES
+Заказ	Contract
+Розыск	Wanted
+обычная одежда, необычные пальцы	ordinary clothes, unusual fingers
+злой, вооружён, не выспался	angry, armed, short on sleep
+Приметы: {0}	Clues: {0}
+Забери кассу банды со стола	Take the gang's cash from the desk
+Касса банды: +${0} и {1} со стены	Gang cash: +${0} and the {1} off the wall
+Выйди на улицу	Go outside
+РОЗЫСК	WANTED
+Живым или живым	Alive or alive
+Взять живыми пять преступников	Take five criminals alive
+Закрыть все восемь дел на доске розыска	Close all eight cases on the wanted board
+Осмотреть двор!	Search the yard!
+Куда он делся?	Where did he go?
+Проверь за машинами!	Check behind the cars!
+Вега, выходи!	Vega, come out!
+Вылезай, Вега!	Get out here, Vega!
+Он где-то тут...	He is around here somewhere...
+Обхожу!	Going around!
+Захожу сбоку!	Coming from the side!
+Отвлеки его, я обойду!	Distract him, I'll flank!
+Бей по колёсам!	Shoot the tires!
+Он в машине!	He's in the car!
+В укрытие!	Take cover!
+Держать позицию!	Hold the position!
+Прикрывай!	Cover me!
+За укрытие!	Behind cover!
+Не стой столбом!	Don't stand there!
+Перезаряжаюсь!	Reloading!
+Прикрой!	Cover!
+Патроны!	Ammo!
+Граната!	Grenade!
+Граната! Беги из укрытия	Grenade! Get out of cover
+{0} вызвали подмогу	{0} called for backup
+Алло, наших бьют!	Hello, we're under attack!
+Он зовёт подмогу! Останови его, пока говорит	They're calling backup! Stop them while they talk
+Всё, всё, сдаюсь!	OK, OK, I give up!
+Не стреляй! Я просто мимо шёл!	Don't shoot! I was just walking by!
+Забирай район, только без рук!	Take the district, just don't hit me!
