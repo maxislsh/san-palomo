@@ -2112,3 +2112,13 @@ world.js:00111/01001/01001/01001/01001/01001/10001	10000/10000/10000/10000/10000
 всегда	always
 Город сменит наряд, когда перезагрузишь страницу.	The city will change its look when you reload the page.
 В городе праздник! Дед Мороз ждёт у ёлки в парке: значок с подарком на карте	It's holiday time! Santa is waiting by the tree in the park: look for the gift icon on the map
+Билет стоит ${0}	A ticket costs ${0}
+Смотри по сторонам пальцем. Выйти можно в любой момент	Drag to look around. You can leave at any time
+Смотри мышью, V меняет вид, C делает снимок, E выходит	Mouse to look, V changes the view, C takes a photo, E to leave
+«Весь город в огнях. Почти не видно, кто кого грабит»	“The whole city is lit up. You can barely see who is robbing whom”
+«Ночью отсюда даже даунтаун красивый»	“From up here even downtown looks pretty at night”
+«Отсюда видно и дом, и полицию. Удобно»	“I can see both home and the police from here. Handy”
+«Море, город, ни одного Шакала. Красота»	“Sea, city, not a single Jackal. Beautiful”
+Круг закончен. Можно выйти или прокатиться ещё, это бесплатно	That was a full turn. Get off or go round again for free
+Выйти из кабинки	Leave the cabin
+Сначала спустись с колеса.	Get off the wheel first.
