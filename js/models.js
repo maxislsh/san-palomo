@@ -13,6 +13,8 @@ const VT = {
   taxi: { base: 'sedan', name: 'Такси', cols: ['#f0b418'], taxi: true, price: 400 },
   swatv: { base: 'van', name: 'Спецназ', cols: ['#1b1f26'], police: true, acc: 8.5, max: 37, grip: 7.4, hp: 300, m: 2.7, price: 0 },
   police: { base: 'sedan', name: 'Патруль', cols: ['#16181d'], police: true, acc: 11.5, max: 42, grip: 8, hp: 130, m: 1.6, price: 0 },
+  ambul: { base: 'van', name: 'Скорая', cols: ['#f2f0ea'], em: 'med', L: 5.3, wb: 3.2, rr: -2.5, zr: -2.57, roof: 2.35, acc: 9.5, max: 38, grip: 7.2, hp: 200, price: 0 },
+  firet: { base: 'van', name: 'Пожарная', cols: ['#b81f18'], em: 'fire', hose: true, L: 7, w: 1.16, wb: 4.1, wr: .5, hood: 1.35, trunk: 1.5, roof: 2.6, zf: 3.05, rf: 2.5, rr: -3.3, zr: -3.4, acc: 8, max: 35, grip: 6.6, hp: 340, m: 3.4, price: 0 },
   bike: { name: 'Оса', L: 2.2, w: .3, wb: 1.45, acc: 14, max: 44, grip: 8, hp: 60, m: .35, price: 800, cols: ['#c8321f', '#1f1f24', '#2461a8', '#d9a21c'], bike: true, wr: .34 },
 };
 for (const k in VT) if (VT[k].base) VT[k] = Object.assign({}, VT[VT[k].base], VT[k]);
@@ -69,7 +71,7 @@ function carMesh(type, color) {
   const wheels = [], X = s.bike ? 0 : s.w - .13; for (const [sx, sz] of s.bike ? [[0, 1], [0, -1]] : [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { const w = new THREE.Mesh(g.wheel, MCAR); w.position.set(sx * X, g.wr, sz * s.wb / 2); w.rotation.order = 'YXZ'; w.castShadow = !s.bike; (s.bike ? body : root).add(w); wheels.push(w); w.userData.f = sz > 0; }
   const lights = new THREE.Group(), mk = (m, a, q) => a.forEach(v => { const x = new THREE.Sprite(m); x.position.set(...v); x.scale.setScalar(q); lights.add(x); }); mk(LM.head, g.lamp, .95); mk(LM.tail, g.tail, .6); const bm = new THREE.Mesh(LM.bg, LM.beam); bm.position.set(0, .22, s.L / 2); lights.add(bm); body.add(lights);
   const sd = new THREE.Mesh(LM.sg, LM.shadow); sd.scale.set(s.bike ? 1 : s.w * 2.9, 1, s.L * 1.25); sd.position.y = .06; root.add(sd);
-  let bar = null; if (s.police) { bar = new THREE.Group(); const a = new THREE.Sprite(LM.red), b = new THREE.Sprite(LM.blue); a.position.set(-.3, s.roof + .2, -.35); b.position.set(.3, s.roof + .2, -.35); a.scale.setScalar(2.4); b.scale.setScalar(2.4); bar.add(a, b); bar.visible = false; body.add(bar); }
+  let bar = null; const bz = s.em === 'fire' ? 2.05 : s.em ? .75 : -.35; if (s.police || s.em) { bar = new THREE.Group(); const a = new THREE.Sprite(LM.red), b = new THREE.Sprite(LM.blue); a.position.set(-.3, s.roof + .2, bz); b.position.set(.3, s.roof + .2, bz); a.scale.setScalar(2.4); b.scale.setScalar(2.4); bar.add(a, b); bar.visible = false; body.add(bar); }
   return { root, body, paint: p, det: d, wheels, lights, bar, shd: sd };
 }
 

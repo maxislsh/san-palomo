@@ -2914,3 +2914,279 @@ ${0} в час	${0} an hour
 Свет вернулся в пустошь, в горы и на топи. Крокодилы просят сделать его потише.	The lights are back in the wastes, the mountains and the swamps. The crocodiles ask to turn them down a bit.
 Диспетчер арестован. Поезда снова опаздывают, и весь город очень этому рад.	The Dispatcher is arrested. The trains are late again, and the whole city is very happy about it.
 Проездной Веры: бесплатно. V меняет вид	Vera's pass: free ride. V changes the view
+Скорая	Ambulance
+Пожарная	Fire truck
+Службы	Services
+Первая смена	First shift
+Выполнить по вызову в каждой службе	Complete a call in every service
+Служба спасения	Rescue service
+Выполнить 45 вызовов	Complete 45 calls
+Игры	Games
+Уйти в плюсе	Quit while ahead
+Выиграть в казино $1000 за раз	Win $1000 in one go at the casino
+Король сукна	King of the cloth
+Обыграть в бильярд всех троих	Beat all three at pool
+Чемпион двора	Champion of the block
+Обыграть в теннис всех, даже тётю Зину	Beat everyone at table tennis, even Auntie Zina
+Снайпер из двора	Backyard sniper
+Набрать 12 очков в баскетболе	Score 12 points in basketball
+Встать из-за стола	Leave the table
+Ставка	Bet
+Крутить	Spin
+Однорукий пеликан	One-armed Pelican
+Три одинаковых дают выигрыш. Две вишни возвращают двойную ставку.	Three of a kind wins. Two cherries pay back double your bet.
+ОДНОРУКИЙ ПЕЛИКАН	ONE-ARMED PELICAN
+Джекпот! +${0}	Jackpot! +${0}
+Выигрыш: +${0}	You win: +${0}
+Почти!	So close!
+Пеликан доволен. Ты не очень.	The pelican is pleased. You, not so much.
+Мимо. Он моргнул?	Miss. Did it just blink?
+Ещё разок?	One more go?
+Отойти от автомата	Leave the machine
+Красное	Red
+Чёрное	Black
+Зеро	Zero
+Фишка	Chip
+Убрать	Clear
+Ставок больше нет	No more bets
+Рулетка	Roulette
+Выбери ставки и крути. Шарик честный, крупье грустный.	Place your bets and spin. The ball is honest, the croupier is sad.
+красное	red
+чёрное	black
+зеро	zero
+Выигрыш ${0}	You win ${0}
+Крупье сочувствует. Немного.	The croupier is sorry. A little.
+Фишки ушли к крупье.	The chips went to the croupier.
+Повезёт в следующий раз.	Better luck next time.
+Последние числа	Last numbers
+На столе: $	On the table: $
+У крупье перебор!	The dealer is bust!
+{0} против {1}. Твоя взяла!	{0} against {1}. You win!
+Ничья. Ставка вернулась	A tie. Your bet is back
+{0} против {1}. Крупье вежливо забирает фишки	{0} against {1}. The dealer politely takes the chips
+Перебор: {0}	Bust: {0}
+Два блэкджека! Ничья	Two blackjacks! A tie
+Блэкджек!	Blackjack!
+Ещё	Hit
+Хватит	Stand
+Удвоить	Double
+Раздать	Deal
+Блэкджек	Blackjack
+Набери больше крупье, но не больше 21. Блэкджек платит два с половиной.	Get closer to 21 than the dealer, but not over. A blackjack pays two and a half.
+Крупье: {0}	Dealer: {0}
+Крупье	Dealer
+Макс: {0}	Max: {0}
+Ставка $	Bet $
+Бруно	Bruno
+играет, как стреляет: в сторону	plays like he shoots: sideways
+не любит проигрывать	hates losing
+рикошеты считает в уме	counts ricochets in her head
+Ставка ${0}. Не хватает	The stake is ${0}. Not enough money
+Биток в лузе	Cue ball in the pocket
+Ни одного касания	Nothing touched
+Сначала задет чужой шар	Wrong ball hit first
+{0} кладёт восьмёрку. Партия проиграна	{0} sinks the eight. You lose the game
+Восьмёрка в лузе. Партия твоя!	Eight ball in the pocket. The game is yours!
+{0} роняет восьмёрку раньше времени. Победа!	{0} drops the eight too early. You win!
+Восьмёрка упала раньше времени. Поражение	The eight fell too early. You lose
+сплошные	solids
+полосатые	stripes
+{0}. Бьёт {1}	{0}. {1} to shoot
+Ещё партию	Another game
+Держи и отпусти: удар	Hold and release: shoot
+Бильярд: {0}	Pool: {0}
+Веди пальцем по столу, чтобы целиться. Держи кнопку удара: чем дольше, тем сильнее.	Drag a finger on the table to aim. Hold the shot button: the longer, the harder.
+Целься мышью. Держи левую кнопку, чтобы набрать силу, отпусти для удара.	Aim with the mouse. Hold the left button to build power, release to shoot.
+Сдаться и уйти	Give up and leave
+Разбивай пирамиду	Break the rack
+держит ракетку, как гаечный ключ	holds the bat like a wrench
+бегает быстрее мяча	runs faster than the ball
+чемпионка двора с 1962 года	champion of the block since 1962
+Победа {0}:{1}! +${2}	You win {0}:{1}! +${2}
+Реванш?	Rematch?
+Ракетка была кривая.	The bat was crooked.
+Зато красиво.	Looked great, though.
+{0} побеждает {1}:{2}. {3}	{0} wins {1}:{2}. {3}
+Реванш	Rematch
+Настольный теннис: {0}	Table tennis: {0}
+Веди пальцем: ракетка идёт за ним. Мяч отбивается сам, а взмах задаёт силу и угол.	Drag a finger: the bat follows it. It hits the ball by itself, your swing sets power and angle.
+Веди мышью: ракетка идёт за ней. Мяч отбивается сам, а взмах задаёт силу и угол.	Move the mouse: the bat follows it. It hits the ball by itself, your swing sets power and angle.
+Твоя подача: коснись стола	Your serve: tap the table
+Твоя подача: щёлкни	Your serve: click
+{0} бьёт себе на стол	{0} hits their own side
+Мяч на своей половине	The ball stayed on your side
+Не успел	Too late
+{0} не достаёт	{0} can't reach it
+{0} бьёт мимо стола	{0} misses the table
+Мимо стола	Missed the table
+Розыгрыш: {0}	Rally: {0}
+Отложить ракетку	Put the bat down
+ · побеждён	 · beaten
+Не сегодня	Not today
+Казино «Золотой Пеликан»	Golden Pelican Casino
+ЗОЛОТОЙ  ПЕЛИКАН	GOLDEN  PELICAN
+Игровой автомат	Slot machine
+Бар: лимонад «Джекпот», $15	Bar: Jackpot lemonade, $15
+Кислый, как проигрыш. Холодный, как крупье.	Sour as a loss. Cold as a croupier.
+Барменша: «Первый совет бесплатный: уходи, пока в плюсе»	Barmaid: "First tip is free: leave while you're ahead"
+Клуб «Дуплет»	The Doublet Club
+ДУПЛЕТ	DOUBLET
+НЕ СТАВЬТЕ КОФЕ НА СТОЛ.\nСПАСИБО. СТОЛ	NO COFFEE ON THE TABLE.\nTHANKS. THE TABLE
+Бильярд	Pool
+Восьмёрка. Победитель забирает обе ставки.	Eight-ball. The winner takes both stakes.
+Настольный теннис	Table tennis
+До семи очков, разница в два. Победитель забирает обе ставки.	First to seven, win by two. The winner takes both stakes.
+Морс, $8	Berry punch, $8
+Клюквенный. Бармен следит, чтобы стакан не стоял на сукне	Cranberry. The barman makes sure the glass stays off the cloth
+Броски в кольцо	Hoop shots
+Первое касание кнопки действия начинает бросок, второе отпускает мяч	First tap on the action button starts the shot, the second lets go of the ball
+Первое нажатие E начинает бросок, второе отпускает мяч. Лови зелёную зону	Press E to start the shot, press again to let go. Catch the green zone
+Бросок {0} из 10. Очки: {1}	Shot {0} of 10. Points: {1}
+Бросай!	Shoot!
+Сила броска	Shot power
+{0} подряд! +{1}	{0} in a row! +{1}
+Дальний! +2	Long range! +2
+Чисто! +1	Swish! +1
+Перелёт	Too long
+Недолёт	Too short
+В дужку!	Off the rim!
+Кольцо подвинулось. Точно.	The hoop moved. Definitely.
+{0} из 14	{0} of 14
+Новый рекорд двора. +${0}	New court record. +${0}
+Рекорд: {0}. +${1}	Record: {0}. +${1}
+Бросок	Shoot
+Баскетбол: 10 бросков	Basketball: 10 shots
+Казино	Casino
+Бильярд и теннис	Pool and table tennis
+Баскетбол	Basketball
+КАЗИНО	CASINO
+КЛУБ «ДУПЛЕТ»	DOUBLET CLUB
+Форма медика	Medic uniform
+Форма пожарного	Firefighter uniform
+Форма патрульного	Patrol uniform
+Скорая помощь	Ambulance
+Стажёр	Trainee
+Фельдшер	Paramedic
+Врач	Doctor
+Старший врач	Senior doctor
+Главврач	Chief doctor
+Твоё здоровье восстанавливается само почти до конца	Your health comes back by itself almost to full
+Вылечи человека на месте и довези до больницы. Вози мягко: тряска вредна	Treat the person on the spot and drive them to hospital. Drive gently: bumps hurt
+Пожарная часть	Fire station
+Новичок	Rookie
+Пожарный	Firefighter
+Командир расчёта	Crew leader
+Брандмейстер	Fire captain
+Начальник части	Station chief
+Твоя машина понемногу чинится на ходу	Your car slowly repairs itself on the move
+Подъезжай ближе, остановись и держи огонь: лафет сам берёт высоту	Drive closer, stop and hold fire: the water cannon finds the height itself
+Вольный патруль	Volunteer patrol
+Дружинник	Volunteer
+Патрульный	Patrol officer
+Сержант	Sergeant
+Детектив	Detective
+Шериф	Sheriff
+Розыск спадает по звезде, пока тебя не видят	Wanted stars drop one by one while nobody sees you
+Слушай рацию. Нарушителей лучше брать, чем стрелять	Listen to the radio. Better to arrest people than to shoot them
+{0}: новое звание, надбавка {1}%	{0}: new rank, {1}% bonus
+Форма теперь висит в твоём шкафу	The uniform now hangs in your wardrobe
+Награда за звание: {0}	Rank reward: {0}
+В больнице хвалят нового сотрудника. Говорят, он приезжает раньше, чем его вызывают.	The hospital praises its new driver. Word is, the ambulance arrives before anyone calls.
+Пожарная часть благодарит водителя, который тушит и паркуется одинаково быстро.	The fire station thanks a driver who puts out fires and parks equally fast.
+По улицам ездит вольный патруль. Штрафы снова в моде.	A volunteer patrol is on the streets. Parking tickets are back in fashion.
+До звания «{0}» осталось {1}.	{1} to go until the rank of {0}.
+Выше только небо.	Only the sky is higher.
+Звание: {0}. Выездов: {1}. {2}	Rank: {0}. Calls: {1}. {2}
+Выйти на смену	Start a shift
+надбавка {0}%	{0}% bonus
+Звания и награды	Ranks and rewards
+{0} выездов	{0} calls
+За первое звание дают форму, за последнее награду: {0}.	The first rank gives you a uniform, the last one a reward: {0}.
+Начать смену: {0}	Start a shift: {0}
+Эй! Я чистый!	Hey! I'm clean!
+Холодно!	That's cold!
+Я не горю!	I'm not on fire!
+Объелся бесплатными образцами в «Пеликане»	Ate too many free samples at the Pelican
+Пытался повторить твой прыжок с крыши	Tried to copy your roof jump
+Поскользнулся на собственном автографе	Slipped on their own autograph
+Солнечный удар. В прямом смысле: ударился о вывеску «Солнце»	Sunstroke. Literally: walked into the Sun shop sign
+Спорил с пеликаном и проиграл	Argued with a pelican and lost
+Застрял в танце и упал	Got stuck mid-dance and fell
+Мне уже лучше! А сирену включите?	I feel better already! Can you turn on the siren?
+Доктор, я буду жить? И где тут кафе?	Doctor, will I live? And where's the café?
+Только маме не говорите.	Just don't tell my mum.
+Можно я поеду спереди?	Can I ride up front?
+Спасибо, доктор! Вы ведь доктор?	Thanks, doctor! You are a doctor, right?
+Лучшая поездка в этом году.	Best ride of the year.
+Я бы и пешком дошёл. Наверное.	I could have walked. Probably.
+Служебная машина разбита	The service car is wrecked
+Диспетчер: «{0}. Срочно!»	Dispatcher: "{0}. Hurry!"
+Состояние пациента	Patient's condition
+Вызов! Спеши к пациенту	A call! Hurry to the patient
+Выйди и помоги пациенту	Get out and help the patient
+Первая помощь	First aid
+Ладно, само прошло!	Fine, it went away by itself!
+Не успел. Пациент обиделся и вылечился сам	Too late. The patient took offence and got better alone
+Подгони скорую ближе	Bring the ambulance closer
+Вези пациента в больницу	Drive the patient to hospital
+Пациент: «Полегче! Я и так больной!»	Patient: "Easy! I'm ill enough already!"
+Пациент: «Мы точно в больницу едем?»	Patient: "Are we really going to the hospital?"
+Пациент: «Я выйду здесь!»	Patient: "I'll get out here!"
+Пациент выпрыгнул и побежал в больницу сам	The patient jumped out and ran to the hospital alone
+Пациент как новенький	Patient as good as new
+Пациент доставлен	Patient delivered
+Горит машина. Хозяин уверяет, что это тюнинг	A car is on fire. The owner swears it's tuning
+Горит дом! Повар уверял, что так и задумано	A house is on fire! The cook swore it was all part of the recipe
+Горят мусорные баки. Енот просит поторопиться	Bins are on fire. The raccoon asks you to hurry
+Диспетчер: «{0}!»	Dispatcher: "{0}!"
+Пожар! Скорее на место	Fire! Get there fast
+Остановись рядом и держи кнопку огня: вода пойдёт сама	Stop nearby and hold the fire button: the water comes by itself
+Остановись рядом, наведи камеру на огонь и держи левую кнопку мыши	Stop nearby, point the camera at the fire and hold the left mouse button
+Потуши огонь: осталось {0}	Put out the fire: {0} left
+Успеть потушить	Put it out in time
+Огонь разгорается	The fire is growing
+Не успел. Соседи дотушили вёдрами и смотрят косо	Too late. The neighbours finished it with buckets and are giving you looks
+Ура пожарным!	Hooray for the firefighters!
+Можно мне в кабину?	Can I sit in the cab?
+А радуга так и останется?	Will the rainbow stay?
+Пожар потушен	Fire is out
+Адвоката! И пончик.	A lawyer! And a doughnut.
+Меня попутали с другим мной!	You've got me mixed up with another me!
+Ладно, ладно. А сирену включите?	Okay, okay. Will you turn on the siren?
+Рация: «Угнали машину. Хозяин просит вернуть хотя бы кота с заднего сиденья»	Radio: "A car's been stolen. The owner would at least like the cat on the back seat returned"
+Догони угонщика и прижми его	Catch the thief and box them in
+Угонщик	Car thief
+Угонщик ушёл. Кот, говорят, доволен	The thief got away. The cat is said to be happy
+Выйди и арестуй угонщика	Get out and arrest the thief
+Угонщик пойман, кот цел	Thief caught, cat unharmed
+Рация: «Карманник в квартале от тебя. Особая примета: бежит»	Radio: "A pickpocket is a block away. Distinguishing feature: running"
+Догони карманника и схвати его	Chase the pickpocket and grab them
+Я ничего не брал! Почти!	I didn't take anything! Almost!
+Карманник затерялся в толпе	The pickpocket vanished into the crowd
+Арестуй карманника	Arrest the pickpocket
+Карманник пойман, кошелёк вернули	Pickpocket caught, wallet returned
+Рация: «Трое хулиганов пугают очередь за мороженым»	Radio: "Three hooligans are scaring the ice cream queue"
+Разберись с хулиганами	Deal with the hooligans
+Очередь занята!	This queue is taken!
+Успокой хулиганов	Calm the hooligans down
+Порядок восстановлен, мороженое цело	Order restored, ice cream unharmed
+Кто-то припарковался на тротуаре. И на совести	Someone parked on the pavement. And on their conscience
+Машина стоит поперёк тротуара и делает вид, что так и было	A car is blocking the pavement and pretending it was always there
+Рация: «{0}»	Radio: "{0}"
+Выпиши штраф за парковку	Write a parking ticket
+Штраф	Ticket
+Я на минутку! Вчера!	I'll only be a minute! Yesterday!
+А где написано, что нельзя? Ах, вот тут...	Where does it say I can't? Oh, right there...
+Это не моя. То есть моя. То есть уже ваша?	It's not mine. I mean it is. I mean, it's yours now?
+Штраф выписан	Ticket written
+Смена	Shift
+Пять вызовов подряд	Five calls in a row
+Премия +$600	Bonus +$600
+Чтобы закончить смену, выйди из машины и отойди от неё	To end the shift, get out and walk away from the car
+Ждём вызова. Устал: выйди из машины и отойди	Waiting for a call. Tired? Get out and walk away
+Вернись в машину. Или отойди, чтобы закончить смену	Get back in the car. Or walk away to end the shift
+Смена окончена. Вызовов: {0}, заработано ${1}	Shift over. Calls: {0}, earned ${1}
+Работа: скорая помощь	Job: ambulance
+Работа: пожарные	Job: firefighters
+Работа: патруль	Job: patrol
+ПОЖАРНАЯ ЧАСТЬ	FIRE STATION
