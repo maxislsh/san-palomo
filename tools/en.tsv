@@ -3540,3 +3540,129 @@ ${0} в час	${0} an hour
 Кубок на полке	A cup on the shelf
 Стать чемпионом Кубка Паломо	Become the Palomo Cup champion
 Комета	Comet
+Стриж	Swift
+Капитан Рохас	Captain Rojas
+Форма пилота	Pilot uniform
+Бочка!	Barrel roll!
+Взлёт	Takeoff
+Разгонись, оторвись от полосы и набери шестьдесят метров	Build up speed, leave the runway and climb to sixty meters
+Держи газ до отрыва. На сорока метрах полосы ещё рано, на ста уже пора	Hold the throttle until liftoff. At forty meters of runway it's too early, at a hundred it's time
+Змейка	Slalom
+Восемь колец влево и вправо	Eight rings, left and right
+Начинай поворот за секунду до кольца	Start the turn a second before the ring
+Бреющий полёт	Low pass
+Над морем, не выше пятнадцати метров	Over the sea, no higher than fifteen meters
+У воды самолёт выравнивается сам, просто не тяни вверх	Near the water the plane levels itself, just don't pull up
+Три бочки	Three rolls
+Три оборота через крыло, потом кольцо	Three full rolls, then a ring
+Посадка	Landing
+Сядь и остановись у креста	Touch down and stop at the cross
+Сбрось газ и снижайся. После касания держи тормоз	Cut the throttle and descend. Hold the brake after touchdown
+Экзамен на «Стриже»	Exam in the Swift
+Реактивный круг над всем городом	A jet lap over the whole city
+Скорость двести восемьдесят на прямой. Перед поворотом отпускай газ	Two hundred and eighty on the straight. Ease off before the turn
+золото	gold
+серебро	silver
+бронза	bronze
+Пляж набережной	Waterfront beach
+Крыша мира: Белый хребет	Roof of the world: White Ridge
+Почта, еда и новая гитара	Mail, food and a new guitar
+Причал	Pier
+Лагерь	Camp
+Опушка	Forest edge
+Горячий суп спасателям	Hot soup for the rescuers
+Лыжники	Skiers
+Спасатели на склоне	Rescuers on the slope
+Гнилые топи в шторм	Rotten Swamps in a storm
+Лекарства рыбакам, пока не смыло причал	Medicine for the fishermen before the pier washes away
+Плот	Raft
+Дом на сваях	House on stilts
+Аэропорт	Airport
+Аэропорт Сан-Паломо	San Palomo Airport
+Капитан Рохас: «Лицензия у тебя. Небо тоже».	Captain Rojas: "You have the license. And the sky."
+Капитан Рохас: «Научу летать за {0} уроков. Сдано: {1}».	Captain Rojas: "I'll teach you to fly in {0} lessons. Passed: {1}."
+Лётная школа	Flight school
+Прыжки на точность	Precision jumps
+рекорд {0}	best {0}
+Грузы с парашютом	Parachute cargo
+Твой «Стриж» на стоянке	Your Swift is parked
+у ангара	by the hangar
+Купить «Стрижа»	Buy the Swift
+«Стриж» твой	The Swift is yours
+Стоит у ангара, напротив терминала	Parked by the hangar, across from the terminal
+нужна лицензия	license required
+Рейс на Изумрудный остров	Flight to Emerald Island
+Рейс в Порто-Луну	Flight to Porto Luna
+С погоней на борт не пускают	No boarding while you're being chased
+Лицензия: форма пилота, $5000 и право купить «Стрижа».	The license gives you a pilot uniform, $5000 and the right to buy the Swift.
+закрыт	locked
+новый	new
+Лётная школа: 	Flight school: 
+Пять ящиков на три точки. Кольцо на земле показывает, куда упадёт ящик.	Five crates for three spots. The ring on the ground shows where the crate will land.
+Груз: 	Cargo: 
+Бочка: кнопка «Р». В какую сторону рулишь, туда и крутит	Barrel roll: the H button. It rolls the way you steer
+Бочка: клавиша E. В какую сторону рулишь, туда и крутит	Barrel roll: the E key. It rolls the way you steer
+Капитан Рохас: «{0}»	Captain Rojas: "{0}"
+Самолёт разбит	The plane is wrecked
+Ты бросил самолёт	You left the plane
+Бочка {0} из {1}	Roll {0} of {1}
+Сядь на полосу и остановись у креста	Land on the runway and stop at the cross
+высота {0}	altitude {0}
+Ты сел мимо полосы	You landed off the runway
+Полоса осталась позади	You overshot the runway
+Кольцо {0} из {1}	Ring {0} of {1}
+Слишком высоко, прижмись к воде	Too high, get down to the water
+Слишком высоко	Too high
+Мимо кольца, развернись	Missed the ring, turn around
+до креста {0} м	{0} m from the cross
+{0}. Для бронзы нужно {1}	{0}. Bronze needs {1}
+Лицензия пилота	Pilot license
++$5000 · форма в шкафу	+$5000 · uniform in the wardrobe
+Капитан Рохас: «Поздравляю, коллега. „Стриж“ ждёт покупателя»	Captain Rojas: "Congratulations, colleague. The Swift is waiting for a buyer"
+Следующий урок: «{0}»	Next lesson: {0}
+Прыжок {0} из {1} · ветер {2} м/с	Jump {0} of {1} · wind {2} m/s
+В падении рули пальцем, парашют: «Прыжок». Чем позже откроешь, тем точнее	Steer the fall with your finger, parachute: Jump. The later you open it, the more precise you are
+В падении рули WASD, парашют: пробел. Чем позже откроешь, тем точнее	Steer the fall with WASD, parachute: Space. The later you open it, the more precise you are
+Приземлись в центр круга	Land in the center of the circle
+Жёсткая посадка	Hard landing
+Кольцо: +15	Ring: +15
+{0} м	{0} m
+Ты заблудился в небе	You got lost in the sky
+В самый центр!	Dead center!
+Отлично	Excellent
+В круге	In the circle
+Мимо круга	Outside the circle
+{0} м · +{1} очков	{0} m · +{1} points
+Приземлились	Landed
+Груз разбился вместе с самолётом	The cargo was lost with the plane
+Капитан Рохас: «{0}. Не перепутай, где суп, а где парашют»	Captain Rojas: "{0}. Don't mix up the soup and the parachute"
+Ящиков: {0}	Crates: {0}
+Сбросить груз	Drop cargo
+Слишком низко, парашют не раскроется	Too low, the parachute won't open
+точно в крест!	right on the cross!
+хорошо, в круге	good, in the circle
+рядом, донесут руками	close, they'll carry it
+{0}: {1} {2} м	{0}: {1} {2} m
+Чайки говорят спасибо	The seagulls say thank you
+Кому-то сегодня повезло	Someone got lucky today
+Капитан Рохас: «Я этого не видела»	Captain Rojas: "I didn't see that"
+Мимо на {0} м. {1}	Missed by {0} m. {1}
+Ящики кончились	Out of crates
+Возвращайся и сядь на полосу	Go back and land on the runway
+высота {0} м	altitude {0} m
+Груз доставлен	Cargo delivered
+ · лишних ящиков: {0}	 · crates left: {0}
+Аэропорт: школа, прыжки, грузы, рейсы	Airport: school, jumps, cargo, flights
+Аэропорт и лётная школа	Airport and flight school
+АЭРОПОРТ САН-ПАЛОМО	SAN PALOMO AIRPORT
+ЛЁТНАЯ ШКОЛА	FLIGHT SCHOOL
+Небо	Sky
+Сдать все уроки лётной школы	Pass every flight school lesson
+Золотые крылья	Golden wings
+Все уроки на золото	Gold in every lesson
+В яблочко	Bullseye
+Золото в прыжках на точность	Gold in precision jumps
+Небесный курьер	Sky courier
+Выполнить все три грузовых рейса	Complete all three cargo flights
+Сбрось груз: 	Drop cargo: 
+Сбрось груз: {0}	Drop cargo: {0}
