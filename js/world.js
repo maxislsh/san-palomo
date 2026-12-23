@@ -430,8 +430,9 @@ function buildFerris() {
 }
 
 /* ---------- небо, солнце, море ---------- */
-const SKY = [[0, '#0b1233', '#27305c', '#8ea6ff', .42, '#5f6cab', .95], [5, '#0f1840', '#39406e', '#8ea6ff', .42, '#5f6cab', .95], [6.6, '#41619e', '#f3ab7c', '#ffb27a', .75, '#a99aa6', .55], [9, '#3a80cc', '#cfe2ec', '#fff0d6', 1.15, '#b9cfe0', .62], [15.5, '#3c80c8', '#dfe2d8', '#ffedc8', 1.15, '#bccbd8', .62], [17.6, '#4b74b8', '#f6c98c', '#ffc37a', 1.1, '#c4b2ac', .58], [19.2, '#4a4c94', '#f98d55', '#ff8a48', .85, '#a98a9c', .52], [20.4, '#22265c', '#a4557a', '#ff7a5a', .28, '#7a6ea4', .8], [21.6, '#0d1438', '#2c3363', '#8ea6ff', .42, '#5f6cab', .95], [24, '#0b1233', '#27305c', '#8ea6ff', .42, '#5f6cab', .95]].map(k => [k[0], new THREE.Color(k[1]), new THREE.Color(k[2]), col(k[3]), k[4], col(k[5]), k[6]]);
+const SKY = [[0, '#0b1233', '#27305c', '#9db4ff', .5, '#56659c', .6], [5, '#0f1840', '#39406e', '#9db4ff', .5, '#56659c', .6], [6.6, '#41619e', '#f3ab7c', '#ffb27a', .75, '#a99aa6', .55], [9, '#3a80cc', '#cfe2ec', '#fff0d6', 1.15, '#b9cfe0', .62], [15.5, '#3c80c8', '#dfe2d8', '#ffedc8', 1.15, '#bccbd8', .62], [17.6, '#4b74b8', '#f6c98c', '#ffc37a', 1.1, '#c4b2ac', .58], [19.2, '#4a4c94', '#f98d55', '#ff8a48', .85, '#a98a9c', .52], [20.4, '#22265c', '#a4557a', '#ff7a5a', .28, '#7a6ea4', .8], [21.6, '#0d1438', '#2c3363', '#9db4ff', .5, '#56659c', .6], [24, '#0b1233', '#27305c', '#9db4ff', .5, '#56659c', .6]].map(k => [k[0], new THREE.Color(k[1]), new THREE.Color(k[2]), col(k[3]), k[4], col(k[5]), k[6]]);
 let sun, hemi, sky, sea; const SUND = V3(0, 1, 0), _c1 = new THREE.Color(), _c2 = new THREE.Color();
+function seaMap() { const d = new Uint8Array(HNX * HNZ * 4); for (let i = 0; i < HNX * HNZ; i++) d[i * 4] = clamp((HM[i] + 12) / 15 * 255, 0, 255); const t = new THREE.DataTexture(d, HNX, HNZ, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; } // глубина: мель, прибой
 function buildSky() {
   scene.fog = new THREE.Fog(0xffffff, 90, OPT.hi ? 640 : 420);
   sun = new THREE.DirectionalLight(0xffffff, 1); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const c = sun.shadow.camera; c.left = c.bottom = -62; c.right = c.top = 62; c.near = 10; c.far = 330; sun.shadow.bias = -.0006; sun.shadow.normalBias = .06; scene.add(sun, sun.target); hemi = new THREE.HemisphereLight(0xffffff, 0x8a7458, .6); scene.add(hemi);
@@ -442,18 +443,18 @@ function buildSky() {
     float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
     void main(){vec3 v=normalize(d);float y=max(v.y,0.);vec3 c=mix(hor,top,pow(smoothstep(0.,.62,y),.62));float s=max(dot(v,sd),0.);
     c+=sc*(pow(s,6.)*.22+pow(s,90.)*.4)*(1.-n*.8);c=mix(c,vec3(1.,.97,.86),smoothstep(.9988,.9993,s)*(1.-n*.2));
-    if(v.y>.01){vec2 p=v.xz/(v.y+.12)*1.25+t*.004;float k=ns(p)*.55+ns(p*2.1)*.28+ns(p*4.7)*.17;k=smoothstep(.52,.86,k)*smoothstep(.01,.18,v.y);c=mix(c,mix(hor*1.06,vec3(1.),.35)*(1.-n*.72),k*.7);
+    if(v.y>.01){vec2 p=v.xz/(v.y+.12)*1.25+t*.004;float k=ns(p)*.55+ns(p*2.1)*.28+ns(p*4.7)*.17;float k0=k;k=smoothstep(.5,.84,k)*smoothstep(.01,.18,v.y);vec2 q2=p+normalize(sd.xz+.001)*.16;float kl=ns(q2)*.55+ns(q2*2.1)*.28+ns(p*9.3)*.17;float lt=clamp(.55+(k0-kl)*2.6,0.,1.);vec3 cd=mix(mix(hor,top,.45)*.86,mix(hor*1.06,vec3(1.),.55)+sc*.12,lt);cd+=sc*pow(s,8.)*.5*(1.-k*.6);c=mix(c,cd*(1.-n*.72),k*.82);
     vec2 g=floor(v.xz/(v.y+.35)*150.);float q=h(g);c+=step(.9975,q)*n*(.4+.6*h(g+3.))*(1.-k)*smoothstep(.05,.3,v.y);}
     gl_FragColor=vec4(c,1.);}` })); sky.frustumCulled = false; sky.renderOrder = -1; scene.add(sky);
-  sea = new THREE.Mesh(new THREE.PlaneGeometry(3200, 3200, 1, 1).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, fog: false, uniforms: { hor: { value: _c1.clone() }, top: { value: _c1.clone() }, sc: { value: _c1.clone() }, sd: { value: SUND }, t: { value: 0 }, n: { value: 0 }, fogF: { value: 640 } },
+  sea = new THREE.Mesh(new THREE.PlaneGeometry(3200, 3200, 1, 1).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, fog: false, uniforms: { hor: { value: _c1.clone() }, top: { value: _c1.clone() }, sc: { value: _c1.clone() }, sd: { value: SUND }, t: { value: 0 }, n: { value: 0 }, fogF: { value: 640 }, hm: { value: seaMap() }, hb: { value: new THREE.Vector4(HX0, HZ0, (HNX - 1) * HC, (HNZ - 1) * HC) } },
     vertexShader: 'varying vec3 w;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}',
-    fragmentShader: `varying vec3 w;uniform vec3 top,hor,sc,sd;uniform float t,n,fogF;
+    fragmentShader: `varying vec3 w;uniform vec3 top,hor,sc,sd;uniform float t,n,fogF;uniform sampler2D hm;uniform vec4 hb;
     float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
     float H(vec2 p){return ns(p*.16+t*.25)+ns(p*.42-t*.4)*.5+ns(p*1.1+t*.7)*.22;}
     void main(){vec3 V=cameraPosition-w;float D=length(V);V/=D;float a=clamp(60./D,.05,1.);vec2 e=vec2(.6,0.);float b=H(w.xz);vec3 N=normalize(vec3((b-H(w.xz+e.xy))*a,1.,(b-H(w.xz+e.yx))*a));
-    float f=pow(1.-max(dot(N,V),0.),4.);vec3 deep=mix(vec3(.05,.36,.45),vec3(.02,.05,.12),n)*mix(vec3(1.),hor*1.3,.35);vec3 c=mix(deep,mix(hor,top,.35),f*.8+.1);
-    vec3 R=reflect(-V,N);c+=sc*pow(max(dot(R,sd),0.),70.)*.9;c+=smoothstep(1.32,1.5,b)*.22*(1.-n*.7)*a;c=mix(c,hor,smoothstep(120.,fogF*1.6,D));gl_FragColor=vec4(c,mix(.86,1.,smoothstep(10.,90.,D)));}` })); sea.position.y = SEA; scene.add(sea);
+    vec2 hu=(w.xz-hb.xy)/hb.zw;float dp=(hu.x<0.||hu.y<0.||hu.x>1.||hu.y>1.)?9.:-1.3-(texture2D(hm,hu).r*15.-12.);float sl=1.-smoothstep(0.,3.6,dp);float f=pow(1.-max(dot(N,V),0.),4.);vec3 deep=mix(vec3(.05,.36,.45),vec3(.02,.05,.12),n)*mix(vec3(1.),hor*1.3,.35);vec3 c=mix(deep,mix(hor,top,.35),f*.8+.1);
+    c=mix(c,mix(vec3(.16,.62,.62),vec3(.03,.1,.17),n)*mix(vec3(1.),hor*1.25,.4),sl*.6*(1.-f*.7));vec3 R=reflect(-V,N);c+=sc*pow(max(dot(R,sd),0.),70.)*.9;c+=smoothstep(1.32,1.5,b)*.22*(1.-n*.7)*a;vec3 Ns=normalize(N+vec3(ns(w.xz*3.1+t*1.3)-.5,0.,ns(w.xz*3.4-t*1.1)-.5)*.22);c+=sc*pow(max(dot(reflect(-V,Ns),sd),0.),420.)*1.6*(1.-n*.5);float fw=sin(dp*3.4+t*.9+ns(w.xz*.22)*5.)*.5+.5,fm=smoothstep(.72,1.,fw)*smoothstep(1.5,.2,dp)+smoothstep(.42,.05,dp+ns(w.xz*.8+t*.3)*.3);fm*=step(dp,1.6)*(.55+.45*ns(w.xz*2.3+t*.2));c=mix(c,vec3(1.)*(1.-n*.62)*mix(vec3(1.),hor,.25),clamp(fm,0.,1.)*.75);c=mix(c,hor,smoothstep(120.,fogF*1.6,D));gl_FragColor=vec4(c,mix(mix(.9,.58,sl*(1.-f)),1.,smoothstep(10.,90.,D)));}` })); sea.position.y = SEA; scene.add(sea);
 }
 function setSky(h, px, pz, time) {
   let k = 0; while (SKY[k + 1][0] < h) k++; const a = SKY[k], b = SKY[k + 1], t = (h - a[0]) / (b[0] - a[0]), u = sky.material.uniforms;
@@ -462,7 +463,7 @@ function setSky(h, px, pz, time) {
   const n = W.night = h < 6 ? 1 - smooth(5, 6.4, h) : smooth(18.9, 20.6, h); u.n.value = n; u.t.value = time; u.sc.value.copy(sun.color).lerp(_c2.set(0xffffff), .3);
   scene.fog.color.copy(u.hor.value); const s = sea.material.uniforms; s.hor.value.copy(u.hor.value); s.top.value.copy(u.top.value); s.sc.value.copy(u.sc.value); s.t.value = time; s.n.value = n; s.fogF.value = scene.fog.far; if (WX.m) WX.sky();
   sky.position.set(px, 0, pz); sea.position.x = Math.round(px / 50) * 50; sea.position.z = Math.round(pz / 50) * 50; const q = 124 / 2048; const sx = Math.round(px / 2) * 2, sz = Math.round(pz / 2) * 2; sun.target.position.set(sx, 0, sz); sun.position.set(sx, 0, sz).addScaledVector(SUND, 170);
-  for (const f of ['f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'win']) MATS[f].emissiveIntensity = n * .85; MATS.shop.emissiveIntensity = n * .95; MATS.sign.emissiveIntensity = .12 + n * .8; W.lampGlow.material.opacity = n * .9; W.lampPool.material.opacity = n * .62; W.lampGlow.visible = W.lampPool.visible = n > .02; W.beacon.material.opacity = (.25 + n) * (.5 + .5 * Math.sin(time * 3));
+  for (const f of ['f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'win']) MATS[f].emissiveIntensity = n * .85; MATS.shop.emissiveIntensity = n * .95; MATS.sign.emissiveIntensity = .12 + n * .8; W.lampGlow.material.opacity = n * .9; W.lampPool.material.opacity = n * .8; W.lampGlow.visible = W.lampPool.visible = n > .02; W.beacon.material.opacity = (.25 + n) * (.5 + .5 * Math.sin(time * 3));
 }
 // 0 — движение север-юг, 1 — запад-восток
 const TLC = ['#ff2a18', '#ffb020', '#2dff6a'].map(col);

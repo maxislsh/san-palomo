@@ -1815,3 +1815,14 @@ world.js:00111/01001/01001/01001/01001/01001/10001	10000/10000/10000/10000/10000
 Достижений за прошлые дела: {0}. Премия ${1}. Список в телефоне	Achievements for past deeds: {0}. Bonus ${1}. The list is in your phone
 Открыто {0} из {1}. За каждое платят.	{0} of {1} unlocked. Each one pays.
 фоторежим	photo mode
+Фон: 	Background: 
+размыт	blurred
+чёткий	sharp
+Открытки	Postcards
+Кассеты	Tapes
+Особые прыжки	Special jumps
+Легендарные звери	Legendary animals
+День {0}, {1} км за рулём	Day {0}, {1} km driven
+Эффекты: свечение, лучи, тени в углах	Effects: glow, sun rays, corner shadows
+лёгкие	light
+полные	full

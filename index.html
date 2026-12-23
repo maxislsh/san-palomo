@@ -27,11 +27,11 @@
   <div id="tr">
     <div id="clock">17:20</div><div id="money">$0</div>
     <div id="bars"><i class="hp"><u id="hpb"></u></i><i class="ar"><u id="arb"></u></i></div>
-    <button id="weap" aria-label="Сменить оружие"><span id="wn">Кулаки</span><b id="wa"></b></button>
+    <button id="weap" aria-label="Сменить оружие"><img id="wi" alt="" hidden><span id="wn">Кулаки</span><b id="wa"></b></button>
     <div id="stars" aria-label="Уровень розыска"></div>
   </div>
   <button id="mapbtn" aria-label="Открыть карту"><canvas id="mini" width="360" height="360"></canvas></button>
-  <div id="speed" hidden><b id="spv">0</b><span>км/ч</span><em id="spn"></em><i id="nos" hidden><u></u></i></div>
+  <div id="speed" hidden><canvas id="gauge" width="240" height="240"></canvas><b id="spv">0</b><span>км/ч</span><em id="spn"></em><i id="nos" hidden><u></u></i></div>
   <div id="scope" hidden></div><div id="cross" hidden></div><div id="hitm"></div>
   <button id="prompt" hidden></button>
   <div id="toasts"></div><div id="saved"></div><div id="zone"></div><div id="combo"></div><div id="stunt" hidden></div><div id="gym" hidden><span></span><i><s></s><u></u></i></div><div id="dance" hidden><span></span><u></u><i></i></div>
@@ -53,10 +53,12 @@
 </div>
 
 <div id="mapv" hidden><canvas id="bigmap"></canvas><i id="mapc"></i><div id="mapui"><h2>Карта</h2><p id="maptip"></p><p id="mapst"></p><div class="mb"><button id="mz1" aria-label="Приблизить">+</button><button id="mz0" aria-label="Отдалить">−</button><button id="mlg">Скрыть</button><button id="mclose">Закрыть</button></div><div id="maplg"></div></div></div>
-<div id="menu" hidden><div class="card"><h2 id="mt"></h2><p id="mp"></p><div id="ml"></div><button id="mx">Закрыть</button></div></div>
+<div id="menu" hidden><div class="card"><h2 id="mt"></h2><p id="mp"></p><div id="ml"></div><button id="mx">Закрыть</button></div><div id="pst"></div></div>
 
 <main id="start">
-  <div class="t"><h1>Сан-<br>Паломо</h1><p>Город у моря, где любую машину можно одолжить. Макс Вега вернулся домой, а его улицу держит банда «Шакалы».</p>
+  <div id="poster" aria-hidden="true"><i class="sunset"></i><svg viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice"><path fill="#a8415a" d="M0 330h60v-90h70v60h50V170h80v130h40v-60h90v70h60V130h26V90h30v40h30v180h70v-90h90v110h60V200h70v60h60V110h90v190h50v-80h80v100h60V180h70v130h60v-70h80v90h60v-120h90v130h50v180H0z"/><path fill="#5e2447" d="M0 400h110v-60h120v70h140v-90h90v80h170v-50h130v60h150v-100h110v90h160v-60h120v70h140v-80h160v170H0z"/><path fill="#1c1526" d="M0 455q400-34 800-14t800-10v80H0z"/><g fill="#1c1526"><g id="palm"><path d="M1290 470q26-150 4-300l12-2q30 150 14 302z"/><path d="M1300 172q-70-54-150-6 74-14 148 12-92-10-128 66 58-50 132-62-54 34-50 108 24-68 54-104 40 28 56 96 14-66-46-100 76 2 126 52-28-74-120-66 66-34 132-10-66-58-142 8 22-60-18-104-6 62-14 110z"/></g><use href="#palm" transform="translate(620 180) scale(.62)"/><use href="#palm" transform="translate(-330 128) scale(.74)"/></g></svg></div>
+  <div id="dip"></div><p id="cap"></p>
+  <div class="t"><h1><i></i>Сан-<br>Паломо</h1><p>Город у моря, где любую машину можно одолжить. Макс Вега вернулся домой, а его улицу держит банда «Шакалы».</p>
     <div class="go"><button id="bPlay" class="pri" disabled>Строю город…</button><button id="bNew" hidden>Начать заново</button><button id="bSet">Настройки</button><button id="bHelp">Управление</button><button id="bLang"></button><button id="bHome" hidden>На экран «Домой»</button></div></div>
 </main>
 <div id="fade"></div>
