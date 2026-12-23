@@ -14,7 +14,7 @@ const CHAR = {
   /* внешность поверх наряда */
   dress(o, L, name) {
     if (L.g === 'f') { o.fem = 1; for (const k of ['stubble', 'beard', 'must', 'goat', 'big']) delete o[k]; if (!L.hs) { delete o.wavy; o.hm = 'H_Braid01'; } if (name === 'bare') { o.shirt = '#2a2a33'; delete o.tank; } }
-    if (L.hs?.startsWith('H_')) { delete o[L.hs]; o.hm = L.hs; } o.eye = o.eye || '#3f7fb8'; if (L.ey === 'b') o.ey = 1; if (L.sk) { if (o.shirt === o.skin) o.shirt = L.sk; o.skin = L.sk; } if (L.co && L.co !== COAT0 && name === 'hero') { const c = new THREE.Color(L.co).multiplyScalar(1.35); o.shirt = '#' + c.setRGB(Math.min(1, c.r), Math.min(1, c.g), Math.min(1, c.b)).getHexString(); if (o.hood) o.hood = '#' + new THREE.Color(L.co).getHexString(); }
+    if (L.hs?.startsWith('H_')) { delete o[L.hs]; o.hm = L.hs; } o.eye = o.eye || '#3f7fb8'; if (L.ey === 'b') o.ey = 1; if (L.sk) { if (o.shirt === o.skin) o.shirt = L.sk; o.skin = L.sk; } if (L.co && L.co !== COAT0 && name === 'hero') { const c = new THREE.Color(L.co); o.shirt = '#' + c.multiplyScalar(Math.min(1.35, 1 / Math.max(c.r, c.g, c.b))).getHexString(); if (o.hood) o.hood = '#' + new THREE.Color(L.co).getHexString(); }
     const b = LOOKF[L.bo || 0], c = FACE[L.fc || 0]; if (+L.bo) o.bo = [b[1], b[2]]; if (+L.fc) o.fc = [c[1], c[2]]; if (L.ag) o.ag = 1; return o;
   },
   /* тексты: имя и род меняются прямо на экране, где бы строка ни появилась */
