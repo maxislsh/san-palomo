@@ -1555,3 +1555,151 @@ world.js:00111/01001/01001/01001/01001/01001/10001	10000/10000/10000/10000/10000
 Открывай игру с новой иконки	Open the game from the new icon
 Сначала скопировать сохранение	Copy your save first
 У иконки своё сохранение. Чтобы не потерять прогресс, скопируй код здесь и вставь его в настройках после первого запуска с иконки.	The icon keeps its own save. To carry your progress over, copy the code here and paste it in Settings after you first launch from the icon.
+Управляющий	Bank manager
+Паяльник	Solder
+Банк	Bank
+Доска: ограбление банка	Board: bank heist
+Тихо	Quiet
+Ночью через окно со двора. Обойти охрану и открыть замок на слух.	At night, through the courtyard window. Get past the guards and crack the lock by ear.
+Жучки в щитках	Bugs in the boxes
+Громко	Loud
+Через парадную дверь с буром. Больше всего денег и больше всего стрельбы.	Through the front door with a drill. The most money and the most shooting.
+Бур со стройки	Drill from the site
+Хитро	Sly
+В форме инкассаторов. Управляющий сам откроет хранилище, но скоро приедут настоящие.	Dressed as cash couriers. The manager opens the vault himself, but the real ones are on their way.
+Броневик банка	The bank's armored van
+Взломщик	Safecracker
+Замки ей поддаются быстро	Locks open quickly for her
+Дешевле, но возится дольше	Cheaper, but takes longer
+Прикрытие	Backup
+Охраны и подмоги будет меньше	Fewer guards and reinforcements
+Дешевле, но шуму от него больше	Cheaper, but makes more noise
+Машина для отхода	Getaway car
+Быстрая и крепкая машина, меньше звёзд	A fast, tough car and fewer stars
+Дешевле, но машина так себе	Cheaper, but the car is so-so
+Тревога!	Alarm!
+Тебя замечают	You are being noticed
+Тебя заметили	You were spotted
+Банк «Паломо Траст»	Palomo Trust Bank
+ПАЛОМО ТРАСТ	PALOMO TRUST
+ВАШИ ДЕНЬГИ\nУ НАС	YOUR MONEY\nIS WITH US
+КАССА	TELLER
+Охрана тебя услышала	The guards heard you
+Спросить о вкладе	Ask about a deposit
+Кассир: «Полтора процента годовых. Не смейтесь, пожалуйста».	Teller: "One and a half percent a year. Please don't laugh."
+Кассир: «Вклад „Надёжный“. Название придумали до ограблений».	Teller: "It's called the Reliable deposit. We named it before the robberies."
+Кассир: «Ваша фамилия Вега? Одну минуту, я позову охрану».	Teller: "Your last name is Vega? One minute, I'll call security."
+Доска плана: ограбление банка	Plan board: bank heist
+После прошлого раза в банке удвоили охрану. Она устанет через {0} дн.	The bank doubled its guards after last time. They will get tired in {0} days.
+Самый толстый сейф в городе. Сначала надо посмотреть, что внутри.	The fattest safe in town. First we need to see what's inside.
+Начать разведку	Start scouting
+Поменять план	Change the plan
+План: {0}	Plan: {0}
+В деле: {0}. Команде уйдёт {1}% добычи.	Crew: {0}. They take {1}% of the loot.
+Подготовка: {0}	Setup: {0}
+Начать ограбление	Start the heist
+Как войдём?	How do we get in?
+От плана зависят подготовка, добыча и отход.	The plan decides the setup, the loot and the getaway.
+до ${0} 000	up to ${0},000
+Хорошие люди берут больше, но с ними проще.	Good people charge more, but they make it easier.
+Взломать замок	Crack the lock
+Касайся круга, когда стрелка на зелёном. Поведи палец слева, чтобы отойти	Tap the dial when the needle is on green. Drag on the left to step away
+Жми E, когда стрелка на зелёном. Отойти — любая клавиша движения	Press E when the needle is on green. Any movement key steps away
+Уходи через {0}	Leave through {0}
+Забирай деньги или уходи через {0}	Grab money or leave through {0}
+Набери денег в хранилище	Grab the money in the vault
+Деньги в сумку	Bagging the money
+Присмотреться	Have a look around
+(по рации) «Паломо Траст», центр, колонны у входа. Там лежат деньги Вельда, Барона и половины мэрии.	(on the radio) Palomo Trust, downtown, columns at the entrance. It holds the money of Veld, the Baron and half of city hall.
+То есть жаловаться в полицию никто не пойдёт.	So nobody will go complaining to the police.
+(по рации) Соображаешь. Зайди как клиент и посмотри три вещи: камеры, охрану и дверь хранилища.	(on the radio) Now you get it. Go in as a customer and check three things: the cameras, the guards and the vault door.
+Загляни в банк «Паломо Траст» в центре	Visit Palomo Trust Bank downtown
+Посмотри, куда смотрят камеры	See where the cameras point
+Камеры	Cameras
+Одна камера, прямо над хранилищем. Пульт слева, за стойкой	One camera, right above the vault. The panel is on the left, behind the counter
+Посмотри, как ходит охрана	See how the guards walk
+Охрана	Guards
+Вам чем-нибудь помочь?	May I help you?
+Подойди ближе и рассмотри дверь хранилища	Get closer and study the vault door
+Хранилище	Vault
+Молодой человек! Это служебная зона. Вы хотели открыть вклад?	Young man! This is a staff area. Did you want to open a deposit?
+Скорее закрыть. Чужой.	Close one, actually. Somebody else's.
+Простите?	Pardon?
+Говорю, красивая дверь.	I said it's a beautiful door.
+(по рации) Ну что?	(on the radio) Well?
+Замок старый, охраны немного, окно во двор без решётки. Жду всех у доски в гараже.	The lock is old, there are few guards, and the courtyard window has no bars. Meet me at the board in the garage.
+Выбери план и команду на доске у гаража	Pick a plan and a crew on the board by the garage
+(по рации) Сигнализация банка идёт через три щитка в соседних кварталах. Поставь жучки, и ночью она будет молчать.	(on the radio) The bank alarm runs through three boxes in the nearby blocks. Bug them and it will stay silent at night.
+(по рации) Только быстро: как тронешь первый, техники выедут проверять.	(on the radio) Be quick: once you touch the first one, the technicians will come to check.
+Поставь жучок в щиток: {0} из 3	Bug the box: {0} of 3
+Жучок	Bug
+Техники выехали. Успей к двум другим щиткам	The technicians are on their way. Get to the other two boxes in time
+Эй! Это щиток банка!	Hey! That box belongs to the bank!
+Отбейся от техников	Fight off the technicians
+(по рации) Для двери хранилища нужен бур. Такой есть на стройке у пляжа, алмазный, красавец.	(on the radio) The vault door needs a drill. There is one at the building site by the beach, diamond-tipped, a beauty.
+И строители его просто отдадут?	And the builders will just hand it over?
+(по рации) Там теперь не строители. Там охрана. Возьми что-нибудь погромче.	(on the radio) No builders there now. Guards. Bring something loud.
+Поезжай на стройку у пляжа	Drive to the building site by the beach
+Стройка закрыта!	The site is closed!
+Разберись с охраной стройки	Deal with the site guards
+Подними ящик с буром	Pick up the crate with the drill
+Бур	Drill
+Бур в кузове пикапа	The drill is in the pickup bed
+Садись в пикап	Get in the pickup
+Отвези бур в гараж	Take the drill to the garage
+(по рации) Инкассаторы банка кружат по центру на зелёном фургоне. Нам нужен этот фургон и их форма.	(on the radio) The bank's couriers circle downtown in a green van. We need that van and their uniforms.
+И как его остановить?	And how do I stop it?
+(по рации) Стреляй или тарань, он крепкий. Только не взорви.	(on the radio) Shoot it or ram it, it's tough. Just don't blow it up.
+Останови фургон инкассаторов: стреляй или тарань	Stop the courier van: shoot it or ram it
+Это нападение на банк!	This is an attack on the bank!
+Разберись с инкассаторами	Deal with the couriers
+Садись в фургон	Get in the van
+Отвези фургон в гараж	Take the van to the garage
+Всё готово. Начинай ограбление с доски у гаража	Everything is ready. Start the heist from the board by the garage
+Паломо Траст	Palomo Trust
+Добыча ${0}, команде ушло {1}%	Loot: ${0}, the crew took {1}%
+В новостях говорят только о банке. Через пару дней можно повторить	The bank is all over the news. You can do it again in a couple of days
+Окно во двор я открыла. Дальше тихо: шаг, тень, шаг.	I opened the courtyard window. Quietly from here: step, shadow, step.
+Окно я открыл. Почти без шума. Ну, кот проснулся.	I opened the window. Almost no noise. Well, a cat woke up.
+Охрана ходит кругами?	Do the guards walk in circles?
+Да. Не попадайся им на глаза и не беги рядом. Сзади можно подойти и уложить одним ударом.	Yes. Stay out of their sight and don't run near them. You can sneak up from behind and drop them with one hit.
+Команда ждёт до ночи	The crew is waiting for night
+Подойди к окну банка со двора	Go to the bank window from the courtyard
+Оранжевое на полу — то, что видит охрана	Orange on the floor is what the guards can see
+Оранжевое на полу — то, что видит охрана. Shift шумит	Orange on the floor is what the guards can see. Shift is noisy
+Выключи камеру на пульте за стойкой	Turn off the camera at the panel behind the counter
+Пульт	Panel
+Камера ослепла	The camera is blind
+Открой дверь хранилища	Open the vault door
+окно	the window
+Ни звука. Банк узнает обо всём утром	Not a sound. The bank will find out in the morning
+Отвези добычу в гараж	Take the loot to the garage
+Бур заряжен, маски чистые. Заходим через парадную, как приличные люди.	The drill is loaded, the masks are clean. We go in through the front, like decent people.
+Клиентов не трогаем. Бур ставим сразу. Уходим морем.	Leave the customers alone. Set the drill at once. We leave by sea.
+Машина будет у входа. Катер у южного причала.	The car will be at the entrance. The boat is at the south pier.
+Начни налёт: войди в банк	Start the raid: enter the bank
+Это ограбление!	This is a robbery!
+Поставь бур у двери хранилища	Set the drill at the vault door
+Продержись, пока бур работает	Hold out while the drill works
+Чиню бур	Fixing the drill
+Бур заклинило! Подойди и почини	The drill is jammed! Go and fix it
+главный вход	the front door
+В машину!	Get in the car!
+Прорвись к южному причалу	Break through to the south pier
+Прыгай в катер у причала	Jump in the boat at the pier
+Уходи морем к маяку	Escape by sea to the lighthouse
+Форма сидит отлично. Только не беги и не доставай оружие, инкассаторы никогда не торопятся.	The uniform fits perfectly. Just don't run and don't pull a gun, couriers are never in a hurry.
+Сколько у нас времени?	How much time do we have?
+Настоящие приедут примерно через минуту. Как войдёшь, так и считай.	The real ones arrive in about a minute. The clock starts when you walk in.
+Садись в фургон инкассаторов	Get in the courier van
+Подъезжай к банку	Drive up to the bank
+Войди в банк	Enter the bank
+Подойди к управляющему	Walk up to the manager
+Инкассация? Вы сегодня рано.	Cash pickup? You are early today.
+Пробок не было. Бумаги нужны?	No traffic. Do you need the papers?
+Что вы, форма же настоящая. Прошу, дверь я открою.	Oh no, the uniform is real enough. This way, I'll open the door.
+Подозрения	Suspicion
+Приехали настоящие инкассаторы	The real couriers have arrived
+Охрана всё поняла	The guards figured it out
+Спокойно уезжай от банка	Drive away from the bank calmly
+Банк хватился денег! Фургон ищут по всему городу	The bank missed its money! The whole city is looking for the van
