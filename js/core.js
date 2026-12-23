@@ -37,9 +37,9 @@ addEventListener('keyup', e => { inp.keys[e.code] = false; });
 addEventListener('blur', () => { inp.keys = {}; inp.fire = inp.aim = false; });
 function pollInput() {
   const k = inp.keys, on = c => k[c] ? 1 : 0;
-  inp.x = clamp((on('KeyD') || on('ArrowRight')) - (on('KeyA') || on('ArrowLeft')) + inp.tx, -1, 1);
-  inp.y = clamp((on('KeyW') || on('ArrowUp')) - (on('KeyS') || on('ArrowDown')) + inp.ty, -1, 1);
-  inp.run = !!(k.ShiftLeft || k.ShiftRight) || Math.hypot(inp.tx, inp.ty) > .85;
+  inp.x = clamp((on('KeyD') || on('ArrowRight')) - (on('KeyA') || on('ArrowLeft')) + inp.tx + PAD.x, -1, 1);
+  inp.y = clamp((on('KeyW') || on('ArrowUp')) - (on('KeyS') || on('ArrowDown')) + inp.ty + PAD.y, -1, 1);
+  inp.run = !!(k.ShiftLeft || k.ShiftRight) || Math.hypot(inp.tx, inp.ty) > .85 || PAD.run;
   inp.space = !!k.Space || inp.tHand;
 }
 
