@@ -3,7 +3,7 @@
    Детальные текстуры лежат в data/: R,G — наклон, B — яркость. Собирает tools/textures.py */
 const REAL = {
   T: {}, H: {}, L: {}, on: false,
-  tex(n) { if (this.T[n]) return this.T[n]; const t = this.T[n] = new THREE.Texture(), i = new Image(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; const c = document.createElement('canvas'); c.width = c.height = 4; const g = c.getContext('2d'); g.fillStyle = '#808080'; g.fillRect(0, 0, 4, 4); t.image = c; t.needsUpdate = true; this.wait = this.wait || []; this.wait.push(new Promise(r => { i.onload = () => { t.image = i; t.needsUpdate = true; r(); }; i.onerror = r; })); i.src = 'data/' + n + '.webp'; return t; },
+  tex(n) { if (this.T[n]) return this.T[n]; const t = this.T[n] = new THREE.Texture(), i = new Image(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; const c = document.createElement('canvas'); c.width = c.height = 4; const g = c.getContext('2d'); g.fillStyle = '#808080'; g.fillRect(0, 0, 4, 4); t.image = c; t.needsUpdate = true; this.wait = this.wait || []; this.wait.push(new Promise(r => { i.onload = () => { t.image = i; t.needsUpdate = true; r(); }; i.onerror = r; })); i.src = TEXD[n]; return t; },
   // k: wall — стены и предметы, road, walk, land — рельеф, lawn
   patch(m, k, o = {}) {
     const S = this, tx = { wall: ['plaster'], road: ['asphalt'], asph: ['asphalt'], walk: ['plaster'], lawn: ['grass'], land: ['grass', 'sand', 'rock'], bark: ['bark'] }[k];

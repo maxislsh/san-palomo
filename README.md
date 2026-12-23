@@ -63,7 +63,7 @@ GANGS (четыре банды), районы ZONES и их хозяева G.gz,
 HERO (навыки `SK`, внешность `HERO.look`, примерка `fitMenu`), качалка и барбершоп (`INS`). SAVE: место продолжения, автозапись раз в минуту, перенос кодом. Тесты he.js barber|gym|cloth|hair|phone, sv.js.
 
 ## js/real.js, js/human.js, js/trees.js, js/cars.js: реалистичная графика
-REAL: материалы с рельефом и зернистостью, фасады, витрины, ночные окна; `REAL.set(hi)` переключает на простые материалы. HUM: люди из сеток MakeHuman (CC0), одежда вырезается из тела, вдали упрощённая модель. TREE: стволы и листва карточками, качаются на ветру. CARB: гладкие кузова по сечениям, стёкла и фары вырезаны из оболочки. Текстуры в `data/` собраны скриптами `tools/textures.py`, `tools/leaf.py`, `tools/people/`. Исходные данные людей: makehumancommunity/makehuman, лицензия CC0. Тесты: lk.js, cr2.js a|b|c, hu.js a|b|c, ba.js.
+REAL: материалы с рельефом и зернистостью, фасады, витрины, ночные окна; `REAL.set(hi)` переключает на простые материалы. HUM: люди из сеток MakeHuman (CC0), одежда вырезается из тела, вдали упрощённая модель. TREE: стволы и листва карточками, качаются на ветру. CARB: гладкие кузова по сечениям, стёкла и фары вырезаны из оболочки. Текстуры лежат в `tools/tex/`, в `data/tex.js` их упаковывает `node tools/pack-tex.js`; собраны они скриптами `tools/textures.py`, `tools/leaf.py`, `tools/people/`. Исходные данные людей: makehumancommunity/makehuman, лицензия CC0. Тесты: lk.js, cr2.js a|b|c, hu.js a|b|c, ba.js.
 
 ## English version
 
