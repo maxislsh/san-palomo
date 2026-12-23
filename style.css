@@ -121,3 +121,5 @@ h1{font:400 clamp(58px,11.500vw,150px)/.9 var(--d);margin:0;color:var(--sand);te
 @keyframes pin{from{transform:translateX(-60px);opacity:0}}
 .touch #wn{display:none}.touch #weap b{margin-top:0}@media(orientation:landscape){.touch #weap{grid-auto-flow:column;align-items:center;gap:7px}.touch #speed{width:92px;height:92px}.touch #gauge{width:98px;height:98px;right:-3px;bottom:-3px}.touch #speed b{font-size:24px}.touch #speed em{display:none}}
 @media(max-height:430px) and (orientation:landscape){#mx{position:sticky;bottom:0;box-shadow:0 0 0 6px var(--ink)}}
+
+@media(orientation:landscape) and (max-width:1240px){body:not(.touch) #tl{max-width:27vw}body:not(.touch) #toasts{width:36vw}}

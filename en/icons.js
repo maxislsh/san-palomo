@@ -11,6 +11,7 @@ const ICONS = {
   night: ['job', 'Night catch', g => { g.beginPath(); g.arc(11, 12, 9, .7, 5.2); g.quadraticCurveTo(9, 13, 17.9, 17.8); g.fill(); dot(g, 18, 6, 1.6); }],
   stunt: ['job', 'Moto freestyle', g => { ring(g, 5.6, 16.5, 3.6); ring(g, 18.4, 16.5, 3.6); line(g, 2.4, [5.6, 16.5, 10, 10.5, 15.5, 10.5, 18.4, 16.5]); line(g, 2.2, [15.8, 11, 14, 6.4, 17.6, 5.6]); line(g, 2.6, [6, 9, 11, 9.4]); }],
   jump: ['job', 'Special jump', g => { poly(g, [2, 20, 15, 20, 15, 11]); line(g, 2.2, [9, 9.5, 14.5, 4.6, 20.5, 6]); poly(g, [18, 2.2, 23, 7.6, 16.8, 9.6]); }],
+  gift: ['job', 'Santa and gifts', g => { g.fillRect(3.5, 10, 17, 11.5); g.fillRect(2.4, 6.6, 19.2, 2.8); line(g, 2.2, [12, 6.4, 7, 2.2, 5.6, 5.4, 12, 6.4, 17, 2.2, 18.4, 5.4, 12, 6.4]); }],
   sell: ['job', 'Sell a car', g => { carI(g, 9.5); g.font = '700 10px sans-serif'; txt(g, '$', 12, 5.4); }],
   food: ['shop', 'Food: heals', g => { g.beginPath(); g.arc(12, 10, 8.4, Math.PI, 0); g.fill(); g.fillRect(3, 11.6, 18, 3); g.beginPath(); g.moveTo(3.6, 16.2); g.lineTo(20.4, 16.2); g.quadraticCurveTo(20, 20.4, 16.5, 20.4); g.lineTo(7.5, 20.4); g.quadraticCurveTo(4, 20.4, 3.6, 16.2); g.fill(); }],
   cloth: ['shop', 'Clothes', g => poly(g, [8, 3, 10, 5, 14, 5, 16, 3, 22.5, 7.5, 19.6, 12, 17.4, 10.8, 17.4, 21, 6.6, 21, 6.6, 10.8, 4.4, 12, 1.5, 7.5])],
