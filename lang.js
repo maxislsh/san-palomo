@@ -1,0 +1,11 @@
+'use strict';
+/* Язык: русский из js/, английский из en/ (его собирает tools/build-en.js). Здесь же порядок загрузки скриптов */
+const LANG = (() => { try { const v = JSON.parse(localStorage.getItem('palomo-lang')); if (v === 'ru' || v === 'en') return v; if (localStorage.getItem('palomo-save')) return 'ru'; } catch (e) { } return (navigator.languages || [navigator.language || '']).some(l => /^(ru|uk|be|kk)/i.test(l)) ? 'ru' : 'en'; })();
+const LANGROW = LANG === 'en' ? ['Язык / Language', 'English'] : ['Язык / Language', 'Русский'];
+function setLang() { try { localStorage.setItem('palomo-lang', JSON.stringify(LANG === 'en' ? 'ru' : 'en')); } catch (e) { } location.reload(); }
+document.getElementById('bLang').textContent = LANG === 'en' ? 'Русский' : 'English'; document.getElementById('bLang').onclick = setLang;
+if (LANG === 'en') {
+  const T = { 'Сан-Паломо': 'San Palomo', 'Сан-': 'San', 'Паломо': 'Palomo', 'Кулаки': 'Fists', 'км/ч': 'km/h', 'Газ': 'Gas', 'Тормоз': 'Brake', 'Р': 'H', 'Карта': 'Map', 'Скрыть': 'Hide', 'Закрыть': 'Close', 'Строю город…': 'Building the city…', 'Начать заново': 'Start over', 'Настройки': 'Settings', 'Управление': 'Controls', 'Игровой мир': 'Game world', 'Сменить оружие': 'Change weapon', 'Уровень розыска': 'Wanted level', 'Открыть карту': 'Open the map', 'Трюк': 'Trick', 'Телефон': 'Phone', 'Приблизить': 'Zoom in', 'Отдалить': 'Zoom out', 'Город у моря, где любую машину можно одолжить. Макс Вега вернулся домой, а его улицу держит банда «Шакалы».': 'A seaside city where any car can be borrowed. Max Vega is back home, and a gang called the Jackals runs his street.' };
+  document.documentElement.lang = 'en'; document.title = 'San Palomo'; const w = document.createTreeWalker(document.body, 4); while (w.nextNode()) { const n = w.currentNode, t = n.data.trim(); if (T[t]) n.data = n.data.replace(t, T[t]); } for (const e of document.querySelectorAll('[aria-label]')) { const t = e.getAttribute('aria-label'); if (T[t]) e.setAttribute('aria-label', T[t]); }
+}
+for (const f of 'core icons world models entities missions extra parkour chapter2 boats stunts weapons interiors life lands hunt fish gangs chapter3 garage phone pad ui hero saves main'.split(' ')) document.write(`<script src="${LANG === 'en' ? 'en' : 'js'}/${f}.js"><\/script>`);

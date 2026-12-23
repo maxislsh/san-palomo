@@ -1,0 +1,20 @@
+'use strict';
+/* Сохранения: место в городе, автозапись раз в минуту, перенос между адресами кодом */
+const SAVE = {
+  t: 60, at: null, off: false, last: 0,
+  can() { return M.done.m1 && !M.cur && !player.dead && !G.cut && !G.credits; },
+  // где продолжить: пешком или в машине на твёрдой земле
+  spot() { const p = player, c = p.car; if (IN.cur) { const b = IN.cur.back; return this.at = { x: b.x, z: b.z, y: .2, h: b.h + Math.PI }; } if (!this.can() || PARA.on) return this.at; if (c) { if (c.s.heli || c.s.boat || c.s.police || c.s.plane || !c.grounded || c.hp <= c.s.hp * .2) return this.at; return this.at = { x: c.x, y: c.y, z: c.z, h: c.h, car: c.type, col: c.color, own: c.own?.id }; } if (p.onG && p.mode !== 'swim' && p.y > SEA) this.at = { x: p.x, y: p.y, z: p.z, h: p.h }; return this.at; },
+  restore() { const a = this.at; if (!a || !isFinite(a.x + a.y + a.z)) return false; const p = player; p.x = a.x; p.z = a.z; p.y = a.y + .1; p.h = CAM.yaw = a.h; p.vx = p.vy = p.vz = 0; if (a.car && VT[a.car]) { const e = a.own && G.gar?.L.find(q => q.id === a.own && q.hp > 0), c = e ? GAR.spawn(e, a.x, a.z, a.h) : new Car(a.car, a.x, a.z, a.h, { color: a.col }); c.y = a.y; c.keep = true; p.enter(c); } camInit = false; return true; },
+  mark(t) { const e = $('saved'); e.textContent = t; e.animate([{ opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .75 }, { opacity: 0 }], 2200); },
+  auto(dt) { this.t -= dt; if (this.t > 0 || !this.can()) return; this.t = 60; save(); this.mark('Saved'); },
+  now() { closeMenu(); if (!M.done.m1) return toast('Saving turns on after your first mission'); save(); this.t = 60; this.mark('Saved'); toast(M.cur ? 'Saved. Your current mission will start over' : 'Saved. You\'ll continue from this spot'); },
+  /* перенос: весь прогресс одной строкой */
+  code() { const o = {}; for (const k of ['save', 'tir', 'dance']) { const v = store.get(k); if (v) o[k] = v; } return o.save ? 'PALOMO1.' + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))) : ''; },
+  parse(t) { try { t = t.trim().replace(/\s+/g, ''); if (!t.startsWith('PALOMO1.')) return null; const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.slice(8)), c => c.charCodeAt(0)))); return o.save && typeof o.save.done === 'object' && o.save.done.m1 ? o : null; } catch (e) { return null; } },
+  menu(back) {
+    if (G.on) save(); const box = (v, ro, l) => { const L = document.createElement('label'), a = document.createElement('textarea'); L.className = 'code'; L.textContent = l; a.rows = 3; a.value = v; a.readOnly = ro; a.spellcheck = false; if (ro) a.onfocus = () => a.select(); a.onkeydown = e => e.stopPropagation(); L.append(a); return L; }, code = this.code(), out = box(code, true, 'Your progress code'), inn = box('', false, 'Paste a code from another address'), say = t => { $('mp').hidden = false; $('mp').textContent = t; };
+    openMenu('Move your save', 'Progress is kept in the browser separately for each address. Copy the code at the old link and paste it at the new one.', [...(code ? [out, ['Copy the code', '', () => { const a = out.querySelector('textarea'); a.focus(); a.select(); const ok = () => say('Code copied.'), no = () => { let r = false; try { r = document.execCommand('copy'); } catch (e) { } r ? ok() : say('Code selected. Press Ctrl and C.'); }; navigator.clipboard?.writeText ? navigator.clipboard.writeText(code).then(ok, no) : no(); }]] : []), inn, ['Load this code', '', () => { const o = this.parse(inn.querySelector('textarea').value); if (!o) { snd.ctx && snd.sad(); return say('The code didn\'t work. Copy all of it, starting with PALOMO1.'); } const go = () => { this.off = true; for (const k in o) if (['save', 'tir', 'dance'].includes(k)) store.set(k, o[k]); location.reload(); }; code ? openMenu('Replace your progress?', 'There\'s already a save here. The code will replace it.', [['Yes, replace', '', go]], 'No, keep it') : go(); }], ...(back ? [['Back', '', back]] : [])]);
+  }
+};
+addEventListener('pagehide', () => { if (G.on) save(); });
