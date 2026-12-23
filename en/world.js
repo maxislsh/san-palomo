@@ -344,7 +344,7 @@ W.ped = (i, j) => ({ x: BX(i), z: BZ(j) });
 /* ---------- сборка мешей ---------- */
 const ground = new THREE.Group(); scene.add(ground);
 function buildWorld() {
-  buildTrack(); buildChapter2(); buildLands(); W.lq.forEach(l => { if (!W.boxes.some(b => { const x = l[0] + l[2] * .6, z = l[1] + l[3] * .6; return x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1 && b.y1 > 3; })) ladder(...l); });
+  buildTrack(); buildChapter2(); buildLands(); TR.build(); METRO.build(); W.lq.forEach(l => { if (!W.boxes.some(b => { const x = l[0] + l[2] * .6, z = l[1] + l[3] * .6; return x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1 && b.y1 > 3; })) ladder(...l); });
   MATS.sign.map = MATS.sign.emissiveMap = signTex(); MATS.sign.needsUpdate = true;
   const rx = CITY.x1 - CITY.x0, rz = CITY.z1 - CITY.z0, uvx = v => (v + 320) / P + .5, uvz = v => -(v + 192) / P + .5;
   for (let a = 0; a < 5; a++) for (let b = 0; b < 4; b++) { const x0 = CITY.x0 + rx * a / 5, x1 = CITY.x0 + rx * (a + 1) / 5, z0 = CITY.z0 + rz * b / 4, z1 = CITY.z0 + rz * (b + 1) / 4; quad('road', [x0, 0, z1], [x1, 0, z1], [x1, 0, z0], [x0, 0, z0], WHITE, [uvx(x0), uvz(z1), uvx(x1), uvz(z1), uvx(x1), uvz(z0), uvx(x0), uvz(z0)]); }
@@ -359,7 +359,7 @@ function buildWorld() {
         else { t.copy(dry).lerp(grn, n * (x < 60 ? .9 : .25)); t.lerp(rock, smooth(.45, .85, sl)); if (h < 1.6) t.lerp(sand, smooth(1.6, .3, h)); if (h < SEA + .4) t.lerp(wet, .7); }
         if (HR[j * HNX + i] < 2 && z < -199) t.lerp(rock, .4); t.multiplyScalar(.92 + Math.random() * .16); c.push(t.r, t.g, t.b); if (i < a + I && j < b + J) { const k = (j - b) * (I + 1) + i - a, w = I + 1; id.push(k, k + w, k + 1, k + 1, k + w, k + w + 1); } }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n_, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setIndex(id); const m = new THREE.Mesh(g, MATS.land || MATS.plain); m.receiveShadow = true; m.matrixAutoUpdate = false; scene.add(m); REGM.push({ m, x0: HX0 + a * HC, x1: HX0 + (a + I) * HC, z0: HZ0 + b * HC, z1: HZ0 + (b + J) * HC }); } }
-  buildProps(); buildSky(); buildFerris();
+  buildProps(); buildSky(); buildFerris(); TR.make();
 }
 
 /* ---------- предметы ---------- */
