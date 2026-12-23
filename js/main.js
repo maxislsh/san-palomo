@@ -83,4 +83,4 @@ async function boot() {
   try { await Promise.race([Promise.all(['400 40px "Dela Gothic One"', '700 30px "Sofia Sans Extra Condensed"'].map(f => document.fonts.load(f, 'САНПаломо'))), new Promise(r => setTimeout(r, 1500))]); } catch (e) { }
   buildWorld(); lightMats(); FX.init(); TRACER.init(); SKID.init(); WX.init(); PARA.init(); WPN.init(); LANDS_.init(); FISH.init(); buildPads(); heli.init(); IN.init(); WAKE.init(); IN.far = cam.far; LIFE.init(); HERO.init(); HOUSE.init(); GFX.init(); player.init('hero'); drawMapImg(); applyGfx(); G.hour = 19; player.x = 20; player.z = 330; player.y = .15; G.demo = false; requestAnimationFrame(t => { last = t; loop(t); }); const s = store.get('save'); $('bPlay').disabled = false; $('bPlay').textContent = s ? 'Продолжить' : 'Играть'; $('bNew').hidden = !s; SHOW.ready(); window.READY = true;
 }
-(function go() { typeof TR === 'undefined' ? setTimeout(go, 30) : setTimeout(boot, 30); })(); // train.js грузится последним
+(function go() { typeof PARTY5 === 'undefined' ? setTimeout(go, 30) : setTimeout(boot, 30); })(); // chapter5.js грузится последним

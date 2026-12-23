@@ -73,8 +73,10 @@ const TR = {
     this.signs(); METRO.signs(); this.move(0); for (const c of this.C) { c.px = c.x; c.pz = c.z; c.ph = c.h; }
   },
   move(dt) {
-    this.t += dt; for (const T of this.trains) { const q = this.sAt(this.t + T.o); T.v = q.v; T.st = q.st; T.s = q.s; T.open = q.st ? smooth(.6, 1.6, q.k) * smooth(11.4, 10.2, q.k) : 0; if (q.st && !T.was) { T.was = 1; } else if (!q.st) T.was = 0; for (const c of T.cars) { c.px = c.x; c.pz = c.z; c.ph = c.h; const s = q.s - c.i * this.GAP, a = this.at(s + 4.3), b = this.at(s - 4.3); c.x = (a.x + b.x) / 2; c.z = (a.z + b.z) / 2; c.h = Math.atan2(a.x - b.x, a.z - b.z); } }
+    this.t += dt; for (const T of this.trains) { const q = T.run != null ? { s: ((T.fs ?? T.s) + T.run * dt + this.n) % this.n, v: T.run, st: null, k: 0 } : this.sAt(this.t + T.o); T.fs = T.run != null ? q.s : null; T.v = q.v; T.st = q.st; T.s = q.s; T.open = q.st ? smooth(.6, 1.6, q.k) * smooth(11.4, 10.2, q.k) : 0; if (q.st && !T.was) { T.was = 1; } else if (!q.st) T.was = 0; for (const c of T.cars) { c.px = c.x; c.pz = c.z; c.ph = c.h; const s = q.s - c.i * this.GAP, a = this.at(s + 4.3), b = this.at(s - 4.3); c.x = (a.x + b.x) / 2; c.z = (a.z + b.z) / 2; c.h = Math.atan2(a.x - b.x, a.z - b.z); } }
   },
+  // после ручного хода вернуть поезда в расписание: ближайший момент, когда поезд был бы в этой точке
+  sync() { if (this.trains[0]?.run == null && this.trains[1]?.run == null) return; const T = this.trains[0].run != null && this.on?.T !== this.trains[1] ? this.trains[0] : this.trains[1], s = T.s; let b = 0, d = 1e9; for (let t = 0; t < this.T; t += .1) { const e = Math.abs(((this.sAt(t).s - s) % this.n + this.n * 1.5) % this.n - this.n / 2); if (e < d) { d = e; b = t; } } T.o = b - this.t; for (const q of this.trains) { q.run = q.fs = null; if (q !== T) q.o = T.o + this.T / 2; } },
   loc(c, x, z, old) { const X = x - (old ? c.px : c.x), Z = z - (old ? c.pz : c.z), h = old ? c.ph : c.h, S = Math.sin(h), C = Math.cos(h); return [X * C - Z * S, X * S + Z * C]; },
   glob(c, l, f) { const S = Math.sin(c.h), C = Math.cos(c.h); return [c.x + l * C + f * S, c.z - l * S + f * C]; },
   // пол или крыша вагона под точкой
@@ -85,7 +87,7 @@ const TR = {
   carry(p, c, turn) { const [l, f] = this.loc(c, p.x, p.z, true), [x, z] = this.glob(c, l, f); p.x = x; p.z = z; const d = angDiff(c.ph, c.h); p.h += d; if (turn) CAM.yaw += d; if (PK_.act && turn) { const A = PK_.act; for (const k of ['0', '1']) { const q = this.loc(c, A['x' + k], A['z' + k], true), w = this.glob(c, q[0], q[1]); A['x' + k] = w[0]; A['z' + k] = w[1]; } } },
   tick(dt) {
     const p = player, was = this.on; if (!this.trains.length) return; this.move(dt); this.riders = this.riders.filter(q => !q.gone); for (const q of this.riders) { this.carry(q, q.tcar); q.place(); } if (was && !p.dead) this.carry(p, was, true); else if (was) this.carry(p, was);
-    const P_ = p.pos(); for (const T of this.trains) for (const c of T.cars) { const d = Math.hypot(c.x - P_.x, c.z - P_.z); c.g.visible = d < scene.fog.far + 10 && P_.y < 260; if (!c.g.visible) continue; c.g.position.x = c.x; c.g.position.z = c.z; c.g.rotation.y = c.h; c.a.position.z = -T.open * .8; c.b.position.z = T.open * .8; } this.lm.color.setScalar(lerp(.75, 1, W.night)); this.people(dt, P_); this.sound(dt, P_);
+    const P_ = p.pos(); for (const T of this.trains) for (const c of T.cars) { const d = Math.hypot(c.x - P_.x, c.z - P_.z); c.g.visible = d < scene.fog.far + 10 && P_.y < 260 && !T.hide; if (!c.g.visible) continue; c.g.position.x = c.x; c.g.position.z = c.z; c.g.rotation.y = c.h; c.a.position.z = -T.open * .8; c.b.position.z = T.open * .8; } this.lm.color.setScalar(lerp(.75, 1, W.night)); this.people(dt, P_); this.sound(dt, P_);
   },
   // после шага героя: стены, двери, крыша, удар
   after(p, dt) {
@@ -100,7 +102,7 @@ const TR = {
     }
     if (!on) this.in = false; if (was && !on) { p.vx += Math.sin(was.h) * was.T.v; p.vz += Math.cos(was.h) * was.T.v; if (was.T.v > 6) this.leapt = G.time; } if (on && !was && on.T.v > 6 && !this.in) PK_.trick('На крышу поезда'); this.on = on; if (on && !this.in && on.T.v > 6) { this.surf = (this.surf || 0) + dt; if (this.surf > 12) { this.surf = 0; cash(60); toast('Сёрфинг на поезде: +$60'); } }
   },
-  board(c) { if (!(this.paid > G.time)) { if (G.money >= this.price) { cash(-this.price); snd.coin(); toast(`Билет: $${this.price}. V меняет вид`, 'hint', 5); } else toast('Денег на билет нет. Едешь зайцем', 'hint', 4); } this.paid = G.time + 45; if (G.crew.length) GANG.stowCrew(); if (!G.ev.train) ACH.ev('train'); CAM.first = CAM.far !== 1; },
+  board(c) { if (!(this.paid > G.time)) { if (M.done.m29) toast('Проездной Веры: бесплатно. V меняет вид', 'hint', 4); else if (G.money >= this.price) { cash(-this.price); snd.coin(); toast(`Билет: $${this.price}. V меняет вид`, 'hint', 5); } else toast('Денег на билет нет. Едешь зайцем', 'hint', 4); } this.paid = G.time + 45; if (G.crew.length) GANG.stowCrew(); if (!G.ev.train) ACH.ev('train'); CAM.first = CAM.far !== 1; },
 
   /* ---------- пассажиры ---------- */
   people(dt, P_) {
