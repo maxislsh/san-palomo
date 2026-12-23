@@ -123,3 +123,8 @@ h1{font:400 clamp(58px,11.500vw,150px)/.9 var(--d);margin:0;color:var(--sand);te
 @media(max-height:430px) and (orientation:landscape){#mx{position:sticky;bottom:0;box-shadow:0 0 0 6px var(--ink)}}
 
 @media(orientation:landscape) and (max-width:1240px){body:not(.touch) #tl{max-width:27vw}body:not(.touch) #toasts{width:36vw}}
+
+#radio{position:absolute;left:50%;bottom:calc(20px + var(--sb));transform:translateX(-50%);max-width:min(600px,46vw);background:rgba(16,48,45,.9);border-left:5px solid var(--coral);border-radius:0 4px 4px 0;padding:8px 14px 9px;font:600 18px/1.25 var(--n);color:var(--sand);pointer-events:none}#radio b{display:block;color:var(--sun);font-weight:700;font-size:15px}body.cut #radio{display:none}
+.touch #radio{bottom:auto;top:calc(66px + var(--st));font-size:15px;max-width:40vw}.touch #radio b{font-size:13px}.touch:has(#radio:not([hidden])) #toasts{top:calc(132px + var(--st))}
+@media(orientation:portrait) and (max-width:700px){#radio,.touch #radio{top:calc(212px + var(--st));bottom:auto;max-width:84vw;width:max-content}.touch:has(#radio:not([hidden])) #toasts{top:calc(300px + var(--st))}}
+#hud:has(#radio:not([hidden])) #zone{transform:translateY(-84px)}.touch #hud:has(#radio:not([hidden])) #zone{transform:none}
