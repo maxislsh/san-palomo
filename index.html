@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сан-Паломо</title>
+<meta name="claude:search" content="Браузерная 3D-игра «Сан-Паломо»: экшен с открытым миром в солнечном приморском городе, в духе криминальных игр про угон машин. Игрок ходит пешком, водит машины, мотоцикл и вертолёт, прыгает с парашютом, захватывает районы города, занимается паркуром по крышам, проходит девять сюжетных заданий, уходит от полиции, участвует в гонках, работает в такси и ищет кассеты. Низкополигональная графика, закат, дождь, пальмы, ночной неон. Управление с клавиатуры и с телефона.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#12322f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Extra+Condensed:wght@600;700;800&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Игровой мир"></canvas>
+<div id="vig"></div><div id="flash"></div><div id="hurtdir"></div>
+
+<div id="hud" hidden>
+  <div id="tl"><div id="obj" hidden><b id="objt"></b><span id="objd"></span></div><div id="timer" hidden></div><div id="mbar" hidden><span></span><i><u></u></i></div><div id="race" hidden></div></div>
+  <div id="tr">
+    <div id="clock">17:20</div><div id="money">$0</div>
+    <div id="bars"><i class="hp"><u id="hpb"></u></i><i class="ar"><u id="arb"></u></i></div>
+    <button id="weap" aria-label="Сменить оружие"><span id="wn">Кулаки</span><b id="wa"></b></button>
+    <div id="stars" aria-label="Уровень розыска"></div>
+  </div>
+  <button id="mapbtn" aria-label="Открыть карту"><canvas id="mini" width="360" height="360"></canvas></button>
+  <div id="speed" hidden><b id="spv">0</b><span>км/ч</span><em id="spn"></em></div>
+  <div id="scope" hidden></div><div id="cross" hidden></div><div id="hitm"></div>
+  <button id="prompt" hidden></button>
+  <div id="toasts"></div><div id="zone"></div><div id="combo"></div><div id="stunt" hidden></div><div id="dance" hidden><span></span><u></u><i></i></div>
+</div>
+<div id="bubbles"></div>
+<div id="big" aria-live="polite"><h2></h2><p></p></div>
+<div id="bt"></div><div id="bb"></div>
+<div id="line" hidden><b></b><p></p><small></small></div>
+
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <button id="tFire" class="tb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/></svg></button>
+  <button id="tJump" class="tb"><svg viewBox="0 0 24 24"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>
+  <button id="tCar" class="tb"><svg viewBox="0 0 24 24"><path d="M3 16v-4l2.5-5.500h13L21 12v4zM3 12h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></button>
+  <button id="tGas" class="tb car">Газ</button><button id="tBrake" class="tb car">Тормоз</button><button id="tHand" class="tb car">Р</button><button id="tTrick" class="tb" aria-label="Трюк"><svg viewBox="0 0 24 24"><circle cx="8" cy="16" r="4.500"/><circle cx="17.500" cy="7" r="3.500"/><path d="M8 16l5-7 4.500-2"/></svg></button>
+  <button id="tRadio" class="tb sm car"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg></button>
+  <button id="tPause" class="tb sm"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
+
+<div id="mapv" hidden><canvas id="bigmap"></canvas><div id="mapui"><h2>Карта</h2><p id="maptip"></p><p id="mapst"></p><div class="mb"><button id="mz1" aria-label="Приблизить">+</button><button id="mz0" aria-label="Отдалить">−</button><button id="mlg">Скрыть</button><button id="mclose">Закрыть</button></div><div id="maplg"></div></div></div>
+<div id="menu" hidden><div class="card"><h2 id="mt"></h2><p id="mp"></p><div id="ml"></div><button id="mx">Закрыть</button></div></div>
+
+<main id="start">
+  <div class="t"><h1>Сан-<br>Паломо</h1><p>Город у моря, где любую машину можно одолжить. Макс Вега вернулся домой, а его улицу держит банда «Шакалы».</p>
+    <div class="go"><button id="bPlay" class="pri" disabled>Строю город…</button><button id="bNew" hidden>Начать заново</button><button id="bSet">Настройки</button><button id="bHelp">Управление</button></div></div>
+</main>
+<div id="fade"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/world.js"></script>
+<script src="js/models.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/missions.js"></script>
+<script src="js/extra.js"></script>
+<script src="js/parkour.js"></script>
+<script src="js/chapter2.js"></script>
+<script src="js/boats.js"></script>
+<script src="js/stunts.js"></script>
+<script src="js/weapons.js"></script>
+<script src="js/interiors.js"></script>
+<script src="js/life.js"></script>
+<script src="js/lands.js"></script>
+<script src="js/hunt.js"></script>
+<script src="js/fish.js"></script>
+<script src="js/gangs.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
