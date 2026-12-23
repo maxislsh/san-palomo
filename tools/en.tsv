@@ -4213,3 +4213,194 @@ R переключает радио: семь станций и новости �
 Опуститься глубже пятидесяти метров	Go deeper than fifty metres
 Торпеды	Torpedoes
 Гарпун	Harpoon
+Овчарка	German shepherd
+Умная и спокойная. Умеет всё понемногу.	Smart and calm. Can do a bit of everything.
+Лабрадор	Labrador
+Лучший нюх в городе. Клады находит чаще.	The best nose in town. Finds treasure more often.
+Доберман	Doberman
+Кусает больно. Бандиты его узнают издалека.	Bites hard. Gangsters recognise it from afar.
+Корги	Corgi
+Короткие лапы, большое сердце. Друзья от него тают.	Short legs, big heart. Friends melt at the sight.
+Рекс	Rex
+Бублик	Bagel
+Гром	Thunder
+Пельмень	Dumpling
+Сеньор	Señor
+Пират	Pirate
+Кекс	Cupcake
+Уровень {0}: кусает сильнее, ищет лучше	Level {0}: bites harder, searches better
+Гав-гав!	Woof-woof!
+Ай-ай!	Yelp!
+Р-р-р!	Grrr!
+{0} теряет след: ты слишком далеко	{0} loses the scent: you are too far away
+Гав! Тут!	Woof! Here!
+Гав! За мной!	Woof! Follow me!
+Гав! Гав!	Woof! Woof!
+{0} что-то чует: беги следом, след зелёный	{0} smells something: run along, the trail is green
+{0}: тут только асфальт. Попробуй в другом месте	{0}: nothing but asphalt here. Try another place
+откапывает старый сундучок: +${0}	digs up an old chest: +${0}
+находит кошелёк: +${0}	finds a wallet: +${0}
+приносит бронежилет. Чей, лучше не спрашивать	brings body armour. Better not ask whose
+выкапывает аптечку. Здоровье полное	digs up a first-aid kit. Full health
+находит коробку патронов: +60	finds a box of ammo: +60
+выкапывает банку с мелочью: +${0}	digs up a jar of coins: +${0}
+находит кость. Счастье не измерить деньгами	finds a bone. Happiness can't be measured in money
+приносит чужой тапок. Очень гордится	brings someone's slipper. Very proud of it
+выкапывает теннисный мяч и просит бросить	digs up a tennis ball and wants you to throw it
+{0}: приказ или ласка	{0}: order or cuddle
+Миска сегодня пустая.	The bowl is empty today.
+Миска полная, хвост виляет.	The bowl is full and the tail is wagging.
+Уровень {0} из 5. Кладов найдено: {1}. {2}	Level {0} of 5. Treasures found: {1}. {2}
+Погладить	Pet
+Покормить	Feed
+сегодня уже	already today
+{0} съедает всё и смотрит так, будто миску не наполняли неделю	{0} eats it all and looks as if the bowl hadn't been filled for a week
+Ищи!	Search!
+не на задании	not on a job
+{0} отдыхает. Нюху нужна минута	{0} is resting. The nose needs a minute
+Искать лучше на улице	Better to search outdoors
+Дай лапу	Give me a paw
+Ко мне!	Come here!
+Сидеть и ждать	Sit and wait
+Вуф.	Woof.
+Приют «Хвост»	The Tail shelter
+{0} узнаёт это место и прижимается к ноге. Можно сменить имя или взять другую породу: уровень останется.	{0} recognises this place and leans against your leg. You can change the name or take another breed: the level stays.
+Четыре хвоста ждут хозяина. Пёс бегает рядом, ищет клады, защищает в драке и ездит в машине.	Four tails are waiting for an owner. A dog runs beside you, finds treasure, protects you in a fight and rides in the car.
+с тобой	with you
+Сменить имя	Change the name
+Взять домой	Take home
+Посмотреть других	See the others
+Кличка	Name
+Как назовёшь?	What will you call it?
+Кличку потом можно сменить в приюте.	You can change the name later at the shelter.
+Теперь вас двое	Now there are two of you
+Приют «Хвост» пристроил ещё одного пса. Говорят, новый хозяин выглядит страшнее собаки.	The Tail shelter has found a home for one more dog. They say the new owner looks scarier than the dog.
+Подойди к собаке: можно погладить, накормить или сказать «Ищи!»	Walk up to the dog: you can pet it, feed it or say "Search!"
+Отмена	Cancel
+ПРИЮТ «ХВОСТ»	THE TAIL SHELTER
+Приют «Хвост»: взять собаку	The Tail shelter: get a dog
+Приют: собака	Shelter: a dog
+Базиль, повар	Basil, chef
+Гайка, механик	Nut, mechanic
+Гром, тренер	Thunder, coach
+Тень, наводчик	Shadow, spotter
+Повар Базиль	Basil the chef
+Раз в день кормит так, что держит удар: полное здоровье и броня.	Once a day he cooks a meal that takes a punch: full health and armour.
+Обед от шефа	Chef's lunch
+Суп в этом доме не остывает. Принцип.	Soup never goes cold in this house. It's a principle.
+Соль нашлась в сейфе. Больше так не прячь.	I found the salt in the safe. Don't hide it there again.
+Механик Гайка	Nut the mechanic
+Чинит все машины гаража бесплатно.	Repairs every car in your garage for free.
+Починить гараж	Repair the garage
+Фурия скучает по дороге. Я слышу.	The Furia misses the road. I can hear it.
+Масло под вазой не моё. Наверное.	The oil under the vase isn't mine. Probably.
+Тренер Гром	Thunder the coach
+Раз в день тренирует бойцов Кулаков: у каждого больше здоровья.	Trains your Fists once a day: each of them gets more health.
+Тренировка бойцов	Train the crew
+Бегать полезно. Особенно от полиции.	Running is good for you. Especially from the police.
+Твои бойцы отжались. Дважды. На всех.	Your fighters did push-ups. Twice. In total.
+Наводчик Тень	Shadow the spotter
+Раз в день узнаёт, где спрятан чужой тайник с деньгами.	Once a day finds out where someone hid a stash of money.
+Взять наводку	Take a tip
+Меня здесь не было. Кофе тоже не я выпил.	I was never here. And I didn't drink the coffee.
+Есть адрес. Бумажку потом съешь.	I've got an address. Eat the paper afterwards.
+Медаль лётной школы	Flight school medal
+Плащ охотника за головами	Bounty hunter's coat
+Корона из бездны	Crown from the abyss
+Ложка из тюрьмы	Prison spoon
+Золотая рыба	Golden fish
+Рога из холмов	Antlers from the hills
+Ключ от города	Key to the city
+Поднос с миллионом	Tray with a million
+Миска героя	Bowl of a hero
+Особняк стоит при Вилле Барона. Сначала купи виллу	The mansion belongs to the Baron's villa. Buy the villa first
+Большой зал	Great hall
+За виллой пустует целое крыло. Там поместятся выставка машин, танцпол, прислуга и полка трофеев.	There's a whole empty wing behind the villa. It can fit a car show, a dance floor, staff and a trophy shelf.
+Достроить крыло	Finish the wing
+Особняк	Mansion
+Крыло достроено	The wing is finished
+Касса выставки	Show box office
+На витрине машин: {0} из {1}. Билеты приносят ${2} в день, касса держит до четырёх дней. Дороже машины и тюнинг, больше посетителей.	Cars on display: {0} of {1}. Tickets bring ${2} a day, the box office holds up to four days. Better cars and tuning bring more visitors.
+Забрать выручку	Collect the takings
+Прислуга особняка	Mansion staff
+Нанимаешь один раз. Живут здесь же и помогают каждый день.	You hire them once. They live here and help every day.
+работает	hired
+Нанять	Hire
+{0} теперь в команде особняка	{0} is now on the mansion team
+На сегодня всё. Приходи завтра	That's all for today. Come back tomorrow
+Обед из пяти блюд: здоровье полное, броня 100	Five-course lunch: full health, armour 100
+Починено машин: {0}. Денег Гайка не берёт	Cars repaired: {0}. Nut won't take money
+Все машины целы	All cars are fine
+Сначала набери бойцов в штабе Кулаков	Hire some fighters at the Fists' HQ first
+Бойцы готовы: у каждого +50 здоровья до первой раны	The crew is ready: +50 health each until the first wound
+Чужой тайник теперь твой: +${0}	Someone's stash is yours now: +${0}
+Тень отмечает тайник на карте. Спеши, пока хозяин спит	Shadow marks a stash on your map. Hurry while its owner sleeps
+Тень: «Сегодня глухо»	Shadow: "Nothing today"
+Управление особняком	Mansion management
+ из 100	 out of 100
+ещё не было	none yet
+Лучшая вечеринка: {0}. Прислуга: {1} из 4.	Best party: {0}. Staff: {1} of 4.
+Устроить вечеринку	Throw a party
+Нанять прислугу	Hire staff
+Полка трофеев	Trophy shelf
+Память о том, что в этом городе было не скучно.	Proof that this town was never boring.
+пока пусто	empty so far
+Вечеринка	Party
+Держи веселье выше: иди к зелёной метке	Keep the fun up: go to the green marker
+Веселье	Fun
+Соседи даже не проснулись	The neighbours didn't even wake up
+Отличная вечеринка	Great party
+Вечеринка года	Party of the year
+Веселье {0} из 100 · подарки гостей +${1}	Fun {0} of 100 · guests' gifts +${1}
+Весь город обсуждает вечеринку на Вилле Барона. Те, кого не позвали, говорят, что и не хотели.	The whole city is talking about the party at the Baron's villa. Those who weren't invited say they didn't want to go.
+На холмах всю ночь играла музыка. Полиция приехала, послушала и осталась на два танца.	Music played in the hills all night. The police came, listened and stayed for two dances.
+Друзья довольны: дружба +{0}	Your friends are happy: friendship +{0}
+Диджей ждёт заявку: подойди к пульту	The DJ wants a request: go to the deck
+Заказать трек	Request a track
+Одна и та же песня третий раз. Гости зевают	The same song for the third time. The guests are yawning
+Вот это вкус!	Now that's taste!
+Делаем громче!	Turning it up!
+Для хозяина дома!	For the head of the house!
+Гости зовут тебя на танцпол	The guests want you on the dance floor
+Танцпол ждал зря. Обидно	The dance floor waited for nothing. A pity
+Скажи тост у барной стойки	Make a toast at the bar
+Сказать тост	Make a toast
+Бокалы подняли, а тоста нет	Glasses are up, but there's no toast
+За дом, где всем есть место!	To a house with room for everyone!
+За тех, кто пришёл без жучков!	To everyone who came without a wire!
+Ура!	Hooray!
+За этот дом!	To this house!
+Браво!	Bravo!
+Где тут главный?	Who's in charge here?
+Меня не позвали!	I wasn't invited!
+Незваный гость лезет в драку: угомони его	A gatecrasher is picking a fight: calm him down
+Драка испортила вечер	The fight spoiled the evening
+Гость заскучал: поговори с ним	A guest is bored: talk to them
+Развеселить	Cheer up
+Гость ушёл в телефон	The guest disappeared into their phone
+Ха-ха! Правда с моста?	Ha-ha! Really, off the bridge?
+Ладно, остаюсь!	Fine, I'm staying!
+Лучший дом в городе!	Best house in town!
+Гость просит лимонад: отнеси бокал	A guest wants lemonade: bring a glass
+Дать лимонад	Give lemonade
+Гость ушёл за водой к соседям	The guest went to the neighbours for water
+О, со льдом!	Oh, with ice!
+Вот это сервис!	Now that's service!
+Вот спасибо!	Thank you so much!
+Скукота...	Boring...
+Я, наверное, пойду	I think I'll go
+Пить хочу!	I'm thirsty!
+А лимонад есть?	Any lemonade?
+Большой зал особняка	Mansion great hall
+Достроить особняк	Finish the mansion
+Особняк: зал и вечеринки	Mansion: hall and parties
+Собака: {0}	Dog: {0}
+уровень {0}	level {0}
+Собака	Dog
+Взять собаку в приюте «Хвост»	Get a dog at the Tail shelter
+Мокрый нос	Wet nose
+Найти с собакой десять кладов	Find ten treasures with your dog
+Вырастить собаку до пятого уровня	Raise your dog to level five
+Полный дом	Full house
+Нанять всю прислугу особняка	Hire all the mansion staff
+Набрать на вечеринке 75 веселья	Reach 75 fun at a party

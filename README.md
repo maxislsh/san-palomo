@@ -117,3 +117,9 @@ WANTED: восемь дел, HUNTK: виды погонь (chase, crowd, prof, b
 
 ## js/dive.js: подводный мир
 Отдельный кусок моря (DV) на высоте IY+70. DIVE.enter/leave ставит псевдокомнату IN.cur = dive, поэтому город на паузе; player.update, updateCam и IN.sky подменяются, пока DIVE.on. Дно считает DIVE.floor, камни и стены лежат сферами в DIVE.B. DJOB: три дела капитана Нерпы, DIVE.kraken: бой со спрутом. Прогресс в G.ev.dv. Место входа: PIER_ у южного пирса. Тесты dv.js out|look|sub, dq.js 0|1|2, ds.js.
+
+## js/dog.js: собака
+Приют «Хвост» (DOG.P), породы BREED, модель DogM (лапы, хвост и голова отдельно). DOG.update вызывается из IN.update: рядом с хозяином, поиск кладов (sniff, dug), бой через GANG.enemy, голова из окна машины (ride). Сохранение в G.ev.dog. Тест dg.js look|act.
+
+## js/manor.js: особняк
+Комната manor открывается при купленной вилле. MANOR.show ставит машины гаража на витрину, STAFF: четыре помощника, party и event: вечеринка с заданиями, TROPHY: полка наград. Сохранение в G.ev.mn. Тест mn.js room|party.
