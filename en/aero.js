@@ -138,6 +138,8 @@ ICONS.air = ['job', 'Airport and flight school', g => { poly(g, [12, 2, 13.8, 5,
     const f = new THREE.Mesh(lg, new THREE.MeshLambertMaterial({ vertexColors: true })); f.visible = false; f.frustumCulled = false; scene.add(f); AERO.lin = { g: f, w: 25 };
   };
   const l0 = PARA.update; PARA.update = function (dt) { l0.call(this, dt); AERO.fall(dt); };
+  // с высоты ближняя плоскость дальше: полоса и дороги не рябят
+  const uc = updateCam, nr = cam.near; updateCam = dt => { uc(dt); const n = G.on && !G.cut && !IN.cur && player.pos().y - terrainH(player.x, player.z) > 30 && (player.car || player.vy < -3) ? 1.2 : nr; if (cam.near !== n) { cam.near = n; cam.updateProjectionMatrix(); } }; // eslint-disable-line no-func-assign
   const up = updatePoints; updatePoints = dt => { AERO.tick(dt); if (!AERO.drop) return up(dt); ui.prompt(AERO.pr); }; // eslint-disable-line no-func-assign
   const ld = load; load = () => { const r = ld(); AERO.park(); return r; }; // eslint-disable-line no-func-assign
 }
