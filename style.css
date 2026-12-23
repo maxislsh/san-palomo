@@ -139,3 +139,5 @@ body.arena #hud,body.arena #touch{visibility:hidden}#menu.arena{background:none!
 @media(orientation:portrait){.fit.mk .card{max-height:50dvh;padding:14px 18px}}
 @media(max-height:430px) and (orientation:landscape){.mk #menu:not(.x) .card{width:min(410px,52vw)}}
 .mk .cdot div{gap:3px;flex-wrap:nowrap}@media(orientation:portrait){.mk .cseg span,.mk .crow span,.mk .cdot span{flex-basis:104px}}
+#ml .cup{list-style:none;padding:0;margin:0 0 6px;counter-reset:c}#ml .cup li{display:flex;gap:10px;margin:0;padding:3px 10px;font-size:18px;background:rgba(255,255,255,.05);counter-increment:c}#ml .cup li:nth-child(even){background:rgba(255,255,255,.1)}#ml .cup li::before{content:counter(c);width:20px;color:var(--sun)}#ml .cup li b{flex:1;font-weight:600}#ml .cup li.me{outline:2px solid var(--sun)}
+#race{white-space:nowrap}
