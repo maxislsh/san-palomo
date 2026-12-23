@@ -141,9 +141,9 @@ facade('f3', (g, l, R) => { if (!l) { g.fillStyle = 'rgba(70,40,20,.35)'; g.fill
 facade('f4', (g, l) => { if (!l) for (let x = 0; x < 128; x += 8) { g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(x, 0, 3, 128); } glass(g, 20, 16, 88, 22, l); if (!l) { g.fillStyle = 'rgba(110,50,20,.12)'; g.fillRect(rnd(100), 40, 10, 80); } }, .1);
 facade('f5', (g, l) => { if (!l) { g.fillStyle = 'rgba(0,0,0,.14)'; g.fillRect(8, 96, 112, 5); } glass(g, 16, 26, 96, 72, l); if (!l) { g.fillStyle = '#fff'; g.fillRect(62, 26, 4, 72); g.fillRect(6, 88, 116, 6); for (let x = 8; x < 122; x += 9) g.fillRect(x, 74, 2.5, 16); g.fillRect(6, 72, 116, 4); } }, .45);
 // витрины: 8 штук в ряд
+const SHOPS = [['GROCERIES', '#1e7a4c'], ['LAUNDRY', '#2a6fb5'], ['PAWN SHOP', '#a3271f'], ['CAFE', '#c1621a'], ['VIDEO RENTAL', '#5a2c86'], ['BARBER', '#b72a5c'], ['TACOS', '#d39a12'], ['ELECTRONICS', '#17676d']];
 {
-  const shops = [['GROCERIES', '#1e7a4c'], ['LAUNDRY', '#2a6fb5'], ['PAWN SHOP', '#a3271f'], ['CAFE', '#c1621a'], ['VIDEO RENTAL', '#5a2c86'], ['BARBER', '#b72a5c'], ['TACOS', '#d39a12'], ['ELECTRONICS', '#17676d']];
-  const dr = night => (g, w) => shops.forEach(([t, c], i) => {
+  const dr = night => (g, w) => SHOPS.forEach(([t, c], i) => {
     const x = i * 256; g.fillStyle = night ? '#000' : '#d8d0c4'; g.fillRect(x, 0, 256, 256); g.fillStyle = c; g.fillRect(x + 6, 8, 244, 58); g.fillStyle = '#fff'; g.font = '700 34px "Sofia Sans Extra Condensed","Arial Narrow",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, x + 128, 38, 226);
     if (night) { g.fillStyle = '#ffd99a'; g.globalAlpha = .7; g.fillRect(x + 16, 84, 136, 130); g.globalAlpha = 1; } else { glass(g, x + 16, 84, 136, 130); glass(g, x + 170, 84, 66, 164); g.fillStyle = '#8c7c68'; g.fillRect(x + 6, 222, 150, 28); for (let k = 0; k < 5; k++) { g.fillStyle = pick(['#d9b13b', '#c94f4f', '#5b9bd1', '#e8e2d4']); g.fillRect(x + 26 + k * 24, 176 + rnd(12), 16, 30); } }
   });
@@ -345,7 +345,6 @@ W.ped = (i, j) => ({ x: BX(i), z: BZ(j) });
 const ground = new THREE.Group(); scene.add(ground);
 function buildWorld() {
   buildTrack(); buildChapter2(); buildLands(); W.lq.forEach(l => { if (!W.boxes.some(b => { const x = l[0] + l[2] * .6, z = l[1] + l[3] * .6; return x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1 && b.y1 > 3; })) ladder(...l); });
-  if (OPT.hi) MATS.road = new THREE.MeshStandardMaterial({ map: MATS.road.map, vertexColors: true, roughness: .96, metalness: 0, envMapIntensity: .12 }); // мокрый асфальт отражает небо
   MATS.sign.map = MATS.sign.emissiveMap = signTex(); MATS.sign.needsUpdate = true;
   const rx = CITY.x1 - CITY.x0, rz = CITY.z1 - CITY.z0, uvx = v => (v + 320) / P + .5, uvz = v => -(v + 192) / P + .5;
   for (let a = 0; a < 5; a++) for (let b = 0; b < 4; b++) { const x0 = CITY.x0 + rx * a / 5, x1 = CITY.x0 + rx * (a + 1) / 5, z0 = CITY.z0 + rz * b / 4, z1 = CITY.z0 + rz * (b + 1) / 4; quad('road', [x0, 0, z1], [x1, 0, z1], [x1, 0, z0], [x0, 0, z0], WHITE, [uvx(x0), uvz(z1), uvx(x1), uvz(z1), uvx(x1), uvz(z0), uvx(x0), uvz(z0)]); }
@@ -359,7 +358,7 @@ function buildWorld() {
         if (far && landD(x, z) < 45) { const w = landW(x, z); t.setRGB(0, 0, 0); for (const k in w) if (w[k] > 0) { const L = LC[k]; t2.copy(L[0]).lerp(L[1], n); t2.lerp(L[2], k === 'snow' ? smooth(.62, 1.05, sl) : smooth(.4, .75, sl)); if (k === 'snow' && HR[j * HNX + i] < 24 && HR[j * HNX + i] > -8) t2.lerp(rock, .12); t.r += t2.r * w[k]; t.g += t2.g * w[k]; t.b += t2.b * w[k]; } if (h < 1 && w.swamp < .5) t.lerp(sand, smooth(1.2, .1, h) * (w.snow > .5 ? .5 : 1) * smooth(-62, -30, landD(x, z))); if (h < SEA + .3) t.lerp(wet, .55); }
         else { t.copy(dry).lerp(grn, n * (x < 60 ? .9 : .25)); t.lerp(rock, smooth(.45, .85, sl)); if (h < 1.6) t.lerp(sand, smooth(1.6, .3, h)); if (h < SEA + .4) t.lerp(wet, .7); }
         if (HR[j * HNX + i] < 2 && z < -199) t.lerp(rock, .4); t.multiplyScalar(.92 + Math.random() * .16); c.push(t.r, t.g, t.b); if (i < a + I && j < b + J) { const k = (j - b) * (I + 1) + i - a, w = I + 1; id.push(k, k + w, k + 1, k + 1, k + w, k + w + 1); } }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n_, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setIndex(id); const m = new THREE.Mesh(g, MATS.plain); m.receiveShadow = true; m.matrixAutoUpdate = false; scene.add(m); REGM.push({ m, x0: HX0 + a * HC, x1: HX0 + (a + I) * HC, z0: HZ0 + b * HC, z1: HZ0 + (b + J) * HC }); } }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n_, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setIndex(id); const m = new THREE.Mesh(g, MATS.land || MATS.plain); m.receiveShadow = true; m.matrixAutoUpdate = false; scene.add(m); REGM.push({ m, x0: HX0 + a * HC, x1: HX0 + (a + I) * HC, z0: HZ0 + b * HC, z1: HZ0 + (b + J) * HC }); } }
   buildProps(); buildSky(); buildFerris();
 }
 
@@ -411,9 +410,9 @@ function trunksNear(x, z, r, y, f) { // f(предмет, нормаль, глу
   const R_ = r + 2.4; for (let a = Math.floor((x - R_) / GC); a <= Math.floor((x + R_) / GC); a++) for (let c = Math.floor((z - R_) / GC); c <= Math.floor((z + R_) / GC); c++) { const l = trunkGrid.get(a * 1000 + c); if (l) for (const p of l) { if (p.fd || Math.abs(p.x - x) > R_ || Math.abs(p.z - z) > R_) continue; const [tr, th] = TRUNK[p.t]; if (y > p.y + th * p.s - .15 || y + 1.5 < p.y) continue; for (const o of p.t === 'bench' ? [-.55, 0, .55] : [0]) { const px = p.x + Math.cos(p.r) * o, pz = p.z - Math.sin(p.r) * o, dx = x - px, dz = z - pz, d = Math.hypot(dx, dz), m = r + tr * p.s; if (d < m) f(p, d > 1e-3 ? dx / d : 1, d > 1e-3 ? dz / d : 0, m - d); } } }
 }
 function buildProps() {
-  const mt = new THREE.MeshLambertMaterial({ vertexColors: true }), ds = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+  TREE.init(); TREE.mats(); const mt = MATS.plain, ds = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
   const cc = ['#b5442f', '#2f6f9a', '#d58a2a', '#5c7f4a', '#8b8f92', '#7a3f6a'].map(col);
-  for (const t in PROP) for (let rg = 0; rg < 8; rg++) { const L = PROP[t].filter(p => rgOf(p) === rg); if (!L.length) continue; const m = IM[t + rg] = new THREE.InstancedMesh(PG[t](), t === 'palm' || t === 'umbrella' ? ds : mt, L.length); m.castShadow = true; m.receiveShadow = t === 'cont' || t === 'rock'; m.frustumCulled = false; scene.add(m); if (rg) { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const p of L) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); z0 = Math.min(z0, p.z); z1 = Math.max(z1, p.z); } REGM.push({ m, x0, x1, z0, z1 }); } L.forEach((p, k) => { p.k = k; p.im = m; setProp(p); if (t === 'cont') { m.setColorAt(k, cc[Math.floor(R() * cc.length)]); if (p.solid) { const e = Math.abs(Math.sin(p.r)) > .5; solid(p.x, p.z, e ? 6.1 : 2.5, e ? 2.5 : 6.1, p.y > 1 ? p.y : 0, p.y + 2.6 * (p.top || 1)); } } if (t in TRUNK) { const g = gk(p.x, p.z); if (!trunkGrid.has(g)) trunkGrid.set(g, []); trunkGrid.get(g).push(p); } if (t in KNOCK) { const g = gk(p.x, p.z); if (!propGrid.has(g)) propGrid.set(g, []); propGrid.get(g).push(p); } }); }
+  for (const t in PROP) for (let rg = 0; rg < 8; rg++) { const L = PROP[t].filter(p => rgOf(p) === rg); if (!L.length) continue; const m = IM[t + rg] = new THREE.InstancedMesh(TREE.G[t] || (TREE.G[t] = PG[t]()), TREE.T[t] ? TREE.m : t === 'umbrella' ? ds : mt, L.length); if (TREE.T[t]) m.customDepthMaterial = TREE.d; m.castShadow = true; m.receiveShadow = t === 'cont' || t === 'rock'; m.frustumCulled = false; scene.add(m); if (rg) { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const p of L) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); z0 = Math.min(z0, p.z); z1 = Math.max(z1, p.z); } REGM.push({ m, x0, x1, z0, z1 }); } L.forEach((p, k) => { p.k = k; p.im = m; setProp(p); if (t === 'cont') { m.setColorAt(k, cc[Math.floor(R() * cc.length)]); if (p.solid) { const e = Math.abs(Math.sin(p.r)) > .5; solid(p.x, p.z, e ? 6.1 : 2.5, e ? 2.5 : 6.1, p.y > 1 ? p.y : 0, p.y + 2.6 * (p.top || 1)); } } if (t in TRUNK) { const g = gk(p.x, p.z); if (!trunkGrid.has(g)) trunkGrid.set(g, []); trunkGrid.get(g).push(p); } if (t in KNOCK) { const g = gk(p.x, p.z); if (!propGrid.has(g)) propGrid.set(g, []); propGrid.get(g).push(p); } }); }
   // огни фонарей
   const L = PROP.lamp, lp = [], tex = glowTex(); L.forEach(p => lp.push(p.x + Math.sin(p.r) * 2.1, p.y + 6.8, p.z + Math.cos(p.r) * 2.1));
   const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3)); W.lampGlow = new THREE.Points(pg, new THREE.PointsMaterial({ map: tex, size: 5, color: col('#ffb45a'), fog: false, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 })); W.lampGlow.frustumCulled = false; scene.add(W.lampGlow);
@@ -435,7 +434,7 @@ let sun, hemi, sky, sea; const SUND = V3(0, 1, 0), _c1 = new THREE.Color(), _c2 
 function seaMap() { const d = new Uint8Array(HNX * HNZ * 4); for (let i = 0; i < HNX * HNZ; i++) d[i * 4] = clamp((HM[i] + 12) / 15 * 255, 0, 255); const t = new THREE.DataTexture(d, HNX, HNZ, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; } // глубина: мель, прибой
 function buildSky() {
   scene.fog = new THREE.Fog(0xffffff, 90, OPT.hi ? 640 : 420);
-  sun = new THREE.DirectionalLight(0xffffff, 1); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const c = sun.shadow.camera; c.left = c.bottom = -62; c.right = c.top = 62; c.near = 10; c.far = 330; sun.shadow.bias = -.0006; sun.shadow.normalBias = .06; scene.add(sun, sun.target); hemi = new THREE.HemisphereLight(0xffffff, 0x8a7458, .6); scene.add(hemi);
+  sun = new THREE.DirectionalLight(0xffffff, 1); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const c = sun.shadow.camera; c.left = c.bottom = -62; c.right = c.top = 62; c.near = 10; c.far = 330; sun.shadow.bias = -.0006; sun.shadow.normalBias = .1; scene.add(sun, sun.target); hemi = new THREE.HemisphereLight(0xffffff, 0x8a7458, .6); scene.add(hemi);
   sky = new THREE.Mesh(new THREE.SphereGeometry(1500, 32, 18), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, toneMapped: false, uniforms: { top: { value: _c1.clone() }, hor: { value: _c1.clone() }, sc: { value: _c1.clone() }, sd: { value: SUND }, t: { value: 0 }, n: { value: 0 } },
     vertexShader: 'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=p.xyww;}',
     fragmentShader: `varying vec3 d;uniform vec3 top,hor,sc,sd;uniform float t,n;
@@ -458,7 +457,7 @@ function buildSky() {
 }
 function setSky(h, px, pz, time) {
   let k = 0; while (SKY[k + 1][0] < h) k++; const a = SKY[k], b = SKY[k + 1], t = (h - a[0]) / (b[0] - a[0]), u = sky.material.uniforms;
-  u.top.value.copy(a[1]).lerp(b[1], t); u.hor.value.copy(a[2]).lerp(b[2], t); sun.color.copy(a[3]).lerp(b[3], t); sun.intensity = lerp(a[4], b[4], t) * 1.75; hemi.color.copy(a[5]).lerp(b[5], t); hemi.groundColor.set(0x9a7f62).multiplyScalar(lerp(.5, 1, 1 - W.night)); hemi.intensity = lerp(a[6], b[6], t) * 1.7;
+  u.top.value.copy(a[1]).lerp(b[1], t); u.hor.value.copy(a[2]).lerp(b[2], t); sun.color.copy(a[3]).lerp(b[3], t); sun.intensity = lerp(a[4], b[4], t) * 1.95; hemi.color.copy(a[5]).lerp(b[5], t); hemi.groundColor.set(0x9a7f62).multiplyScalar(lerp(.5, 1, 1 - W.night)); hemi.intensity = lerp(a[6], b[6], t) * (OPT.hi ? .95 : 1.5);
   const day = h > 5.6 && h < 20.6, an = day ? (h - 5.6) / 15 * Math.PI : .9, el = Math.max(.13, Math.sin(an) * .95); SUND.set(Math.cos(an) * .9, el, day ? .42 : -.3).normalize();
   const n = W.night = h < 6 ? 1 - smooth(5, 6.4, h) : smooth(18.9, 20.6, h); u.n.value = n; u.t.value = time; u.sc.value.copy(sun.color).lerp(_c2.set(0xffffff), .3);
   scene.fog.color.copy(u.hor.value); const s = sea.material.uniforms; s.hor.value.copy(u.hor.value); s.top.value.copy(u.top.value); s.sc.value.copy(u.sc.value); s.t.value = time; s.n.value = n; s.fogF.value = scene.fog.far; if (WX.m) WX.sky();
@@ -471,6 +470,7 @@ const TL = { t: 0, state(ax) { const c = this.t % 20; return ax === 0 ? c < 8 ? 
 // всё, что целиком дальше тумана, не рисуем
 function cullFar(x, z) { const f = scene.fog.far * 1.12; for (const r of REGM) r.m.visible = Math.hypot(Math.max(r.x0 - x, x - r.x1, 0), Math.max(r.z0 - z, z - r.z1, 0)) < f; }
 let cullT = 0; function updateWorld(dt, time) {
+  TREE.t.value = time;
   cullT -= dt; if (cullT < 0) { cullT = .4; cullFar(cam.position.x, cam.position.z); }
   TL.t += dt; W.tl.forEach((m, k) => m.material.color.copy(TLC[TL.state(k)]));
   W.ferris.children[0].rotation.z = time * .1; W.cabs.forEach((c, k) => { const a = time * .1 + k / 12 * TAU; c.position.set(Math.cos(a) * 15, Math.sin(a) * 15, 0); });
