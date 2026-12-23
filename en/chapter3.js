@@ -36,7 +36,7 @@ function rtutHeli(c, r, y, hp) {
   o.step = (dt, acc = .2) => { o.a += dt * .3; const R_ = r * (1 + .12 * Math.sin(G.time * .5)), tx = c.x + Math.cos(o.a) * R_, tz = c.z + Math.sin(o.a) * R_, k = 1 - Math.exp(-1.3 * dt); o.x += (tx - o.x) * k; o.z += (tz - o.z) * k; o.y += (y + Math.sin(G.time * .7) * 2 - o.y) * k; const p = player.pos(); o.h += angDiff(o.h, Math.atan2(p.x - o.x, p.z - o.z)) * Math.min(1, dt * 2.5); o.put(dt, .12); o.cd -= dt; if (o.cd < 0) { o.n = (o.n || 0) + 1; o.cd = o.n % 7 ? .16 : rnd(1.8, 3); if (!blocked(o.x, o.y - 1.5, o.z, p.x, p.y + 1.3, p.z)) shoot({ x: o.x, y: o.y - 1.5, z: o.z, h: o.h, w: 'smg' }, player, acc); } if (o.hp < o.hp0 * .5 && chance(dt * 18)) FX.smoke(o.x, o.y + 1.5, o.z, 1, .2); };
   o.put = (dt, tilt) => { q.root.position.set(o.x, o.y - 1.3, o.z); q.root.rotation.y = o.h; q.body.rotation.x = tilt; q.rot.rotation.y += dt * 34; q.tail.rotation.x += dt * 40; q.sd.visible = false; }; o.put(0, 0); M.temp.push({ m: q.root }); return o;
 }
-const noMech = () => { G.wild = G.wild.filter(a => a.k !== 'mech'); ui.bar(null); ui.race(null); };
+const noMech = () => { G.wild = G.wild.filter(a => a.k !== 'mech' || a.cop); ui.bar(null); ui.race(null); };
 const crateG = () => mergeGeo([{ g: bx3(1.1, .7, .8), c: col('#8a6238') }, { g: bx3(1.16, .1, .86), c: col('#c9d6e2'), m: mx(0, .1, 0) }, { g: cyl(.3, .3, 1, 9), c: col('#c8432e'), m: mx(.75, -.1, 0, Math.PI / 2) }, { g: cyl(.3, .3, 1, 9), c: col('#c8432e'), m: mx(-.75, -.1, 0, Math.PI / 2) }]);
 
 MISSIONS.push(

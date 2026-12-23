@@ -11,6 +11,7 @@ const VT = {
   pickup: { name: 'Mule', L: 5.1, w: .98, hood: 1.08, trunk: 1.05, roof: 1.8, zf: .95, rf: .5, rr: -.5, zr: -.65, wb: 3.1, acc: 8.2, max: 31, grip: 6.4, hp: 150, m: 1.9, price: 600, cols: ['#a4432b', '#5d7486', '#e2ddcf', '#6c7a3b'], bed: true, wr: .44 },
   van: { name: 'Hippo', L: 5, w: 1.02, hood: 1.15, trunk: 1.2, roof: 2.2, zf: 1.75, rf: 1.2, rr: -2.35, zr: -2.42, wb: 3, acc: 6.8, max: 28, grip: 6, hp: 160, m: 2.2, price: 700, cols: ['#dcd7ca', '#6d8a96', '#b9743c', '#565c4c'], wr: .42 },
   taxi: { base: 'sedan', name: 'Taxi', cols: ['#f0b418'], taxi: true, price: 400 },
+  swatv: { base: 'van', name: 'SWAT', cols: ['#1b1f26'], police: true, acc: 8.5, max: 37, grip: 7.4, hp: 300, m: 2.7, price: 0 },
   police: { base: 'sedan', name: 'Patrol', cols: ['#16181d'], police: true, acc: 11.5, max: 42, grip: 8, hp: 130, m: 1.6, price: 0 },
   bike: { name: 'Wasp', L: 2.2, w: .3, wb: 1.45, acc: 14, max: 44, grip: 8, hp: 60, m: .35, price: 800, cols: ['#c8321f', '#1f1f24', '#2461a8', '#d9a21c'], bike: true, wr: .34 },
 };
