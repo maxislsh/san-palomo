@@ -43,7 +43,7 @@ const CBT = {
   /* ---------- захваты ---------- */
   big: q => q.boss || q.hp > 170 || q.team === 'mission', busy() { return !!this.a; },
   tgt() {
-    if (!this.can() || this.a || this.held || FAME.live) return null; let b = null, bd = 1.75; for (const q of G.peds) { if (q.st === 'dead' || q.friend || q.god || q.riding || q.keep && q.team !== 'jack' || q.mode === 'down' || q.crew || q.team === 'npc' || q.team === 'ally' || q.team === 'civ' && !(q.st === 'fight')) continue; const d = dist2(q, player); if (d > bd || Math.abs(q.y - player.y) > .9 || Math.abs(angDiff(player.h, Math.atan2(q.x - player.x, q.z - player.z))) > 1.3) continue; bd = d; b = q; } if (!b) return null;
+    if (!this.can() || this.a || this.held || FAME.live) return null; let b = null, bd = 1.75; for (const q of G.peds) { if (q.st === 'dead' || q.friend || q.god || q.riding || q.keep && q.team !== 'jack' || q.mode === 'down' || q.crew || q.team === 'npc' || q.team === 'ally' || q.team === 'civ' && !(q.st === 'fight' || q.hm)) continue; const d = dist2(q, player); if (d > bd || Math.abs(q.y - player.y) > .9 || Math.abs(angDiff(player.h, Math.atan2(q.x - player.x, q.z - player.z))) > 1.3) continue; bd = d; b = q; } if (!b) return null;
     const back = Math.abs(angDiff(b.h, Math.atan2(b.x - player.x, b.z - player.z))) < 1.15, mad = b.st === 'fight' || b.st === 'arrest'; return { q: b, k: back && !this.big(b) ? 'grab' : mad ? 'counter' : null };
   },
   press() {
@@ -61,7 +61,7 @@ const CBT = {
   // замечает ли патрульный: пригнувшись, можно пройти за спиной
   sees(q) { const d = dist2(q, player); if (this.held) return d < 9 && Math.abs(angDiff(q.h, Math.atan2(player.x - q.x, player.z - q.z))) < 1.1; if (!player.duck) return true; const a = Math.abs(angDiff(q.h, Math.atan2(player.x - q.x, player.z - q.z))); return a < 1 && d < 9 && !blocked(q.x, q.y + 1.5, q.z, player.x, player.y + .62, player.z) || d < 1; },
   // громкий выстрел слышат патрули банды
-  loud() { for (const q of G.peds) if (q.patrol && q.team === 'jack' && q.st === 'walk' && !CLAN.peace(q.gang) && dist2(q, player) < 26) { q.st = 'fight'; q.target = player; } SIL.hear(36); },
+  loud() { DOM.hush(100); for (const q of G.peds) if (q.patrol && q.team === 'jack' && q.st === 'walk' && !CLAN.peace(q.gang) && dist2(q, player) < 26) { q.st = 'fight'; q.target = player; } SIL.hear(36); },
   chip(t, sub) { let e = this.el; if (!e) { e = this.el = document.createElement('button'); e.id = 'gchip'; e.type = 'button'; e.onclick = () => { inp.hits.KeyG = true; }; e.addEventListener('touchstart', v => { v.preventDefault(); inp.hits.KeyG = true; }, { passive: false }); $('prompt').parentNode.append(e); } const k = t ? t + (sub || '') : ''; if (this.ck === k) return; this.ck = k; e.hidden = !t; if (t) { e.innerHTML = TOUCH ? '<b></b>' : '<i>G</i><b></b>'; e.lastChild.textContent = t; e.className = sub || ''; } },
   update(dt) {
     this.cd -= dt; const p = player; if (hit('KeyX')) this.crouch(); if (hit('KeyG')) this.press(); if (!p.car && hit('KeyR')) this.reload();
@@ -118,7 +118,7 @@ const SILJOB = s => ({ side: true, quiet: true, name: 'Quiet work: ' + s.n, run:
 {
   const at = player.attack; player.attack = function () {
     if (CBT.a) return; const w = this.car ? this.inv.smg > 0 ? 'smg' : this.inv.pistol > 0 ? 'pistol' : this.inv.revolver > 0 ? 'revolver' : null : this.w; if (CBT.held && w && WEAP[w].range < 5) return CBT.choke(); if (!w || !MAGS[w]) return at.call(this); if (CBT.rl > 0) return; if (CBT.m[w] === undefined) CBT.m[w] = CBT.size(w); const n = this.inv[w] | 0; if (n > 0 && CBT.m[w] <= 0) { CBT.rw = w; return this.car ? (CBT.m[w] = CBT.size(w), this.cd = 1.1, undefined) : CBT.reload(w); }
-    const t = this.aimT; at.call(this); if ((this.inv[w] | 0) < n) { CBT.m[w]--; if (this.duck && !TOUCH) this.aimT = t; if (CBT.m[w] <= 0 && this.inv[w] > 0 && !this.car) setTimeout(() => { if (this.w === w && CBT.m[w] <= 0) CBT.reload(w); }, 180); if (!CBT.wp(w).sil) CBT.loud(); }
+    const t = this.aimT; at.call(this); if ((this.inv[w] | 0) < n) { CBT.m[w]--; if (this.duck && !TOUCH) this.aimT = t; if (CBT.m[w] <= 0 && this.inv[w] > 0 && !this.car) setTimeout(() => { if (this.w === w && CBT.m[w] <= 0) CBT.reload(w); }, 180); if (!CBT.wp(w).sil) CBT.loud(); else DOM.hush(35); }
   };
   const cr = crime; crime = function (n, pos, sure) { if (!CBT.q) cr(n, pos, sure); }; // eslint-disable-line no-func-assign
   // враги не палят в своего, которым прикрываются

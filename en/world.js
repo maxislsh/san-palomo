@@ -223,7 +223,7 @@ function building(x, z, w, d, h, mat, tint, o = {}) {
 function winq(x, y, z, w, h, dir, door) { const c = Math.cos(dir) * w / 2, s = -Math.sin(dir) * w / 2, u = door ? .5 : 0; quad('win', [x - c, y, z - s], [x + c, y, z + s], [x + c, y + h, z + s], [x - c, y + h, z - s], WHITE, [u + .02, 0, u + .48, 0, u + .48, 1, u + .02, 1]); }
 function house(x, z, f, big) { // f: 1 — фасад на юг, -1 — на север
   const w = big ? 17 : 11, d = big ? 11 : 9, h = big ? 6.2 : 3.3, y = .15, c = col(rp(PAL.stucco)), rc = col(rp(['#8a4a35', '#6d5a4e', '#a65d3d', '#55606a'])), dir = f > 0 ? 0 : Math.PI, zf = z + f * d / 2;
-  box(x, y, z, w, h, d, c); const hb = solid(x, z, w, d, 0, h);
+  (W.homes = W.homes || []).push({ x, z, f, big: !!big, dz: zf + f * 1.1 }); box(x, y, z, w, h, d, c); const hb = solid(x, z, w, d, 0, h);
   const o = .7, x0 = x - w / 2 - o, x1 = x + w / 2 + o, z0 = z - d / 2 - o, z1 = z + d / 2 + o, e = y + h - .1, t = e + (big ? 2.4 : 2.1); hb.y1 = e; hb.gable = [e, t, z, d / 2 + o]; // по скату можно ходить
  
   quad('plain', [x0, e, z1], [x1, e, z1], [x1, t, z], [x0, t, z], rc); quad('plain', [x1, e, z0], [x0, e, z0], [x0, t, z], [x1, t, z], rc);
