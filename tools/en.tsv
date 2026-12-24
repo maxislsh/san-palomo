@@ -6741,3 +6741,301 @@ X: пригнуться и не шуметь. Полоска шума запол
 Печенье и сок	Cookies and Juice
 Сдать кровь 3 раза	Donate blood 3 times
 аптечка, а в машине клаксон	medkit; the horn when driving
+С нуля	From Scratch
+Первый кирпич	First Brick
+Построить своё заведение	Build your own place
+Три вывески	Three Signs
+Построить кафе, клуб и мастерскую	Build a café, a club and a garage
+Очередь до угла	Line Around the Corner
+Поднять славу заведения до 4,5	Raise a place's fame to 4.5
+Сам себе смена	Your Own Shift
+Отработать 10 смен	Work 10 shifts
+Витрина цела	The Window Is Intact
+Отбить 5 налётов	Fight off 5 raids
+Всё по отдельности	Everything Separately
+Закончить спор с Региной Фальц	Settle things with Regina Falz
+Участок у северного шоссе	Plot by the northern highway
+Рядом дорога, вокруг кусты. Кусты в цену не входят.	Road nearby, bushes all around. Bushes not included in the price.
+Участок на пляже	Plot on the beach
+Вид на море. Море тоже смотрит.	Sea view. The sea is looking too.
+Участок у порта	Plot by the port
+Дальнобойщики, грузчики и чайки. Все голодные.	Truckers, dockers and seagulls. All of them hungry.
+Кафе	Café
+Официант	Waiter
+Сытый Краб	Full Crab
+Тако и точка	Taco Period
+Два стула	Two Chairs
+Третья чашка	Third Cup
+Обед по расписанию	Lunch on Schedule
+Зал и мебель	Hall and furniture
+Встать к плите	Take the stove
+гость	guest
+Гости	Guests
+Диджей	DJ
+Бармен	Bartender
+Ночная Чайка	Night Gull
+Подвал без дна	Bottomless Basement
+Бас	Bass
+Неспящий	Sleepless
+Розовый шум	Pink Noise
+Свет и диваны	Lights and sofas
+Встать на входе	Take the door
+Мастерская	Garage
+Приёмщик	Receptionist
+Гайка	The Nut
+Второе дыхание	Second Wind
+Стук прошёл	Knock Is Gone
+Чисто дрифт	Pure Drift
+Масло масляное	Oily Oil
+Инструмент	Tools
+Подъёмник и зал	Lift and hall
+Поменять колёса	Change the wheels
+клиент	client
+Клиенты	Clients
+Коралл	Coral
+Слива	Plum
+Песок	Sand
+Графит	Graphite
+Фундамент	Foundation
+Стены и крыша	Walls and roof
+Отделка	Finishing
+Тито	Tito
+Инга	Inga
+Рамон	Ramon
+Белла	Bella
+Кончита	Conchita
+Йорген	Jorgen
+Пако	Paco
+Зоя	Zoya
+Эстебан	Esteban
+Глеб	Gleb
+Палома	Paloma
+Освальдо	Osvaldo
+Нина	Nina
+душа компании	life of the party
+экономит на всём	saves on everything
+опаздывает на час	always an hour late
+верный, не переманишь	loyal, can't be poached
+крепкие кулаки	strong fists
+поёт, когда не просят	sings when nobody asks
+ПРОДАЁТСЯ\nучасток	FOR SALE\nplot
+СТРОЙКА\n{0}\n{1}	BUILDING\n{0}\n{1}
+: осмотреть	: take a look
+Стройка: 	Construction: 
+Войти: 	Enter: 
+{0} Построишь что захочешь: кафе, клуб или мастерскую.	{0} Build whatever you like: a café, a club or a garage.
+Купить участок	Buy the plot
+Стройка идёт в три этапа. Материалы можно заказать или привезти самому дешевле. Потом нужны люди, товар и нервы.	Construction takes three stages. Order the materials or haul them yourself for less. After that you'll need people, stock and nerves.
+Название	Name
+Что строим?	What are we building?
+{0}: открыто {1}. Стройка обойдётся в ${2}.	{0}: open {1}. Construction will cost ${2}.
+Другое название	Another name
+Цвет: 	Color: 
+Начать стройку	Start building
+Решу позже	Decide later
+Стройка: {0}	Construction: {0}
+{0}: осталось {1} ч. Прораб говорит «почти готово». Он всегда так говорит.	{0}: {1} h left. The foreman says "almost done". He always says that.
+Этап {0} из 3: {1}. Рабочие ждут материалы.	Stage {0} of 3: {1}. The workers are waiting for materials.
+Принести рабочим обед	Bring the workers lunch
+сыты	full
+Работа пошла быстрее на два часа.	The work sped up by two hours.
+Заказать материалы	Order the materials
+Привезти самому	Haul them yourself
+Твоё заведение готово. Найми людей и открывайся	Your place is ready. Hire people and open up
+Открылось новое заведение «{0}». Очередь уже спорит, кто первый.	A new place has opened: {0}. The line is already arguing about who was first.
+{0}: этап готов. Дальше: {1}	{0}: stage done. Next: {1}
+{0}: товар закончился	{0}: out of stock
+{0}: нечем платить, {1} уходит	{0}: nothing to pay with, {1} is leaving
+Сеть «Всё Сразу» теперь твоя: +$1200	The All-at-Once chain is yours now: +$1200
+Слава {0} из 5. 	Fame {0} of 5. 
+Закрыто ещё {0} ч. 	Closed for {0} more h. 
+Не работает: нужен {0}. 	Not working: needs a {0}. 
+Около ${0} в день, зарплаты ${1}. 	About ${0} a day, wages ${1}. 
+Товара {0}%.	Stock {0}%.
+⚠ Людей переманивают	⚠ Staff being poached
+⚠ Злые отзывы	⚠ Nasty reviews
+⚠ Проверка	⚠ Inspection
+⚠ Угнали товар	⚠ Stock stolen
+решить	handle
+Люди	Staff
+Привезти товар самому	Haul the stock yourself
+низкие	low
+высокие	high
+Цены: {0}	Prices: {0}
+Качество выросло, слава потянется следом.	Quality went up, fame will follow.
+Стало красивее. Гости фотографируют всё, кроме еды.	Prettier now. Guests photograph everything but the food.
+Вывеска и реклама	Sign and ads
+Теперь вас видно издалека.	Now you can be seen from afar.
+Зарплаты: ${0} в день. Управляющий сам собирает кассу и заказывает товар.	Wages: ${0} a day. A manager collects the till and orders stock for you.
+{0}: свободно	{0}: vacant
+нанять	hire
+{0}, мастерство {1} из 5, {2}.	{0}, skill {1} of 5, {2}.
+Обучить	Train
+лучше некуда	can't get better
+Попрощаться	Let go
+Сегодня пришли трое. Завтра придут другие.	Three people came today. Others will come tomorrow.
+Уже неважно.	Doesn't matter anymore.
+Людей переманивают	Your staff is being poached
+Регина Фальц зовёт к себе: {0}. Обещает зарплату и кофе из машины.	Regina Falz is making an offer to {0}: a salary and coffee from a machine.
+Поднять зарплату	Raise the wage
++${0} в день	+${0} a day
+{0}: «Да мне и не хотелось никуда уходить». Хотелось.	{0}: "I never wanted to leave anyway." Not true.
+Поговорить по душам	Have a heart-to-heart
+может помочь	might help
+{0} остаётся: «С тобой веселее».	{0} stays: "It's more fun with you."
+{0} уходит. Кофе из машины победил.	{0} is leaving. The coffee machine won.
+Отпустить	Let them go
+Место свободно. Найми замену.	The position is open. Hire a replacement.
+Злые отзывы	Nasty reviews
+«Ел стул. Стул был вкуснее еды». Сорок одинаковых отзывов за ночь: явно работа Регины.	"I ate the chair. It tasted better than the food." Forty identical reviews overnight: clearly Regina's work.
+Найти автора	Find the author
+бегает быстро	runs fast
+Заказать хорошие	Order good ones
+Теперь пишут, что стул был отличный.	Now they write that the chair was excellent.
+Ответить вежливо	Reply politely
+Ответ разошёлся по городу. Стул стал знаменит.	The reply went around town. The chair is famous now.
+Вежливость не помогла. Слава немного упала.	Politeness didn't help. Fame dropped a little.
+Проверка	Inspection
+Инспектор в сером ходит с линейкой и меряет улыбки.	An inspector in gray walks around with a ruler and measures smiles.
+Показать всё честно	Show everything honestly
+всё в порядке	all in order
+есть к чему придраться	there are things to pick on
+Инспектор улыбнулся. Говорят, впервые с 1987 года.	The inspector smiled. They say it's the first time since 1987.
+Штраф $800. Нужны товар на складе и техника получше.	An $800 fine. You need stock in storage and better equipment.
+Угостить как следует	Treat them properly
+Инспектор ушёл сытый и подписал всё не глядя.	The inspector left well fed and signed everything without looking.
+Угнали товар	Stock stolen
+Фургон с твоим товаром катается по городу с чужим водителем.	A van with your stock is driving around town with someone else at the wheel.
+Догнать фургон	Catch the van
+Списать	Write it off
+−50% товара	−50% stock
+Фургон потом нашли. Пустой и обиженный.	The van was found later. Empty and offended.
+{0}: {1} теперь работает у Регины Фальц	{0}: {1} now works for Regina Falz
+{0}: проблему не решили, слава упала	{0}: the problem wasn't solved, fame dropped
+{0}: люди Регины Фальц громят вход! Приезжай скорее	{0}: Regina Falz's people are smashing the entrance! Get there fast
+твоих людей переманивают	your staff is being poached
+в газете сорок злых отзывов	forty nasty reviews in the paper
+пришла проверка	an inspection has arrived
+угнали фургон с товаром	the stock van was stolen
+{0}: {1}. Зайди в заведение или открой «Мой бизнес»	{0}: {1}. Go to your place or open "My business"
+{0}: {1} отбивает налёт в одиночку	{0}: {1} fights off the raid single-handedly
+{0}: вход разнесли, ремонт пять часов	{0}: the entrance got smashed, five hours of repairs
+Управлять заведением	Manage the place
+Два тако и один с характером!	Two tacos and one with an attitude!
+Кто забрал мою лопатку?	Who took my spatula?
+Седьмой столик просит добавки. У нас четыре столика.	Table seven wants seconds. We have four tables.
+Громче? Легко!	Louder? Easy!
+Кто трогал мой пульт?	Who touched my mixer?
+Лимонад кончается, веселье нет!	The lemonade is running out, the fun isn't!
+Стук прошёл. Осталось понять, куда.	The knock went away. Now to find out where.
+Ключ на десять! Нет, на другой десять!	Size ten wrench! No, the other ten!
+Масло меняли? Нет, оно само.	Did you change the oil? No, it did it itself.
+Материалы: 	Materials: 
+Товар: 	Stock: 
+Фургон со стройбазы загружен. Груз хрупкий: не разбей	The van from the building depot is loaded. Fragile cargo: don't crash
+Фургон с товаром ждёт на складах	The stock van is waiting at the warehouses
+Доберись до фургона с материалами	Get to the van with the materials
+Доберись до фургона с товаром	Get to the van with the stock
+Довези материалы до участка	Deliver the materials to the plot
+Груз	Cargo
+Розовая машина на хвосте. Регина Фальц передаёт привет	A pink car on your tail. Regina Falz says hello
+Материалы на месте	Materials delivered
+Рабочие принялись за дело	The workers got down to business
+Склад полный	Storage is full
+Стройбаза вернула большую часть денег за материалы	The depot refunded most of the money for the materials
+Регина велела подвинуть витрину!	Regina told us to move the window!
+Всё, закрываемся! Навсегда!	That's it, you're closing! Forever!
+Здесь будет наша парковка!	This will be our parking lot!
+Вход	Entrance
+Вход разнесли	The entrance got smashed
+Хватит отбиваться. Офис Регины Фальц отмечен на карте розовым	Enough defending. Regina Falz's office is marked in pink on the map
+Автор сорока отзывов	Author of forty reviews
+Отзывы пишут с лавки в этом районе. Найди автора	The reviews are written from a bench in this area. Find the author
+Ой. Пять звёзд! Я ставлю пять звёзд!	Oh. Five stars! I'm giving five stars!
+Догони автора отзывов	Catch the review author
+Автор больше ничего не напишет. Город в шоке	The author won't write anything ever again. The city is shocked
+Автор убежал писать сорок первый отзыв	The author ran off to write review number forty-one
+Я... не... спортсмен!	I'm... not... an athlete!
+Сдаюсь! Регина платит пять долларов за отзыв. Уже удаляю!	I give up! Regina pays five dollars a review. Deleting them already!
+Отзывы удалены	Reviews deleted
+Автор оставил извинения и $200	The author left an apology and $200
+Угнанный товар	Stolen stock
+Останови фургон с товаром	Stop the van with the stock
+Водитель сбежал. Верни фургон домой	The driver ran off. Bring the van home
+Сядь в фургон	Get in the van
+Верни товар	Return the stock
+Товар дома	The stock is home
+Разговор с Региной	A talk with Regina
+А, та самая лавочка. Присаживайся. Хотя нет, стулья теперь тоже мои.	Ah, that little shop. Have a seat. Actually no, the chairs are mine now too.
+Три налёта, сорок отзывов и фургон. Может, хватит?	Three raids, forty reviews and a van. Maybe that's enough?
+У меня сеть «Всё Сразу». Если где-то есть «кое-что по отдельности», это непорядок.	I run the All-at-Once chain. If there's "a bit of this, a bit of that" somewhere, it's a disorder.
+Мальчики, проводите гостя. Можно через витрину.	Boys, show our guest out. The window will do.
+Охрана: волна {0} из 2	Guards: wave {0} of 2
+Разберись с охраной	Deal with the guards
+Регина удирает на розовой «Фурии»!	Regina is fleeing in a pink Fury!
+Останови Регину	Stop Regina
+Подойди к Регине	Walk up to Regina
+Ладно. Ладно! Витрина была красивая, признаю.	Fine. Fine! The window was pretty, I admit it.
+И что дальше?	So what now?
+Либо забирай сеть за тридцать тысяч, мне надоело считать салфетки. Либо я тихо уезжаю к сестре, а город достаётся тебе.	Either take the chain for thirty thousand, I'm tired of counting napkins. Or I quietly move to my sister's and the city is yours.
+Предложение Регины	Regina's offer
+После этого налётов и пакостей больше не будет.	After this there will be no more raids or dirty tricks.
+Купить сеть «Всё Сразу»	Buy the All-at-Once chain
+Сеть твоя	The chain is yours
++$1200 каждый день	+$1200 every day
+Пусть уезжает	Let her leave
+слава +1	fame +1
+Регина уехала к сестре	Regina moved to her sister's
+Город выдохнул и пошёл обедать к тебе	The city breathed out and went to eat at your place
+Сегодня твоя смена уже была. Дай другим попотеть	You've already had your shift today. Let the others sweat
+Отличная смена	Great shift
+Смена закрыта	Shift closed
+Бывало и лучше	There were better days
+лепёшка	tortilla
+мясо	meat
+сыр	cheese
+салат	lettuce
+томат	tomato
+соус	sauce
+Смена на кухне	Kitchen shift
+Касайся продуктов в том порядке, что на чеке	Tap the ingredients in the order on the ticket
+Нажимай продукты в том порядке, что на чеке, или клавиши 1–6	Click the ingredients in the order on the ticket, or use keys 1–6
+Подано заказов: {0} из {1}	Orders served: {0} of {1}
+ждёт	waiting
+голоден	hungry
+очень голоден	very hungry
+Кухня закрыта.	The kitchen is closed.
+Подано: {0} из {1}. Осталось {2} с	Served: {0} of {1}. {2} s left
+Закончить смену	End the shift
+без кепок	no caps
+без тёмных очков	no dark glasses
+только в ярком	bright clothes only
+без сумок	no bags
+без бороды	no beards
+только с галстуком	ties only
+Смена на входе	Door shift
+Пускай только тех, кто подходит под правила на табличке	Only let in those who fit the rules on the sign
+Пускай только тех, кто подходит под правила. Стрелка влево: нет, вправо: да	Only let in those who fit the rules. Left arrow: no, right: yes
+Верных решений: {0} из {1}	Correct calls: {0} of {1}
+СЕГОДНЯ	TODAY
+НЕТ	NO
+← НЕТ	← NO
+ПУСТИТЬ	LET IN
+ПУСТИТЬ →	LET IN →
+Двери закрыты.	The doors are closed.
+Верно: {0}. Осталось в очереди: {1}. {2} с	Correct: {0}. Left in line: {1}. {2} s
+Смена в боксе	Garage shift
+Держи палец, отпусти в зелёной зоне. Болты крути крест-накрест, игра подскажет	Hold, then release in the green zone. Bolts go crosswise, the game will guide you
+Держи пробел или мышь, отпусти в зелёной зоне	Hold Space or the mouse, release in the green zone
+Затянуто болтов: {0} из {1}	Bolts tightened: {0} of {1}
+ОТПУСТИ	RELEASE
+ЗДЕСЬ	HERE
+Машина на колёсах.	The car is back on its wheels.
+Колесо {0} из {1}. Затянуто: {2}. {3} с	Wheel {0} of {1}. Tightened: {2}. {3} s
+Регина Фальц	Regina Falz
+Офис «Всё Сразу»: поговорить с Региной	All-at-Once office: talk to Regina
+Свой бизнес с нуля	Your own business from scratch
+стройка	construction
+проблема!	problem!
+слава {0}	fame {0}
+Пока только то, что построено с нуля.	Only what was built from scratch so far.
