@@ -33,7 +33,7 @@ class Car {
   remove() { scene.remove(this.root); this.gone = true; const i = G.cars.indexOf(this); if (i >= 0) G.cars.splice(i, 1); if (this.rider) { this.rider.remove(); this.rider = null; } }
   update(dt) {
     const s = this.s, S = Math.sin(this.h), C = Math.cos(this.h); let vf = this.vx * S + this.vz * C, vl = this.vx * C - this.vz * S; const dead = this.hp <= 0;
-    this.steer += (this.st - this.steer) * Math.min(1, dt * (this === player.car ? 6 : 9)); const surf = onRoad(this.x, this.z) || this.y > terrainH(this.x, this.z) + .4 || s.off ? s.sled && !(LANDS_.cur === 'snow' && !PAVED[2].every((v, i) => i < 2 ? (i ? this.z : this.x) > v : (i === 2 ? this.x : this.z) < v)) ? .6 : 1 : .72, sn = NV.on ? NV.grip(this) : 1;
+    this.steer += (this.st - this.steer) * Math.min(1, dt * (this === player.car ? 6 : 9)); const surf = onRoad(this.x, this.z) || this.y > terrainH(this.x, this.z) + .4 || s.off ? s.sled && !(LANDS_.cur === 'snow' && !PAVED[2].every((v, i) => i < 2 ? (i ? this.z : this.x) > v : (i === 2 ? this.x : this.z) < v)) ? .6 : 1 : .72, sn = NV.on || G.frost ? NV.grip(this) : 1;
     if (this.grounded) {
       const t = dead ? 0 : this.thr;
       if (t > 0) vf += vf < -1 ? 22 * dt * t : t * s.acc * (this.boost || 1) * (this === player.car ? 1 + .14 * HERO.k('drv') : 1) * surf * Math.max(0, 1 - (vf / (s.max * (surf < 1 ? .75 : 1) * (this.flat ? .4 : 1))) ** 2) * dt * (vf < 8 ? 1.25 : 1); else if (t < 0) vf += vf > 1 ? t * 22 * dt : t * 9 * Math.max(0, 1 + vf / 11) * dt;
