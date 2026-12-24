@@ -1,0 +1,23 @@
+'use strict';
+/* Настройки по разделам. Всё лежит в OPT и сохраняется сразу */
+const SETT = {
+  save() { store.set('opt', OPT); },
+  range(n, k, d, a, b, s, f, cb) { const L = document.createElement('label'), t = document.createElement('span'), v = document.createElement('em'), r = document.createElement('input'); t.textContent = n; r.type = 'range'; r.min = a; r.max = b; r.step = s; r.value = OPT[k] ?? d; r.setAttribute('aria-label', n); const show = () => { v.textContent = f(+r.value); }; show(); r.oninput = () => { OPT[k] = +r.value; show(); this.save(); cb?.(+r.value); }; L.className = 'rng'; L.append(t, v, r); return L; },
+  flip(n, k, d, re, cb) { const on = OPT[k] ?? d; return [n, on ? 'вкл' : 'выкл', () => { OPT[k] = !on; this.save(); cb?.(); re(); }]; },
+  pc: v => Math.round(v * 100) + '%',
+  // свежий раздел на том же месте прокрутки
+  at(t, p, rows, back) { const same = $('mt').textContent === t && !$('menu').hidden, y = $('menu').firstElementChild.scrollTop; openMenu(t, p, [...rows, ['Назад', '', back]]); if (same) $('menu').firstElementChild.scrollTop = y; },
+  gfx(back) { const re = () => this.gfx(back), fx = OPT.fx ?? (TOUCH ? 1 : 2); this.at('Графика и плавность', PERF.t0 > 6 ? `Сейчас около ${Math.round(PERF.avg)} кадров в секунду.` : '', [['Графика', OPT.hi ? 'высокая' : 'быстрая', () => { OPT.hi = !OPT.hi; this.save(); resK = 1; applyGfx(); re(); }], ['Эффекты: свечение, лучи, тени в углах', ['выкл', 'лёгкие', 'полные'][fx], () => { OPT.fx = (fx + 1) % 3; this.save(); PERF.reset(); re(); draw(); }], this.flip('Автонастройка: облегчать при просадках', 'auto', true, re, () => PERF.reset()), this.flip('Счётчик кадров на экране', 'fps', false, re, () => PERF.hud()), this.flip('Стрелки на поворотах', 'arr', true, re)], back); },
+  ctl(back) {
+    const re = () => this.ctl(back), dh = OPT.dh ?? (TOUCH ? 2 : 1); this.at('Камера и управление', '', [this.range('Чувствительность камеры', 'sens', 1, .3, 2.5, .1, this.pc), this.range('Чувствительность в прицеле', 'asens', .75, .2, 1.5, .05, this.pc), this.range('Расстояние до героя и машины', 'cd', 1, .8, 1.6, .05, this.pc), this.range('Угол обзора', 'fv', 0, -8, 20, 1, v => 62 + v + '°'), this.range('Тряска экрана', 'shk', 1, 0, 1, .1, this.pc),
+      this.flip('Камера сама заходит за спину', 'fol', true, re), this.flip('Перевернуть камеру вверх и вниз', 'inv', false, re), ['Помощь за рулём', EASY.N[dh], () => { OPT.dh = (dh + 1) % 3; this.save(); re(); }], ...(TOUCH ? [['Размер кнопок', EASE.SZ[OPT.btn ?? 1][0], () => { OPT.btn = ((OPT.btn ?? 1) + 1) % 3; this.save(); EASE.size(); re(); }]] : [['Свои клавиши', OPT.keys && Object.keys(OPT.keys).length ? 'изменены' : '', () => KEYS.menu(re)]])], back);
+  },
+  vol() { if (!snd.ctx) return; snd.set(snd.master, OPT.sound ? .8 : 0); snd.set(snd.sfx, OPT.vs ?? 1); snd.set(snd.musV, OPT.vm ?? 1); },
+  aud(back) { const re = () => this.aud(back), P = n => this.pc(n); this.at('Звук', '', [this.flip('Звук', 'sound', true, re, () => this.vol()), this.range('Выстрелы, моторы, шаги', 'vs', 1, 0, 1.5, .05, P, () => { this.vol(); snd.ctx && snd.ui(); }), this.range('Музыка', 'vm', 1, 0, 1.5, .05, P, () => this.vol()), this.range('Голоса ведущих', 'vv', 1, 0, 1, .05, P), this.flip('Радио в машине', 'music', true, re)], back); },
+  TX: [['мелкий', .88], ['обычный', 1], ['крупный', 1.18], ['очень крупный', 1.36]], text() { document.documentElement.style.setProperty('--tx', this.TX[OPT.txt ?? 1][1]); },
+  scr(back) { const re = () => this.scr(back), i = OPT.txt ?? 1; this.at('Экран и подсказки', '', [['Размер текста', this.TX[i][0], () => { OPT.txt = (i + 1) % 4; this.save(); this.text(); re(); }], this.flip('Строка «Дальше» с целью', 'next', true, re), ['Подсказки', OPT.tips === false ? 'выкл' : 'вкл', () => { OPT.tips = OPT.tips === false; if (OPT.tips) OPT.seen = {}; this.save(); re(); }], ['Праздничный город', ['по календарю', 'всегда', 'выкл'][OPT.hol ?? 0], () => { OPT.hol = ((OPT.hol ?? 0) + 1) % 3; this.save(); re(); if (HOL.on !== HOL.act) { $('mp').hidden = false; $('mp').textContent = 'Город сменит наряд, когда перезагрузишь страницу.'; } }]], back); }
+};
+function menuSet(back) {
+  const re = () => menuSet(back); openMenu('Настройки', '', [['Графика и плавность', '', () => SETT.gfx(re)], ['Камера и управление', '', () => SETT.ctl(re)], ['Звук', OPT.sound ? '' : 'выкл', () => SETT.aud(re)], ['Экран и подсказки', '', () => SETT.scr(re)], ['Сложность', DIFN[DIF.k], () => { DIF.set((DIF.k + 1) % 3); re(); }], [...LANGROW, () => { if (G.on) save(); setLang(); }], ['Перенос сохранения', '', () => SAVE.menu(re)], ...(back ? [['Назад', '', back]] : [])]);
+}
+SETT.text();

@@ -7039,3 +7039,155 @@ X: пригнуться и не шуметь. Полоска шума запол
 проблема!	problem!
 слава {0}	fame {0}
 Пока только то, что построено с нуля.	Only what was built from scratch so far.
+ · облегчение 	 · eased 
+{0} к/с{1}	{0} fps{1}
+сильная	strong
+Вперёд, газ	Forward, gas
+Назад, тормоз	Back, brake
+Влево	Left
+Вправо	Right
+Бежать, нитро	Run, nitro
+Прыжок, ручник	Jump, handbrake
+Действие	Action
+Сесть в машину, выйти	Get in or out of a car
+Пригнуться, укрытие	Crouch, cover
+Захват	Grab
+Перезарядка, радио	Reload, radio
+Следующее оружие	Next weapon
+Аптечка, клаксон	Medkit, horn
+Журнал дел	Journal
+Дальность камеры	Camera distance
+Фото	Photo
+Повторить задание	Retry the mission
+Shift справа	Right Shift
+Ctrl справа	Right Ctrl
+Alt справа	Right Alt
+нажми клавишу…	press a key…
+Эта клавиша занята игрой или браузером. Выбери другую.	The game or the browser uses that key. Pick another one.
+Клавиши	Keys
+Нажми на строку, потом на новую клавишу. Если она занята, действия поменяются местами.	Click a row, then press the new key. If it is taken, the two actions swap.
+Развернись	Turn around
+Налево	Turn left
+Направо	Turn right
+е	е
+Через море только паромом или самолётом	Only the ferry or the plane crosses the sea
+Сначала помоги Марко	Help Marko first
+Это совсем рядом	It is right here
+Дорог там нет, только своим ходом	No roads there, you have to make your own way
+Не хватает денег на дорогу	Not enough money for the trip
+Найти место	Find a place
+Ничего не нашлось	Nothing found
+Показать	Show
+Главное	Main
+Всё	All
+, место знакомое	, you know this place
+, место новое	, a new place
+Поехать · ${0}	Travel · ${0}
+Поехать сразу	Travel now
+Убрать метку	Remove marker
+надпись внизу экрана	the label at the bottom
+стрелку вверх	the up arrow
+стрелку вниз	the down arrow
+надпись над кнопками	the label above the buttons
+кнопку с машиной	the car button
+кнопку «Р»	the H button
+кнопку с телефоном	the phone button
+зелёную аптечку	the green medkit
+стик до упора	the stick all the way
+круг слева вверху	the circle at the top left
+имя оружия	the weapon name
+правую кнопку мыши	the right mouse button
+кнопку прицела	the aim button
+Укрытия и бой	Cover and combat
+У стены, машины или ящика нажми {cov}: Макс прижмётся к укрытию.	Next to a wall, a car or a crate press {cov}: Max takes cover.
+Держи {aim}: Макс выглянет, выстрелит и спрячется обратно.	Hold {aim}: Max leans out, shoots and hides again.
+Подойди к врагу сзади пригнувшись и нажми {grab}: получится захват или тихое снятие.	Crouch up behind an enemy and press {grab} for a hold or a quiet takedown.
+Ранили? Нажми {kit}, если есть аптечка. Их продаёт аптека.	Hurt? Press {kit} if you have a medkit. The pharmacy sells them.
+Паркур	Parkour
+Беги: держи {run}.	Run: hold {run}.
+У забора, машины или стены нажми {jump}: Макс перемахнёт или заберётся.	At a fence, a car or a wall press {jump}: Max vaults it or climbs up.
+На стене нажми {jump} ещё раз, чтобы оттолкнуться в другую сторону.	On a wall press {jump} again to kick off the other way.
+Лестницы и мостики ведут на крыши: там спокойнее всего уходить от полиции.	Ladders and planks lead to the roofs, the calmest way to lose the police.
+Как уйти от полиции	How to lose the police
+Звёзды справа показывают, как сильно тебя ищут.	The stars on the right show how badly they want you.
+Скройся из виду: сверни, заедь во двор, поднимись на крышу. Звёзды замигают и погаснут.	Break the line of sight: turn off, use a yard, go up on a roof. The stars blink and fade.
+Не выходит? Перекрась машину в «Свежем слое»: значок с баллончиком на карте.	Not working? Respray the car at Fresh Coat: the spray can on the map.
+Взлом и ночные кражи	Lockpicking and night burglary
+Приходи после десяти вечера к любому дому и нажми {act} у двери.	Come to any house after ten at night and press {act} at the door.
+Загляни в окно: видно, дома ли хозяева и богато ли там.	Look through the window to see if anyone is home and how rich the place is.
+Замок: стрелка бежит по кругу. Нажимай, когда она в светлой дуге. Три ошибки, и отмычка сломана.	The lock: an arrow runs in a circle. Press when it is inside the light arc. Three mistakes break the pick.
+Внутри ходи пригнувшись, нажав {cov}: шум будит хозяев. Телевизор гремит, кошелёк нет.	Inside, stay crouched with {cov}: noise wakes the owners. A TV rattles, a wallet does not.
+Добычу купит Моль на складах.	Moth at the warehouses buys the loot.
+Своё дело с нуля	Starting a business
+Осмотри один из трёх пустых участков: у шоссе, на пляже или у порта.	Look at one of three empty plots: by the highway, on the beach or by the port.
+Выбери кафе, клуб или мастерскую и купи материалы. Стройка идёт в три этапа, пару дней.	Choose a café, a club or a workshop and buy materials. Building takes three stages, a couple of days.
+Найми людей. Управляющий сам заказывает товар и собирает кассу.	Hire people. A manager orders stock and collects the till for you.
+Заходи иногда: можно встать на смену, забрать деньги и проверить, не кончился ли товар.	Drop by sometimes: work a shift, take the money and check that the stock has not run out.
+Районы	Districts
+Красные мечи на карте: район держит банда.	Red swords on the map mean a gang holds the district.
+Приди с оружием к метке и нажми {act}. Врагов будет несколько волн.	Bring a weapon to the marker and press {act}. Enemies come in several waves.
+Твой район приносит деньги каждый час. Иногда его пытаются отбить, тогда на карте появится красный знак.	Your district pays every hour. Sometimes a gang tries to take it back, and a red sign appears on the map.
+Крупные дела	Big jobs
+Доска у гаража: банк, казино и поезд.	The board by the garage: the bank, the casino and the train.
+Сначала разведка, потом план, потом само дело. От плана зависят добыча и отход.	First scout, then plan, then the job itself. The plan decides the loot and the getaway.
+После дела охрана злится несколько дней. Потом можно повторить: добыча будет больше.	Security stays angry for a few days. After that you can do it again for more loot.
+Детективное агентство	Detective agency
+Возьми папку у Ады в агентстве «Лупа».	Take a folder from Ada at the Loupe agency.
+Обходи места с лупой на карте, осматривай улики и говори со свидетелями.	Visit the magnifier marks on the map, examine clues and talk to witnesses.
+Блокнот лежит в телефоне ({phone}). Когда улик хватит, вернись и назови виновного.	The notebook is in your phone ({phone}). With enough clues, come back and name the culprit.
+Быстрая поездка	Fast travel
+Открой карту ({map}) и выбери место.	Open the map ({map}) and choose a place.
+В знакомые места можно поехать сразу и бесплатно, вместе с машиной. Дорога в новое место стоит денег.	Travel to places you know at once and for free, with your car. A trip to a new place costs money.
+Во время задания и погони не получится.	It does not work during a mission or a chase.
+Понятно	Got it
+Как это делается	How it works
+Коротко, по шагам.	Short, step by step.
+новое	new
+Все клавиши	All keys
+Новое: {0}. Коснись, чтобы узнать, как это делать	New: {0}. Tap to see how it works
+Новое: {0}. Нажми {1}, покажу как	New: {0}. Press {1} and I will show you
+Захватить районы	Take the districts
+Купить заведения	Buy businesses
+Построить своё дело	Build your own business
+Крупные дела: банк, казино, поезд	Big jobs: bank, casino, train
+Раскрыть дела в «Лупе»	Solve cases at the Loupe
+Выиграть Кубок Паломо	Win the Palomo Cup
+Тихая работа для Тени	Quiet work for Shade
+Собрать кассеты	Collect the tapes
+Купить дома	Buy homes
+Уличные гонки Лолы	Lola's street races
+Кассета где-то здесь	There is a tape around here
+Сейчас	Now
+потом	later
+за морем	overseas
+Сюжет пройден. Город твой	Story complete. The city is yours
+По городу	Around the city
+Помощь	Help
+есть новое	something new
+Выбери дело, и на карте появится маршрут.	Choose a thing to do and the route appears on the map.
+Дальше: 	Next: 
+Графика и плавность	Graphics and smoothness
+Сейчас около {0} кадров в секунду.	About {0} frames per second now.
+Автонастройка: облегчать при просадках	Auto tuning: ease the load when it slows down
+Счётчик кадров на экране	Frame counter on screen
+Стрелки на поворотах	Arrows at turns
+Камера и управление	Camera and controls
+Чувствительность в прицеле	Aiming sensitivity
+Расстояние до героя и машины	Distance to the hero and the car
+Угол обзора	Field of view
+Тряска экрана	Screen shake
+Камера сама заходит за спину	Camera moves behind you by itself
+Перевернуть камеру вверх и вниз	Invert the camera up and down
+Помощь за рулём	Driving assist
+Свои клавиши	Your own keys
+изменены	changed
+Выстрелы, моторы, шаги	Shots, engines, steps
+мелкий	small
+обычный	normal
+крупный	large
+очень крупный	very large
+Экран и подсказки	Screen and tips
+Размер текста	Text size
+Строка «Дальше» с целью	The Next line with your goal
+Строка «Дальше»	The Next line
+журнал: что дальше и как это делается	journal: what to do next and how it works

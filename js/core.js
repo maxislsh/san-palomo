@@ -28,12 +28,14 @@ const OPT = Object.assign({ hi: !TOUCH, sound: true, music: true, sens: 1 }, sto
 const inp = { x: 0, y: 0, run: false, space: false, fire: false, aim: false, dx: 0, dy: 0, keys: {}, hits: {}, wheel: 0, lookT: 0, tx: 0, ty: 0, tGas: false, tBrake: false, tHand: false, tFire: false };
 const hit = k => { if (inp.hits[k]) { inp.hits[k] = false; return true; } return false; };
 const GAMEKEYS = new Set(['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab']);
+/* свои клавиши: KB.m переводит нажатую клавишу в ту, которую ждёт игра */
+const KB = { m: {}, c(e) { const k = e.code; return k in this.m ? this.m[k] : k; } };
 addEventListener('keydown', e => {
   if (GAMEKEYS.has(e.code) && !/BUTTON|INPUT/.test(document.activeElement?.tagName || '')) e.preventDefault();
-  if (!e.repeat) inp.hits[e.code] = true;
-  inp.keys[e.code] = true;
+  const c = KB.c(e); if (!c) return; if (!e.repeat) inp.hits[c] = true;
+  inp.keys[c] = true;
 });
-addEventListener('keyup', e => { inp.keys[e.code] = false; });
+addEventListener('keyup', e => { const c = KB.c(e); if (c) inp.keys[c] = false; });
 addEventListener('blur', () => { inp.keys = {}; inp.fire = inp.aim = false; });
 function pollInput() {
   const k = inp.keys, on = c => k[c] ? 1 : 0;
@@ -54,22 +56,24 @@ const snd = {
     const comp = c.createDynamicsCompressor(); this.master.connect(comp); comp.connect(c.destination);
     const b = this.noiseBuf = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = b.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    // громкость порознь: эффекты и музыка
+    this.sfx = c.createGain(); this.sfx.gain.value = OPT.vs ?? 1; this.sfx.connect(this.master); this.musV = c.createGain(); this.musV.gain.value = OPT.vm ?? 1; this.musV.connect(this.master);
     // двигатель
     this.eng = c.createGain(); this.eng.gain.value = 0;
     const lp = this.engLP = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 500;
     this.o1 = c.createOscillator(); this.o1.type = 'sawtooth'; this.o2 = c.createOscillator(); this.o2.type = 'square';
-    const g2 = c.createGain(); g2.gain.value = .5; this.o1.connect(lp); this.o2.connect(g2); g2.connect(lp); lp.connect(this.eng); this.eng.connect(this.master);
+    const g2 = c.createGain(); g2.gain.value = .5; this.o1.connect(lp); this.o2.connect(g2); g2.connect(lp); lp.connect(this.eng); this.eng.connect(this.sfx);
     this.o1.start(); this.o2.start();
     // визг шин, ветер/прибой, сирена, вертолёт
     this.skid = this.loop('bandpass', 1900, 5); this.surf = this.loop('lowpass', 420, .5); this.heli = this.loop('lowpass', 180, 3); this.rainG = this.loop('highpass', 2400, .3);
-    this.sir = c.createGain(); this.sir.gain.value = 0; this.sirO = c.createOscillator(); this.sirO.type = 'triangle'; this.sirO.connect(this.sir); this.sir.connect(this.master); this.sirO.start();
-    this.mus = c.createGain(); this.mus.gain.value = 0; this.mus.connect(this.master);
+    this.sir = c.createGain(); this.sir.gain.value = 0; this.sirO = c.createOscillator(); this.sirO.type = 'triangle'; this.sirO.connect(this.sir); this.sir.connect(this.sfx); this.sirO.start();
+    this.mus = c.createGain(); this.mus.gain.value = 0; this.mus.connect(this.musV);
     this.step = 0; this.next = c.currentTime + .1;
   },
   loop(type, f, q) {
     const c = this.ctx, s = c.createBufferSource(); s.buffer = this.noiseBuf; s.loop = true;
     const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q;
-    const g = c.createGain(); g.gain.value = 0; s.connect(fl); fl.connect(g); g.connect(this.master); s.start(); return g;
+    const g = c.createGain(); g.gain.value = 0; s.connect(fl); fl.connect(g); g.connect(this.sfx); s.start(); return g;
   },
   vol(pos) { if (!pos || !window.cam) return 1; const d = Math.hypot(pos.x - cam.position.x, pos.z - cam.position.z); return clamp(1 - d / 130, 0, 1) ** 2; },
   noise(dur, f, v, pos, type = 'lowpass', f2) {
@@ -77,13 +81,13 @@ const snd = {
     const c = this.ctx, t = c.currentTime, s = c.createBufferSource(); s.buffer = this.noiseBuf;
     const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.setValueAtTime(f, t); fl.frequency.exponentialRampToValueAtTime(f2 || f / 5, t + dur);
     const g = c.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
-    s.connect(fl); fl.connect(g); g.connect(this.master); s.start(t, Math.random()); s.stop(t + dur);
+    s.connect(fl); fl.connect(g); g.connect(this.sfx); s.start(t, Math.random()); s.stop(t + dur);
   },
   tone(f, dur, v, type = 'sine', f2, at = 0, out) {
     if (!this.ctx) return; const c = this.ctx, t = at || c.currentTime, o = c.createOscillator(), g = c.createGain();
     o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
     g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + dur);
-    o.connect(g); g.connect(out || this.master); o.start(t); o.stop(t + dur + .02);
+    o.connect(g); g.connect(out || this.sfx); o.start(t); o.stop(t + dur + .02);
   },
   shot(w, pos) { const v = this.vol(pos); if (w === 'rifle' || w === 'revolver') { this.noise(w === 'rifle' ? .7 : .35, 3000, 1, pos); this.tone(w === 'rifle' ? 85 : 130, .22, .5 * v, 'square', 35); } else if (w === 'shotgun') { this.noise(.4, 2600, 1, pos); this.tone(110, .2, .5 * v, 'square', 40); } else { this.noise(w === 'smg' ? .12 : .2, 4200, .6, pos); this.tone(190, .09, .3 * v, 'square', 60); } },
   boom(pos) { this.noise(1.6, 900, 1.6, pos, 'lowpass', 40); const v = this.vol(pos); if (v > .02) this.tone(90, .8, v, 'sine', 25); },

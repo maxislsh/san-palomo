@@ -1,0 +1,23 @@
+'use strict';
+/* Настройки по разделам. Всё лежит в OPT и сохраняется сразу */
+const SETT = {
+  save() { store.set('opt', OPT); },
+  range(n, k, d, a, b, s, f, cb) { const L = document.createElement('label'), t = document.createElement('span'), v = document.createElement('em'), r = document.createElement('input'); t.textContent = n; r.type = 'range'; r.min = a; r.max = b; r.step = s; r.value = OPT[k] ?? d; r.setAttribute('aria-label', n); const show = () => { v.textContent = f(+r.value); }; show(); r.oninput = () => { OPT[k] = +r.value; show(); this.save(); cb?.(+r.value); }; L.className = 'rng'; L.append(t, v, r); return L; },
+  flip(n, k, d, re, cb) { const on = OPT[k] ?? d; return [n, on ? 'on' : 'off', () => { OPT[k] = !on; this.save(); cb?.(); re(); }]; },
+  pc: v => Math.round(v * 100) + '%',
+  // свежий раздел на том же месте прокрутки
+  at(t, p, rows, back) { const same = $('mt').textContent === t && !$('menu').hidden, y = $('menu').firstElementChild.scrollTop; openMenu(t, p, [...rows, ['Back', '', back]]); if (same) $('menu').firstElementChild.scrollTop = y; },
+  gfx(back) { const re = () => this.gfx(back), fx = OPT.fx ?? (TOUCH ? 1 : 2); this.at('Graphics and smoothness', PERF.t0 > 6 ? `About ${Math.round(PERF.avg)} frames per second now.` : '', [['Graphics', OPT.hi ? 'high' : 'fast', () => { OPT.hi = !OPT.hi; this.save(); resK = 1; applyGfx(); re(); }], ['Effects: glow, sun rays, corner shadows', ['off', 'light', 'full'][fx], () => { OPT.fx = (fx + 1) % 3; this.save(); PERF.reset(); re(); draw(); }], this.flip('Auto tuning: ease the load when it slows down', 'auto', true, re, () => PERF.reset()), this.flip('Frame counter on screen', 'fps', false, re, () => PERF.hud()), this.flip('Arrows at turns', 'arr', true, re)], back); },
+  ctl(back) {
+    const re = () => this.ctl(back), dh = OPT.dh ?? (TOUCH ? 2 : 1); this.at('Camera and controls', '', [this.range('Camera sensitivity', 'sens', 1, .3, 2.5, .1, this.pc), this.range('Aiming sensitivity', 'asens', .75, .2, 1.5, .05, this.pc), this.range('Distance to the hero and the car', 'cd', 1, .8, 1.6, .05, this.pc), this.range('Field of view', 'fv', 0, -8, 20, 1, v => 62 + v + '°'), this.range('Screen shake', 'shk', 1, 0, 1, .1, this.pc),
+      this.flip('Camera moves behind you by itself', 'fol', true, re), this.flip('Invert the camera up and down', 'inv', false, re), ['Driving assist', EASY.N[dh], () => { OPT.dh = (dh + 1) % 3; this.save(); re(); }], ...(TOUCH ? [['Button size', EASE.SZ[OPT.btn ?? 1][0], () => { OPT.btn = ((OPT.btn ?? 1) + 1) % 3; this.save(); EASE.size(); re(); }]] : [['Your own keys', OPT.keys && Object.keys(OPT.keys).length ? 'changed' : '', () => KEYS.menu(re)]])], back);
+  },
+  vol() { if (!snd.ctx) return; snd.set(snd.master, OPT.sound ? .8 : 0); snd.set(snd.sfx, OPT.vs ?? 1); snd.set(snd.musV, OPT.vm ?? 1); },
+  aud(back) { const re = () => this.aud(back), P = n => this.pc(n); this.at('Sound', '', [this.flip('Sound', 'sound', true, re, () => this.vol()), this.range('Shots, engines, steps', 'vs', 1, 0, 1.5, .05, P, () => { this.vol(); snd.ctx && snd.ui(); }), this.range('Music', 'vm', 1, 0, 1.5, .05, P, () => this.vol()), this.range('Host voices', 'vv', 1, 0, 1, .05, P), this.flip('Car radio', 'music', true, re)], back); },
+  TX: [['small', .88], ['normal', 1], ['large', 1.18], ['very large', 1.36]], text() { document.documentElement.style.setProperty('--tx', this.TX[OPT.txt ?? 1][1]); },
+  scr(back) { const re = () => this.scr(back), i = OPT.txt ?? 1; this.at('Screen and tips', '', [['Text size', this.TX[i][0], () => { OPT.txt = (i + 1) % 4; this.save(); this.text(); re(); }], this.flip('The Next line with your goal', 'next', true, re), ['Hints', OPT.tips === false ? 'off' : 'on', () => { OPT.tips = OPT.tips === false; if (OPT.tips) OPT.seen = {}; this.save(); re(); }], ['Holiday city', ['by calendar', 'always', 'off'][OPT.hol ?? 0], () => { OPT.hol = ((OPT.hol ?? 0) + 1) % 3; this.save(); re(); if (HOL.on !== HOL.act) { $('mp').hidden = false; $('mp').textContent = 'The city will change its look when you reload the page.'; } }]], back); }
+};
+function menuSet(back) {
+  const re = () => menuSet(back); openMenu('Settings', '', [['Graphics and smoothness', '', () => SETT.gfx(re)], ['Camera and controls', '', () => SETT.ctl(re)], ['Sound', OPT.sound ? '' : 'off', () => SETT.aud(re)], ['Screen and tips', '', () => SETT.scr(re)], ['Difficulty', DIFN[DIF.k], () => { DIF.set((DIF.k + 1) % 3); re(); }], [...LANGROW, () => { if (G.on) save(); setLang(); }], ['Move your save', '', () => SAVE.menu(re)], ...(back ? [['Back', '', back]] : [])]);
+}
+SETT.text();

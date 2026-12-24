@@ -34,7 +34,7 @@ const PHOTO = {
     const name = `san-palomo-${G.day}-${Date.now() % 1e5}.jpg`; B('Сохранить', () => c.toBlob(async bl => { const f = new File([bl], name, { type: 'image/jpeg' }); if (TOUCH && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch { } return; } const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); }, 'image/jpeg', .92), 'pri'); B('Ещё кадр', () => box.remove()); if (TOUCH) { const h = document.createElement('small'); h.textContent = 'Если меню не открылось, подержи палец на снимке'; box.append(im, t, r, h); } else box.append(im, t, r); this.el.querySelector('.shot')?.remove(); this.el.append(box);
   }
 };
-$('hud') && addEventListener('keydown', e => { if (e.code === 'KeyC' && !e.repeat && G.on && !G.menu && !G.paused && !BM.on && !G.cut && !player.car?.isHeli && !(player.car && player.car.rpm !== undefined)) { PHOTO.open(); setTimeout(() => { inp.hits.KeyC = false; }); } });
+$('hud') && addEventListener('keydown', e => { if (KB.c(e) === 'KeyC' && !e.repeat && G.on && !G.menu && !G.paused && !BM.on && !G.cut && !player.car?.isHeli && !(player.car && player.car.rpm !== undefined)) { PHOTO.open(); setTimeout(() => { inp.hits.KeyC = false; }); } });
 
 /* ---------- достижения ---------- */
 G.ach = {}; G.ev = {}; G.photos = [];
