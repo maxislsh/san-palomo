@@ -1,6 +1,6 @@
 'use strict';
 /* Свой бизнес: касса, товар, улучшения, управляющий, поставки и налёты банд. Доход считается каждый игровой час */
-PROPS_.push({ id: 'cafe', name: 'The Fat Pelican Diner', price: 3500, inc: 60, x: PLACES.burger.x + 6.5, z: PLACES.burger.z + 1 }, { id: 'works', name: 'Vega Motors Workshop', price: 4500, inc: 75, x: PLACES.garage.x - 13, z: PLACES.garage.z + 5 });
+PROPS_.push({ id: 'cafe', name: 'The Fat Pelican Diner', price: 3500, inc: 28, x: PLACES.burger.x + 6.5, z: PLACES.burger.z + 1 }, { id: 'works', name: 'Vega Motors Workshop', price: 4500, inc: 36, x: PLACES.garage.x - 13, z: PLACES.garage.z + 5 });
 for (const p of PROPS_.slice(-2)) POINTS.push({ x: p.x, z: p.z, r: 1.1, ic: 'prop', name: p.name, need: 'm2', prop: p, open: () => menuProp(p) });
 // t — когда людно, up — названия улучшений, sup — откуда и что везти
 const BT = {
@@ -21,8 +21,8 @@ const BIZ = {
   own: () => PROPS_.filter(p => G.props[p.id]), of: p => G.biz[p.id] || (G.biz[p.id] = BIZ.make()),
   busy(p) { const t = BT[p.id].t, h = G.hour; return t === 'always' ? 1 : t === 'daytime' ? h > 8 && h < 20 ? 1.45 : .55 : h > 19 || h < 5 ? 1.8 : .45; },
   // обычный доход за час, без времени суток
-  rate(p) { const b = this.of(p); return Math.round(p.inc * (1 + b.eq * .4 + b.ad * .25)); },
-  cap(p) { return this.rate(p) * 24; }, cost: (p, k) => Math.round(p.price * { eq: .35, ad: .22, sec: .25 }[k] * (BIZ.of(p)[k] + 1) / 50) * 50, stock: p => Math.max(20, Math.round(p.inc * 4 * (100 - BIZ.of(p).st) / 100 / 10) * 10),
+  rate(p) { const b = this.of(p); return Math.round(p.inc * (1 + b.eq * .35 + b.ad * .2)); },
+  cap(p) { return this.rate(p) * 24; }, cost: (p, k) => Math.round(p.price * { eq: .35, ad: .22, sec: .25 }[k] * (BIZ.of(p)[k] + 1) / 50) * 50, stock: p => Math.max(20, Math.round(p.inc * 12 * (100 - BIZ.of(p).st) / 100 / 10) * 10),
   // час прошёл: вернуть то, что управляющий принёс сразу
   hour(p) {
     if (!G.props[p.id]) return 0; const b = this.of(p); if (b.cl > 0) { b.cl--; if (!b.cl) toast(`${p.name}: open again`); return 0; } const s = Math.round(this.rate(p) * this.busy(p) * (b.st > 0 ? 1 : .25)), was = b.st; b.st = Math.max(0, b.st - 4); if (was > 0 && !b.st) toast(`${p.name}: out of stock, income is down. Order more or bring it yourself`, 'hint', 6);
@@ -36,16 +36,16 @@ const BIZ = {
       ...(!far && b.till >= 1 ? [['Empty the till', '+$' + Math.round(b.till), () => { const t = Math.round(b.till); b.till = 0; cash(t); snd.coin(); save(); re(); }]] : []),
       ['Order stock', full ? 'stock is full' : '$' + sc, () => buy(sc, () => { b.st = 100; re(); }), full], ...(far ? [] : [[`Bring it yourself: ${T.sup[0]}`, M.cur ? 'finish your mission first' : `+$${this.trip(p)}`, () => { closeMenu(); G.stars ? toast('Lose the police first') : M.start(supply(p)); }, !!M.cur]]),
       ...up('eq', T.up, 'More income from every customer.'), ...up('ad', 'Ads and a sign', 'More customers, and a lit sign by the door.'), ...up('sec', 'Guards', 'Your people at the door. Raids are rarer, and some get beaten without you.'),
-      b.m ? ['Manager is working', 'takes 15%', () => { }, true] : ['Hire a manager', '$' + p.inc * 20, () => buy(p.inc * 20, () => { b.m = 1; cash(Math.round(b.till)); b.till = 0; re(); })],
+      b.m ? ['Manager is working', 'takes 15%', () => { }, true] : ['Hire a manager', '$' + p.inc * 40, () => buy(p.inc * 40, () => { b.m = 1; cash(Math.round(b.till)); b.till = 0; re(); })],
       ...(!far && ['hotel', 'motel'].includes(p.id) ? [['Stay the night', 'save game', () => menuHome()]] : []), ...(far ? [['Set a route', '', () => { NAV.way = { x: p.x, z: p.z }; NAV.t = 0; closeMenu(); }], ['Back', '', () => this.phone()]] : [])
     ], 'Close');
   },
   phone() { const L = this.own(); openMenu('My business', L.length ? `Total earned: $${Math.round(this.sum).toLocaleString('ru-RU')}` : 'Nothing of your own yet. Places for sale have a green icon on the map.', [...L.map(p => { const b = this.of(p); return [p.name, this.def?.p === p ? 'raid!' : b.cl ? 'closed' : !b.st ? 'out of stock' : b.m ? `$${this.rate(p)} an hour` : `till $${Math.round(b.till)}`, () => this.menu(p, true)]; }), ['Back', '', menuPhone]]); },
-  trip: p => Math.round(p.inc * 3.5 / 10) * 10 + 150,
+  trip: p => Math.round(p.inc * 7 / 10) * 10 + 150,
   lose(p) { const b = this.of(p); b.till = 0; b.st = Math.max(0, b.st - 50); b.cl = 6; this.vt = 0; save(); },
   update(dt) {
     if (IN.cur) return; this.vt -= dt; if (this.vt < 0) { this.vt = .7; this.look(); } const L = this.own(); if (!L.length || !M.done.m2 || M.cur || player.dead) return;
-    if (!this.def) { if (WAR.def) return; const s = L.reduce((q, p) => q + this.of(p).sec, 0) / L.length; this.next -= dt * (1 - s * .18); if (this.next < 0) { this.next = rnd(620, 980); const p = pick(L.filter(p => !this.of(p).cl)); if (!p) return; const z = zoneAt(p), g = z && !zMine(z) ? zGang(z) : pick(GK.filter(q => gZones(q).length)) || 'jack'; this.def = { p, g, t: 110 }; toast(`${p.name}: ${gName(g)} are coming for your till! Marked on the map`, 'hint', 8); snd.sad(); } return; }
+    if (!this.def) { if (WAR.def) return; const s = L.reduce((q, p) => q + this.of(p).sec, 0) / L.length; this.next -= dt * (1 - s * .18); if (this.next < 0) { this.next = rnd(620, 980); const p = pick(L.filter(p => !this.of(p).cl && sameSide(p))); if (!p) return; const z = zoneAt(p), g = z && !zMine(z) ? zGang(z) : pick(GK.filter(q => gZones(q).length)) || 'jack'; this.def = { p, g, t: 110 }; toast(`${p.name}: ${gName(g)} are coming for your till! Marked on the map`, 'hint', 8); snd.sad(); } return; }
     const d = this.def, p = d.p; d.t -= dt; if (dist2(player.pos(), p) < 42 && player.pos().y < 20) { this.def = null; M.start(raidBiz(p, d.g)); } else if (d.t < 0) { this.def = null; if (chance(this.of(p).sec * .3)) { toast(`${p.name}: the guards beat the raid on their own`, 'hint', 6); } else { this.lose(p); toast(`${p.name}: the till was robbed, closed for 6 hours`, 'hint', 7); } }
   },
   // вывеска и люди у дверей, когда игрок рядом
@@ -65,7 +65,7 @@ const supply = p => ({ side: true, name: 'Delivery: ' + p.name, quiet: true, run
   player.exitCar(true); const b = BIZ.of(p), f = clamp(v.hp / v.s.hp, .3, 1), pay = Math.round(BIZ.trip(p) * f); b.st = 100; cash(pay); v.keep = false; bigText(T.v, `Stock is full, +$${pay}`, 'pass', 3.4); snd.fanfare();
 }, () => ui.bar(null)) });
 // налёт: две волны ломятся в дверь
-const raidBiz = (p, g) => ({ side: true, name: 'Raid: ' + p.name, pay: 250 + p.inc * 4, run: jobEnd(function* () {
+const raidBiz = (p, g) => ({ side: true, name: 'Raid: ' + p.name, pay: 250 + p.inc * 9, run: jobEnd(function* () {
   G.noCrime = true; if (G.stars) setStars(0); this.p = p; const b = BIZ.of(p), out = BIZ.side(p), A = []; for (let i = 0; i < b.sec; i++) { const s = dry(p.x + (i - 1) * 2.6, p.z + out * 2, 5); if (s) A.push(npc('kul' + i, s[0], s[1], { friend: true, god: true, team: 'ally', gang: 'kul', w: i ? 'smg' : 'pistol', hold: true, acc: .3, y: 4 })); }
   let door = 1; for (let w = 0; w < 2; w++) {
     bigText(`Wave ${w + 1} of 2`, p.name, 'title', 1.8); const L = [], n = 3 + w * 2; for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI + (out > 0 ? -Math.PI / 2 : Math.PI / 2), s = dry(p.x + Math.sin(a) * 20, p.z + Math.cos(a) * 20, 14); if (s) L.push(gman(g, s[0], s[1], { w: pick(GANGS[g][w ? 'big' : 'guns']), acc: .16 + w * .05, y: 4, st: 'fight', target: player })); } if (L[0]) L[0].say(pick(['That till is ours!', 'Closing for inventory!', 'Vega, time to share!']));

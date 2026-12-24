@@ -42,6 +42,9 @@ const VILLA = { x: -62, z: -556 }, PEAK = { x: 150, z: -545 };
 const croad = [];
 const LW = {}; let landD, landW, N2; // расстояние до нового берега, доли видов местности
 function inTown(x, z, m = 0) { return x > TOWN.x0 - m && x < TOWN.x1 + m && z > TOWN.z0 - m && z < TOWN.z1 + m; }
+// сетки улиц: город, Порто-Луна, позже Санта-Нева; границы заданы номерами улиц
+const GRIDS = [{ i0: 0, i1: 10, j0: 0, j1: 8 }, { i0: -10, i1: -7, j0: -10, j1: -7 }], gridAt = (x, z, m = 0) => GRIDS.find(g => x > RX(g.i0) - 7 - m && x < RX(g.i1) + 7 + m && z > RZ(g.j0) - 7 - m && z < RZ(g.j1) + 7 + m);
+const sameSide = p => (p.x > 1450) === (player.pos().x > 1450); // Санта-Нева лежит восточнее, за морем
 (function terrain() {
   const n2 = N2 = (x, z) => { const h = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); }; const i = Math.floor(x), j = Math.floor(z), u = smooth(0, 1, x - i), v = smooth(0, 1, z - j); return lerp(lerp(h(i, j), h(i + 1, j), u), lerp(h(i, j + 1), h(i + 1, j + 1), u), v); };
   const coast = (x, z) => { const qx = Math.abs(x) - 275, qz = Math.abs(z + 110) - 385; return Math.hypot(Math.max(qx, 0), Math.max(qz, 0)) + Math.min(Math.max(qx, qz), 0) - 120 + (n2(x / 45, z / 45) - .5) * 14; };
@@ -86,21 +89,23 @@ function inTown(x, z, m = 0) { return x > TOWN.x0 - m && x < TOWN.x1 + m && z > 
   for (let j = 0; j < HNZ; j++) for (let i = 0; i < HNX; i++) { const x = HX0 + i * HC, z = HZ0 + j * HC; if (x > CITY.x0 - 6 && x < CITY.x1 + 6 && z > CITY.z0 - 6 && z < CITY.z1 + 6 || inTown(x, z, 6)) HM[j * HNX + i] = 0; else for (const d of DECKS) { const u = d[3] ? x : z, v = d[3] ? z : x; if (Math.abs(v - d[2]) < 13 && u > d[0] + 3 && u < d[1] - 3) HM[j * HNX + i] = Math.min(HM[j * HNX + i], 4.6); } } // под мостом земля ниже настила
 })();
 function terrainH(x, z) {
+  if (x > 1450) return NV.h(x, z);
   const fx = clamp((x - HX0) / HC, 0, HNX - 1.001), fz = clamp((z - HZ0) / HC, 0, HNZ - 1.001), i = fx | 0, j = fz | 0, u = fx - i, v = fz - j, k = j * HNX + i;
   // та же диагональ, что и у сетки, поэтому колёса точно на земле
   return u + v < 1 ? HM[k] + (HM[k + 1] - HM[k]) * u + (HM[k + HNX] - HM[k]) * v : HM[k + HNX + 1] + (HM[k + HNX] - HM[k + HNX + 1]) * (1 - u) + (HM[k + 1] - HM[k + HNX + 1]) * (1 - v);
 }
 const PAVED = [[TOWN.x0, TOWN.z0, TOWN.x1, TOWN.z1], [890, -150, 960, 190], [-60, -935, 110, -885]];
+const inNeva = (x, z) => x > RX(38) - 7 && x < RX(46) + 7 && z > RZ(-7) - 7 && z < RZ(-1) + 7;
 const inCity = (x, z) => x > CITY.x0 && x < CITY.x1 && z > CITY.z0 && z < CITY.z1;
-function kerbAt(x, z) { const tw = inTown(x, z); if (!tw && !inCity(x, z)) return 0; const a = ((x + 320) % P + P) % P, b = ((z + 192) % P + P) % P; return a > 7 && a < 57 && b > 7 && b < 57 && (tw ? x > -960 && x < -768 && z > -832 && z < -640 : x > -320 && x < 320 && z > -192 && z < 320) ? .15 : 0; }
+function kerbAt(x, z) { const tw = inTown(x, z), nv = x > 1450 && inNeva(x, z); if (!tw && !nv && !inCity(x, z)) return 0; const a = ((x + 320) % P + P) % P, b = ((z + 192) % P + P) % P; return a > 7 && a < 57 && b > 7 && b < 57 && (nv ? x > RX(38) && x < RX(46) && z > RZ(-7) && z < RZ(-1) : tw ? x > -960 && x < -768 && z > -832 && z < -640 : x > -320 && x < 320 && z > -192 && z < 320) ? .15 : 0; }
 function groundAt(x, z, y = 0) {
   let h = terrainH(x, z);
   for (const r of W.ramps) { const dx = x - r.x, dz = z - r.z, f = dx * r.s + dz * r.c, l = dx * r.c - dz * r.s; if (Math.abs(l) < r.w / 2 && f > -r.l / 2 && f < r.l / 2) { const t = r.y + r.h * (f / r.l + .5); if (y > t - 1.6 && t > h) h = t; } }
   for (const b of boxesNear(x, z, .1)) if (x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1 && y >= b.y1 - .7) { const t = b.gable ? lerp(b.gable[1], b.gable[0], Math.abs(z - b.gable[2]) / b.gable[3]) : b.y1; if (t > h) h = t; }
   return h;
 }
-const onRoad = (x, z) => inCity(x, z) || croadDist(x, z) < 8 || PAVED.some(p => x > p[0] && z > p[1] && x < p[2] && z < p[3]);
-function croadDist(x, z) { const i = Math.round((x - HX0) / HC), j = Math.round((z - HZ0) / HC); return i < 0 || j < 0 || i >= HNX || j >= HNZ ? 999 : HR[j * HNX + i] + 11; }
+const onRoad = (x, z) => inCity(x, z) || x > 1450 && inNeva(x, z) || croadDist(x, z) < 8 || PAVED.some(p => x > p[0] && z > p[1] && x < p[2] && z < p[3]);
+function croadDist(x, z) { if (x > 1450) return NV.road(x, z); const i = Math.round((x - HX0) / HC), j = Math.round((z - HZ0) / HC); return i < 0 || j < 0 || i >= HNX || j >= HNZ ? 999 : HR[j * HNX + i] + 11; }
 const isWater = (x, z, y) => y < SEA - .5 && terrainH(x, z) < SEA - .4;
 
 /* ---------- сборщик геометрии ---------- */
@@ -388,7 +393,8 @@ function setProp(p) { _e.set(p.fall, p.r, 0, 'YXZ'); if (p.fall) { _e.set(0, 0, 
 /* прореживание: видеокарте отдаём только предметы в кадре и рядом с камерой (от тех, что рядом, нужны тени) */
 const THIN = {
   L: null, dirty: true, f: new THREE.Frustum(), m: new THREE.Matrix4(), old: new THREE.Matrix4(), far: 0, vis: '',
-  init() { this.L = Object.values(IM); for (const m of this.L) { const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const b = g.boundingSphere, n = m.count, A = m.instanceMatrix.array.slice(); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.thin = { A, n, C: m.instanceColor && m.instanceColor.array.slice(), r: b.center.length() + b.radius }; } },
+  init() { this.L = []; Object.values(IM).forEach(m => this.add(m)); },
+  add(m) { this.L.push(m); { const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const b = g.boundingSphere, n = m.count, A = m.instanceMatrix.array.slice(); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.thin = { A, n, C: m.instanceColor && m.instanceColor.array.slice(), r: b.center.length() + b.radius }; } },
   update(cam, far) {
     if (!this.L) this.init(); cam.updateMatrixWorld(); this.m.multiplyMatrices(cam.projectionMatrix, _m.copy(cam.matrixWorld).invert()); let vis = ''; for (const m of this.L) vis += m.visible ? 1 : 0; if (!this.dirty && far === this.far && vis === this.vis && this.m.equals(this.old)) return;
     this.dirty = false; this.far = far; this.vis = vis; this.old.copy(this.m); const P = this.f.setFromProjectionMatrix(this.m).planes, cx = cam.position.x, cz = cam.position.z;
