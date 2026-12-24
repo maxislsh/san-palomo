@@ -70,7 +70,7 @@ function keysGame() {
 }
 function step(dt) {
   G.time += dt; TL && updateWorld(dt, G.time);
-  if (G.on) { const h0 = G.hour | 0; if (!G.cut) G.hour += dt / 40; if (G.hour >= 24) { G.hour -= 24; nextDay(); } if ((G.hour | 0) !== h0 && !idle()) { let s = 0; for (const p of PROPS_) s += BIZ.hour(p); for (const z of ZONES) if (z.c && G.turf[z.id]) s += z.inc; if (s) { cash(s); } } pollInput(); updatePoints(dt); keysGame(); }
+  if (G.on) { const h0 = G.hour | 0; if (!G.cut) G.hour += dt / 40; if (G.hour >= 24) { G.hour -= 24; nextDay(); } if ((G.hour | 0) !== h0 && !idle()) { let s = 0; for (const p of PROPS_) s += BIZ.hour(p); for (const z of ZONES) if (z.c && G.turf[z.id]) s += Math.round(z.inc * CLAN.inc()); if (s) { cash(s); } } pollInput(); updatePoints(dt); keysGame(); }
   if (G.on || G.demo) { populate(dt); updateEntities(dt); } if (G.on) { M.update(dt); updateNPCs(); updateCops(dt); COPS.update(dt); ACH.update(dt); BIZ.update(dt); updatePicks2(dt); WPN.update(dt); NAV.update(dt); WAR.update(dt); updateBubbles(dt); IN.update(dt); LIFE.update(dt); PALS.update(dt); HOL.update(dt); STUNT.update(dt); SEA_.update(dt); LANDS_.update(dt); HUNT.update(dt); HERO.update(dt); GAR.update(dt); SAVE.auto(dt); } if (G.on) WX.update(dt); else WX.env(dt); heli.update(dt); FX.update(dt); TRACER.update(dt);
   for (const f of W.fountains || []) if (chance(.7) && Math.hypot(f[0] - cam.position.x, f[2] - cam.position.z) < 80) FX.add(FX.b, f[0], f[1], f[2], rnd(-1.2, 1.2), rnd(3, 4.5), rnd(-1.2, 1.2), 1.1, .3, .7, .85, .95, 1, .6, 8); W.jets = W.jets.filter(j => (j.t -= dt) > 0); for (const j of W.jets) for (let i = 0; i < 2; i++) FX.add(FX.b, j.x, .2, j.z, rnd(-.6, .6), rnd(8, 11), rnd(-.6, .6), 1.3, .3, 1.1, .85, .95, 1, .6, 11);
 }
