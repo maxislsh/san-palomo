@@ -61,18 +61,19 @@ function carGeo(type) {
 const LM = {}; // общие материалы огней
 function lightMats() {
   const t = glowTex(), o = c => ({ color: col(c), fog: false, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, map: t }); LM.head = new THREE.SpriteMaterial(o(0xfff0c8)); LM.tail = new THREE.SpriteMaterial(o(0xff2418)); LM.red = new THREE.SpriteMaterial(o(0xff2020)); LM.blue = new THREE.SpriteMaterial(o(0x3060ff));
-  const beam = canvasTex(128, 256, g => { const im = g.createImageData(128, 256); for (let y = 0; y < 256; y++) for (let x = 0; x < 128; x++) { const v = y / 255, w = .16 + v * .8, q = Math.abs(x / 64 - 1) / w, a = Math.max(0, 1 - q * q) * (1 - v) ** 1.4 * smooth(0, .08, v); const k = (y * 128 + x) * 4; im.data[k] = im.data[k + 1] = im.data[k + 2] = 255; im.data[k + 3] = a * 255; } g.putImageData(im, 0, 0); }, false);
-  LM.beam = new THREE.MeshBasicMaterial({ map: beam, color: col('#d8c08c'), fog: false, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }); LM.bg = new THREE.PlaneGeometry(7, 18).rotateX(-Math.PI / 2).rotateY(Math.PI); LM.bg.translate(0, 0, 9);
+  const beam = canvasTex(128, 256, g => { const im = g.createImageData(128, 256); for (let y = 0; y < 256; y++) for (let x = 0; x < 128; x++) { const v = y / 255, X_ = x / 64 - 1, w = .12 + v * .86, L_ = s => { const q = Math.abs(X_ - s * (.14 + v * .1)) / w; return Math.max(0, 1 - q * q) ** 1.5; }, a = Math.min(1, (L_(-1) + L_(1)) * .75) * (1 - v) ** 1.25 * smooth(0, .05, v) * (.55 + .45 * smooth(0, .22, v)); // два конуса от фар: у бампера узко и ярко, вдаль шире и слабее
+      const k = (y * 128 + x) * 4; im.data[k] = im.data[k + 1] = im.data[k + 2] = 255; im.data[k + 3] = a * 255; } g.putImageData(im, 0, 0); }, false);
+  LM.beam = new THREE.MeshBasicMaterial({ map: beam, opacity: .8, color: col('#dcb878'), fog: false, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }); LM.bg = new THREE.PlaneGeometry(14, 32).rotateX(-Math.PI / 2); LM.bg.translate(0, 0, 16);
   const sh = canvasTex(64, 64, g => { const q = g.createRadialGradient(32, 32, 4, 32, 32, 32); q.addColorStop(0, 'rgba(0,0,0,.62)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); }, false); LM.shadow = new THREE.MeshBasicMaterial({ map: sh, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); LM.sg = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
 }
 function carMesh(type, color) {
   if (VT[type].heli) return chopperMesh(color); if (VT[type].boat) return boatMesh(type, color);
   const g = carGeo(type), s = VT[type], root = new THREE.Group(), body = new THREE.Group(); root.add(body); const p = new THREE.Mesh(g.paint, paintMat(color)), d = new THREE.Mesh(g.det, MCAR); p.castShadow = d.castShadow = true; body.add(p, d);
   const wheels = [], X = s.bike ? 0 : s.w - .13; for (const [sx, sz] of s.bike ? [[0, 1], [0, -1]] : [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { const w = new THREE.Mesh(g.wheel, MCAR); w.position.set(sx * X, g.wr, sz * s.wb / 2); w.rotation.order = 'YXZ'; w.castShadow = !s.bike; (s.bike ? body : root).add(w); wheels.push(w); w.userData.f = sz > 0; }
-  const lights = new THREE.Group(), mk = (m, a, q) => a.forEach(v => { const x = new THREE.Sprite(m); x.position.set(...v); x.scale.setScalar(q); lights.add(x); }); mk(LM.head, g.lamp, .95); mk(LM.tail, g.tail, .6); const bm = new THREE.Mesh(LM.bg, LM.beam); bm.position.set(0, .22, s.L / 2); lights.add(bm); body.add(lights);
+  const lights = new THREE.Group(), mk = (m, a, q) => a.forEach(v => { const x = new THREE.Sprite(m); x.position.set(...v); x.scale.setScalar(q); lights.add(x); }); mk(LM.head, g.lamp, .95); mk(LM.tail, g.tail, .6); const bm = new THREE.Mesh(LM.bg, LM.beam); bm.position.set(0, .19, s.L / 2 - .1); bm.visible = false; root.add(bm); body.add(lights);
   const sd = new THREE.Mesh(LM.sg, LM.shadow); sd.scale.set(s.bike ? 1 : s.w * 2.9, 1, s.L * 1.25); sd.position.y = .06; root.add(sd);
   let bar = null; const bz = s.em === 'fire' ? 2.05 : s.em ? .75 : -.35; if (s.police || s.em) { bar = new THREE.Group(); const a = new THREE.Sprite(LM.red), b = new THREE.Sprite(LM.blue); a.position.set(-.3, s.roof + .2, bz); b.position.set(.3, s.roof + .2, bz); a.scale.setScalar(2.4); b.scale.setScalar(2.4); bar.add(a, b); bar.visible = false; body.add(bar); }
-  return { root, body, paint: p, det: d, wheels, lights, bar, shd: sd };
+  return { root, body, paint: p, det: d, wheels, lights, beam: bm, bar, shd: sd };
 }
 
 /* ---------- люди: одна SkinnedMesh на человека ---------- */

@@ -30,7 +30,7 @@ class Car {
   get speed() { return Math.hypot(this.vx, this.vz); }
   fwd() { return [Math.sin(this.h), Math.cos(this.h)]; }
   get vf() { return this.vx * Math.sin(this.h) + this.vz * Math.cos(this.h); }
-  remove() { scene.remove(this.root); this.gone = true; const i = G.cars.indexOf(this); if (i >= 0) G.cars.splice(i, 1); if (this.rider) { this.rider.remove(); this.rider = null; } }
+  remove() { scene.remove(this.root); this.bg?.dispose(); this.gone = true; const i = G.cars.indexOf(this); if (i >= 0) G.cars.splice(i, 1); if (this.rider) { this.rider.remove(); this.rider = null; } }
   update(dt) {
     const s = this.s, S = Math.sin(this.h), C = Math.cos(this.h); let vf = this.vx * S + this.vz * C, vl = this.vx * C - this.vz * S; const dead = this.hp <= 0;
     this.steer += (this.st - this.steer) * Math.min(1, dt * (this === player.car ? EASY.wheel(this) : 9)); const surf = onRoad(this.x, this.z) || this.y > terrainH(this.x, this.z) + .4 || s.off ? s.sled && !(LANDS_.cur === 'snow' && !PAVED[2].every((v, i) => i < 2 ? (i ? this.z : this.x) > v : (i === 2 ? this.x : this.z) < v)) ? .6 : 1 : .72, sn = NV.on || G.frost ? NV.grip(this) : 1;
@@ -61,7 +61,23 @@ class Car {
   sync(dt) {
     const s = this.s, r = this.root; r.position.set(this.x, this.y + this.kerb, this.z); r.rotation.set(0, 0, 0); r.rotation.order = 'YXZ'; r.rotation.y = this.h; r.rotation.x = this.ptch; r.rotation.z = this.roll; this.sus = damp(this.sus, 0, 7, dt); const lf = this.thr * .025, a = s.bike ? -this.steer * clamp(this.speed / 14, 0, 1) * .62 : clamp(this.yaw * this.speed * .0045, -.09, .09); this.body.rotation.z = damp(this.body.rotation.z, a + (this.ln || 0), 8, dt); this.body.rotation.x = damp(this.body.rotation.x, -lf + (this.hopX || 0) + (this.lp || 0), 8, dt); this.body.position.y = this.sus - (this.low || 0); if (this.whl || this.pz || this.pv > .01) STUNT.pose(this); if (this.hopX) this.hopX *= 1 - Math.min(1, dt * 3);
     this.spin += (this.vfNow || 0) * dt / this.s.bike ? (this.vfNow || 0) * dt / .36 : (this.vfNow || 0) * dt / .36; for (const w of this.wheels) { w.rotation.x = this.spin; if (w.userData.f) w.rotation.y = this.steer * .5; }
-    this.lights.visible = this.near && (W.night > .25 || WTH.dim > .4) && this.hp > 0 && (this.ai || this === player.car); if (this.bar) { const on = this.bar.visible = !!this.siren && this.hp > 0; if (on) { const q = Math.floor(G.time * 7) % 2; this.bar.children[q].visible = true; this.bar.children[1 - q].visible = false; } }
+    this.lights.visible = this.near && (W.night > .25 || WTH.dim > .4) && this.hp > 0 && (this.ai || this === player.car); if (this.beam) this.shine(dt); if (this.bar) { const on = this.bar.visible = !!this.siren && this.hp > 0; if (on) { const q = Math.floor(G.time * 7) % 2; this.bar.children[q].visible = true; this.bar.children[1 - q].visible = false; } }
+  }
+  // пятно света упирается в стену, а не проходит сквозь неё; стоп-сигналы ярче при торможении
+  shine(dt) {
+    const L = this.lights.children, on = this.beam.visible = this.lights.visible && !(L[0].userData.br && (!L[1] || L[1].userData.br || L[1].material !== LM.head)); if (!this.lights.visible) return;
+    const br = this.thr < -.1 && this.vfNow > 1 || this.hb && this.speed > 1; if (br !== this.brk) { this.brk = br; for (const l of L) if (l.material === LM.tail && !l.userData.br) l.scale.setScalar(br ? 1.05 : .6); }
+    if (!on) return; if ((this.bt = (this.bt || 0) - (dt || 0)) <= 0) { this.bt = .12; const S = Math.sin(this.h), C = Math.cos(this.h), f = this.s.L / 2, r = rayBoxes(this.x + S * f, this.y + .75, this.z + C * f, S, 0, C, 32); if (r.b === 'g') r.b = null; this.bz = r.b ? clamp(r.t / 32, .05, 1) : 1; if (this === player.car) this.wall(r, S, C, f); }
+    const k = this.bk = (this.bk || 0) < this.bz ? damp(this.bk || 0, this.bz, 9, dt || 0) : this.bz, m = this.beam, hill = !inCity(this.x, this.z) && this.y < terrainH(this.x, this.z) + 1;
+    if (!hill) { if (m.geometry !== LM.bg) { m.geometry = LM.bg; m.position.set(0, .19, this.s.L / 2 - .1); } m.scale.z = k; return; }
+    // на холмах свет ложится по земле: сетка повторяет рельеф
+    if (this !== player.car && (this.bn = (this.bn || 0) + 1) % 4 && m.geometry !== LM.bg) return; const g = this.bg || (this.bg = new THREE.PlaneGeometry(14, 32, 6, 14).rotateX(-Math.PI / 2).translate(0, 0, 16)), P = LM.bg4 || (LM.bg4 = g.attributes.position.array.slice()), A = g.attributes.position, S = Math.sin(this.h), C = Math.cos(this.h), f = this.s.L / 2 - .1; m.geometry = g; m.position.set(0, 0, 0); m.scale.z = 1; this.root.updateMatrixWorld(); _m.copy(this.root.matrixWorld).invert();
+    for (let i = 0; i < A.count; i++) { const l = P[i * 3], z = P[i * 3 + 2] * k + f, X = this.x + S * z + C * l, Z = this.z + C * z - S * l; _v.set(X, terrainH(X, Z) + .22, Z).applyMatrix4(_m); A.setXYZ(i, _v.x, _v.y, _v.z); } A.needsUpdate = true; if (!g.boundingSphere) g.boundingSphere = new THREE.Sphere(V3(0, 0, 16), 24);
+  }
+  // круг света на стене перед машиной игрока
+  wall(r, S, C, f) {
+    const m = W.hlw || (W.hlw = [-1, 1].map(() => { const q = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: glowTex(), color: col('#d8c08c'), fog: false, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); scene.add(q); return q; })), b = r.b, on = !!b && r.t < 26; W.hlt = G.time; m[0].visible = m[1].visible = on; if (!on) return;
+    const x = this.x + S * (f + r.t), z = this.z + C * (f + r.t), e = [x - b.x0, b.x1 - x, z - b.z0, b.z1 - z].map(Math.abs), i = e.indexOf(Math.min(...e)), nx = [-1, 1, 0, 0][i], nz = [0, 0, -1, 1][i], w = this.s.w * .75, k = 1.6 + r.t * .3; m.forEach((q, j) => { const o = (j ? 1 : -1) * w; q.position.set(x + (nx ? nx * .06 : o), this.y + .75 + r.t * .01, z + (nz ? nz * .06 : o)); q.rotation.y = Math.atan2(nx, nz); q.scale.set(k * 1.25, k, 1); q.material.opacity = clamp(1.05 - r.t / 26, 0, .9); });
   }
   circles() { const o = this.s.bike ? [.5, -.5] : [this.s.L / 2 - this.s.w, 0, -this.s.L / 2 + this.s.w], S = Math.sin(this.h), C = Math.cos(this.h); return o.map(q => [this.x + S * q, this.z + C * q, q]); }
   push(nx, nz, pen, q, rest = 1.35, other = 0) { // упор в препятствие с нормалью n

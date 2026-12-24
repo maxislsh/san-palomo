@@ -493,5 +493,6 @@ let cullT = 0; function updateWorld(dt, time) {
   cullT -= dt; if (cullT < 0) { cullT = .4; cullFar(cam.position.x, cam.position.z); }
   TL.t += dt; W.tl.forEach((m, k) => m.material.color.copy(TLC[TL.state(k)]));
   W.ferris.children[0].rotation.z = time * .1; W.cabs.forEach((c, k) => { const a = time * .1 + k / 12 * TAU; c.position.set(Math.cos(a) * 15, Math.sin(a) * 15, 0); });
+  if (W.hlw && G.time - W.hlt > .3) W.hlw[0].visible = W.hlw[1].visible = false;
   for (let k = W.props.length; k--;) { const p = W.props[k]; p.v += dt * 5; p.fall = Math.min(1.52, p.fall + p.v * dt); setProp(p); if (p.fall >= 1.52) W.props.splice(k, 1); }
 }
