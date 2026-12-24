@@ -5449,3 +5449,140 @@ R переключает радио: семь станций и новости �
 Камин	Fireplace
 Просто камин	Just a fireplace
 Выключить	Turn off
+Дороги	Roads
+Народный судья	People's judge
+Рассудить пять аварий	Settle five car crashes
+С толкача	Push start
+Завести бампером три заглохшие машины	Bump three stalled cars back to life
+Конечная	End of the line
+Проехать на автобусе через все восемь остановок	Ride the bus through all eight stops
+Крюк судьбы	Hook of fate
+Привезти на штрафстоянку девять машин	Bring nine cars to the impound lot
+Не отдам	Hands off
+Отбить свою машину у эвакуатора	Win your own car back from a tow truck
+Автобус	Bus
+Крюк	Hook
+Приехали. Буквально.	Well, we have arrived. Literally.
+Так. Дышим. Считаем до десяти.	Okay. Breathe. Count to ten.
+Я эту машину вчера помыл!	I washed this car yesterday!
+Некогда мне! Опаздываю!	No time! I'm late!
+Ты не водитель, ты препятствие!	You're not a driver, you're an obstacle!
+Милок, ты куда так летишь? Пирожок хочешь?	Where are you rushing, dear? Want a pastry?
+Я сорок лет за рулём, а выехала вчера.	I've been driving for forty years. Since yesterday.
+Ну всё, выходи! Поговорим!	That's it, get out! Let's talk!
+Ты мне машину помял, а я тебе кепку помну!	You dented my car, I'll dent your cap!
+Ой! Это я? Это вы? Извините обоих!	Oh! Was it me? Was it you? Sorry to both of us!
+Только не бейте, она в кредит!	Don't hit me, the car's on a loan!
+Городской парк	City Park
+Метро «Восток»	Metro East
+Северные дома	North houses
+Западные дома	West houses
+Штраф ${0}: {1}. Оплатить можно в телефоне	Fine ${0}: {1}. Pay it on your phone
+Штрафы	Fines
+Если накопится больше $1000, эвакуатор заберёт машину сразу, как только ты отойдёшь.	Owe more than $1000 and a tow truck takes your car the moment you walk away.
+Чисто. Подозрительно чисто.	Clean. Suspiciously clean.
+{0}: ${1}, день {2}	{0}: ${1}, day {2}
+И ещё {0} раньше	And {0} more from earlier
+Оплатить всё	Pay everything
+Соломон Лис: оспорить	Solomon Fox: contest them
+Лис: «Мы выиграли! Судья уснул, а я проголосовал за него».	Fox: "We won! The judge fell asleep, so I voted for him."
+Лис: «Мы проиграли, но с каким достоинством! Штрафы выросли в полтора раза».	Fox: "We lost, but with such dignity! Your fines are up by half."
+скорость {0} при 90	speeding, {0} in a 90 zone
+проезд на красный	running a red light
+скрылись с места аварии	leaving the scene of a crash
+Я ехал прямо!	I was going straight!
+Все ехали прямо! Дорога кривая!	Everyone was going straight! The road is crooked!
+У меня свидетель! Вот этот фонарь!	I have a witness! That lamppost!
+Поворотник для кого придумали?	Who do you think invented turn signals?
+Мама говорила: сиди дома!	Mom told me to stay home!
+А я тебя вообще не видел!	I didn't see you at all!
+Так ты и дорогу не видел!	You didn't see the road either!
+Не заводится! Подтолкни бампером!	It won't start! Give me a push with your bumper!
+Она просто устала. Я тоже.	She's just tired. So am I.
+Толкни сзади, она поймёт!	Push from behind, she'll get it!
+Завелась! Водитель кинул в окно $120	It started! The driver tossed $120 out of the window
+У машины {0} помят багажник. У машины {1} помят капот.	The {0} has a dented trunk. The {1} has a dented hood.
+Следы торможения есть только за машиной {0}. За машиной {1} асфальт чистый.	Only the {0} left skid marks. The asphalt behind the {1} is clean.
+Водитель машины {0} держит карту, бутерброд и телефон. Свободных рук у него нет.	The {0} driver is holding a map, a sandwich and a phone. No hands to spare.
+Машине {0} горел зелёный. Перед машиной {1} стоит знак «Уступи дорогу».	The {0} had a green light. The {1} has a "Give way" sign in front of it.
+У машины {0} на лобовом стекле осталась штора. Задёрнутая.	The {0} still has a curtain on its windshield. Closed.
+Рассудить водителей	Settle the argument
+Оба кричат, что виноват другой. Смотри на улики.	Both shout that the other one is guilty. Look at the evidence.
+Виноват водитель машины «{0}»	The {0} driver is guilty
+Верно. Оба согласны и скинулись тебе на $200	Correct. They both agree and chip in $200 for you
+Ладно. Чиню, плачу, извиняюсь.	Fine. I'll fix it, I'll pay, I'm sorry.
+Мимо. Теперь оба злятся на тебя	Wrong. Now they're both mad at you
+Ты вообще на чьей стороне?!	Whose side are you even on?!
+Не моё дело	None of my business
+Водитель: «Оплачиваем проезд. Или хотя бы краснеем».	Driver: "Pay for the ride. Or at least blush."
+Купить билет	Buy a ticket
+Проехать зайцем	Ride without paying
+Пешком полезнее	Walking is healthier
+Мышкой или пальцем можно осмотреться. Выйти можно на любой остановке	Look around with the mouse or your finger. You can get off at any stop
+проезд зайцем	riding without a ticket
+Контролёр: «Билетик? Нет? Тогда вот вам другой, дорогой»	Inspector: "Ticket? No? Then here's another one, a pricier one"
+Передайте за проезд! И сдачу. И соль.	Pass the fare along! And the change. And the salt.
+Остановите у того дерева! Нет, у следующего.	Stop at that tree! No, the next one.
+Окно не открывается. А закрывается вообще отлично.	The window doesn't open. It closes beautifully, though.
+Я на этом автобусе еду с понедельника.	I've been riding this bus since Monday.
+Водитель, у вас печка в июле включена!	Driver, your heater is on in July!
+Остановка «{0}»	Stop: {0}
+Проспать до остановки	Sleep until a stop
+Водитель обещает разбудить. Он всем обещает.	The driver promises to wake you. He promises everyone.
+Машина стоит прямо на дороге. Долго не оставляй: увезёт эвакуатор	Your car is right on the road. Don't leave it long: it'll get towed
+«{0}» снова твоя. Водитель эвакуатора пишет стихи о тебе	The {0} is yours again. The tow driver is writing poems about you
+«{0}» на штрафстоянке. Она отмечена на карте	The {0} is at the impound lot. It's marked on the map
+Эвакуатор увозит твою «{0}»! Догони его	A tow truck is taking your {0}! Catch it
+Эвакуатор забрал твою «{0}»	A tow truck took your {0}
+Угон со штрафстоянки. Твоя машина, но полиция этого не знает	Stolen from the impound lot. It's your car, but the police don't know that
+Штрафстоянка	Impound lot
+Сторож: «Машина цела. Почти. Магнитолу не трогали, она сама».	Guard: "The car's intact. Almost. We never touched the radio, it left on its own."
+Сторож: «Твоих тут нет. Но это поправимо».	Guard: "None of yours here. That can be fixed."
+Забрать «{0}»	Take back the {0}
+оплачено	paid
+Сторож открыл замок. Садись и уезжай	The guard opened the lock. Get in and drive off
+Работа на эвакуаторе: три машины	Tow truck job: three cars
+до $900	up to $900
+Заплатить за вмятину: ${0}	Pay for the dent: ${0}
+«Вот это я понимаю, культура!»	"Now that's what I call manners!"
+«Приятно в вас врезаться. Приезжайте ещё»	"A pleasure to be hit by you. Come again"
+Извиниться и взять пирожок	Apologize and take a pastry
+Пирожок с вишней: +40 здоровья. Бабушка довольна	Cherry pastry: +40 health. Granny is pleased
+Сесть в автобус	Get on the bus
+«{0}». Автобус будет через {1} с	{0}. Bus in {1} s
+Автобус: «{0}»	Bus: {0}
+Штрафстоянка: забрать машину или поработать на эвакуаторе	Impound lot: get your car back or work the tow truck
+Авария: рассуди водителей	Crash: settle the argument
+Заглохла машина: подтолкни	Stalled car: give it a push
+Эвакуатор с твоей машиной	Tow truck with your car
+Камера: не больше 90	Speed camera: 90 max
+Ну едь уже!	Come on, move!
+Там зелёный! Зеленее не будет!	It's green! It won't get any greener!
+Пробка? Я сам пробка!	A jam? I am the jam!
+Сначала выйди из автобуса.	Get off the bus first.
+Выйти	Get off
+Выйдешь на ближайшей остановке	You'll get off at the next stop
+Куда ехать?	Where to?
+За окном проплывает город.	The city drifts past the window.
+Выйти на ближайшей	Get off at the next stop
+Проспать до нужной остановки	Sleep until your stop
+Ехать дальше	Keep riding
+Автобусные остановки	Bus stops
+Событие на дороге	Road event
+Камеры скорости	Speed cameras
+Работа на эвакуаторе	Tow truck job
+Садись в эвакуатор	Get in the tow truck
+Подъезжай к нарушителю задом, вплотную, и цепляй	Back right up to the offender and hook it
+Она тут на минутку! С марта.	It's only here for a minute! Since March.
+Там стояло «можно», мелко, карандашом!	The sign said "allowed", in tiny pencil!
+Это не моя машина. Стойте, это моя машина!	That's not my car. Wait, that is my car!
+Эвакуатор разбит	The tow truck is wrecked
+Нарушитель {0} из 3: подъедь к нему задом	Offender {0} of 3: back up to it
+Нарушитель разбит. Эвакуировать нечего	The offender is wrecked. Nothing left to tow
+Вернись в эвакуатор	Get back in the tow truck
+Зацепить	Hook it
+Вези на штрафстоянку	Take it to the impound lot
+Быстро! Сторож даже чай не допил	Quick! The guard hasn't even finished his tea
+Сторож кивает и пишет в тетрадку	The guard nods and writes in his notebook
+Смена закончена	Shift over
+ШТРАФСТОЯНКА	IMPOUND LOT
