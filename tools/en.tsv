@@ -6429,3 +6429,97 @@ ${0} в день	${0} a day
 В Санта-Неве сгорели три тонны формуляров. Очередь в архив разошлась по домам.	Three tons of forms burned in Santa Neva. The archive line went home.
 Гараж «Вега Моторс» выдержал осаду. Пицца, доставленная туда утром, остыла.	Vega Motors survived a siege. The pizza delivered there that morning has gone cold.
 Два берега встретили полночь вместе. Нотариус города временно недоступен, лет на восемь.	Two shores met midnight together. The city notary is unavailable for the next eight years or so.
+Глушитель	Silencer
+Выстрел слышно только рядом. Прохожие не разбегаются, полицию никто не зовёт	Shots are heard only up close. Bystanders don't run and nobody calls the police
+Коллиматор	Red dot sight
+Целишься ближе, разброс меньше на 40%	Closer aim, 40% less spread
+Большой магазин	Large magazine
+Почти вдвое больше патронов без перезарядки	Almost twice the rounds before a reload
+Длинный ствол	Long barrel
+Урон больше на 18%, стреляет дальше	18% more damage, longer range
+Рукоять	Grip
+От бедра кучнее на 35%, перезарядка быстрее на четверть	35% tighter from the hip, reloads a quarter faster
+Лёгкий спуск	Light trigger
+Стреляет чаще на 18%	Fires 18% faster
+Оружейная мастерская	Gun workshop
+«Обвес красит ствол. Мастер красит обвес». Что доработать?	"A mod makes the gun. A master makes the mod." What shall we work on?
+Дорабатывать пока нечего: принеси своё оружие.	Nothing to work on yet: bring your own gun.
+Обвес остаётся на оружии навсегда, снять и надеть можно бесплатно.	A mod stays with the weapon forever. Taking it off and putting it back is free.
+надеть	fit
+Пригнись за машиной или ящиком: пули не достанут. Стреляешь, значит выглянул	Crouch behind a car or a crate: bullets won't reach you. Shooting means peeking out
+X: пригнуться. За ящиком или машиной пули не достанут, правая кнопка выглядывает	X: crouch. Behind a crate or a car bullets won't reach you, right button peeks out
+Ммф!	Mmf!
+Кто?..	Who?..
+Пусти!	Let go!
+Держишь. Кнопка захвата усыпит, прыжок оттолкнёт. Пока держишь, пули ловит он	You've got him. The grab button puts him to sleep, jump shoves him away. While you hold him, he takes the bullets
+Держишь. G усыпит, пробел оттолкнёт. Пока держишь, пули ловит он	You've got him. G puts him to sleep, Space shoves him away. While you hold him, he takes the bullets
+Этого так просто не взять: сначала измотай	This one won't go down that easily: wear him out first
+Рука поймана!	Caught the arm!
+Руки убрал!	Hands off!
+Мимо!	Missed!
+Медленно!	Too slow!
+Наших бьют!	They're hitting our guys!
+Он сзади!	Behind us!
+Держишь	Holding
+Пусти, кому сказал!	Let go, I said!
+Тихо…	Quiet…
+{0}: теперь у тебя	{0}: now it's yours
+Усыпить	Put to sleep
+Захватить сзади	Grab from behind
+Схватить тихо	Grab quietly
+Бросить	Throw
+Отобрать оружие	Take the weapon
+Склад у болот	Warehouse by the swamp
+чемодан с чертежами	the briefcase with blueprints
+Сухой двор	Dry Yard
+ящик с приборами	the box of instruments
+Лагерь в каньоне	Canyon camp
+папку с долгами половины порта	the folder of debts of half the port
+База в долине	Valley base
+жёсткий диск	the hard drive
+Тревога! Чужой!	Alarm! Intruder!
+Все сюда!	Everybody here!
+Он здесь!	Over here!
+Тревога! Тихо уже не выйдет	Alarm! No more doing it quietly
+Эй, вставай… Тревога!	Hey, get up… Alarm!
+Стой, кто идёт?	Stop, who goes there?
+«Ты уже легенда среди тех, кого никто не видел». Любой лагерь можно пройти ещё раз.	"You're already a legend among those nobody ever sees." Any camp can be done again.
+«Мне нужны вещи из мест, где не любят гостей. Чем тише, тем толще конверт».	"I need things from places that don't like guests. The quieter, the thicker the envelope."
+сначала предыдущий	finish the previous one first
+, пройден тихо	, done quietly
+, пройден	, done
+Без тревоги: +60%. Ночью видят хуже. Пригнись (X), заходи со спины, захват (G). Глушитель не поднимает шум.	No alarm: +60%. They see worse at night. Crouch (X), come from behind, grab (G). A silencer keeps things calm.
+Тихая работа: 	Quiet work: 
+«{0}»: подъезжай, но не вплотную	{0}: drive up, but not too close
+Подберись пешком. Пригнись, заходи со спины и хватай	Go in on foot. Crouch, come from behind and grab
+Подберись пешком. X пригнуться, G схватить со спины	Go in on foot. X to crouch, G to grab from behind
+Забери {0} из палатки	Take {0} from the tent
+Берёшь	Taking it
+Охрана победила	The guards won
+Лагерь остался далеко	The camp is too far behind
+Уходи! Отрывайся от охраны	Get out! Lose the guards
+Уходи так же тихо	Leave just as quietly
+Никто не видел	Nobody saw a thing
+Дело сделано	Job done
+, бонус за тишину	, silence bonus
+Не стреляй, там наш!	Don't shoot, that's our guy!
+Отпусти его!	Let him go!
+Он им прикрывается!	He's using him as a shield!
+Мастерская: обвесы на оружие	Workshop: weapon mods
+открыть	open
+Тень: тихая работа	Shade: quiet work
+Бой	Combat
+Баю-бай	Night Night
+Усыпить 10 противников со спины	Put 10 enemies to sleep from behind
+Дай сюда	Give Me That
+Отобрать оружие 10 раз	Take a weapon away 10 times
+Мастер обвеса	Mod Master
+Купить 8 обвесов	Buy 8 weapon mods
+Пройти 4 лагеря без тревоги	Clear 4 camps without an alarm
+Стрелка вниз	Down arrow
+пригнуться и спрятаться за укрытием	crouch and hide behind cover
+Надпись над кнопками	Label above the buttons
+захват, бросок, отобрать оружие	grab, throw, take the weapon
+пригнуться, спрятаться за укрытием; прицел выглядывает	crouch, hide behind cover; aiming peeks out
+захват со спины, перехват руки и чужого оружия	grab from behind, catch an arm and take the weapon
+перезарядить, в машине сменить радио	reload; in a car, change the radio

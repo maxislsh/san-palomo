@@ -108,7 +108,7 @@ const RAGP = ['pL', 'pR', 'cL', 'cR', 'hd', 'eL', 'wL', 'eR', 'wR', 'kL', 'aL', 
     if (D.rg) { if (p.st === 'dead' || p.dead) return RAG.show(p, D.rg); RAG.snap(p, D); } D.old = low ? 1 : 0; if (D.fk) for (const n of BDN) b[n].rotation.set(...D.fk[n]); else if (D.sn) for (const n of BDN) b[n].rotation.set(0, 0, 0); if (D.ry !== undefined) b.root.position.y = D.ry; b.root.position.x = 0; b.root.position.z = 0; b.root.rotation.z = D.fk ? D.fk.root[2] : 0;
     // шаг назад и вбок, когда целится
     const s = p.sp || 0; if (s > .3 && (p.aim > 0 || p.back < 0)) { const a = p.back < 0 ? Math.PI : angDiff(p.h, Math.atan2(p.vx, p.vz)), bk = Math.abs(a) > 1.75; D.hy = damp(D.hy || 0, clamp(bk ? angDiff(Math.PI, a) : a, -1.1, 1.1) * .75, 9, dt); if (bk) p.ph = (p.ph || 0) - 2 * dt * (s < 3 ? 3.2 + s * 1.9 : 6.2 + s * .75); } else D.hy = damp(D.hy || 0, 0, 9, dt);
-    pose0(p, dt); D.fk = D.fk || {}; for (const n of BDN) { const r = b[n].rotation; D.fk[n] = [r.x, r.y, r.z]; } D.ry = b.root.position.y; if (far > 42 || p === player && p.car) { if (p.wm) BDY.fingers(b, 'R', 1); D.p = null; return; }
+    pose0(p, dt); D.fk = D.fk || {}; for (const n of BDN) { const r = b[n].rotation; D.fk[n] = [r.x, r.y, r.z]; } D.ry = b.root.position.y; if (far > 42 || far > 7 && (p.x - cam.position.x) * Math.sin(CAM.yaw) + (p.z - cam.position.z) * Math.cos(CAM.yaw) < -3 || p === player && p.car) { if (p.wm) BDY.fingers(b, 'R', 1); D.p = null; return; }
     const m = p.mode, up = !m || ['talk', 'chat', 'phone', 'hail', 'clap', 'ready', 'umb', 'hands', 'air', 'box'].includes(m), h = HOLD[p.w], aw = D.aw || 0;
     if (up) {
       // инерция: наклон в разгон и поворот, отдача от попаданий

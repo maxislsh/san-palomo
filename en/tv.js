@@ -163,7 +163,7 @@ const TV = {
   btn() { document.querySelectorAll('#ml .row button').forEach((b, i) => b.classList.toggle('on', i === this.ch)); },
   /* ---------- экраны в мире ---------- */
   screen(par, x, y, z, w, ry = 0) { if (!this.tex) { const c = document.createElement('canvas'); c.width = 480; c.height = 270; this.cv = c.getContext('2d'); this.tex = new THREE.CanvasTexture(c); this.tex.encoding = THREE.sRGBEncoding; this.tex.generateMipmaps = false; this.tex.minFilter = THREE.LinearFilter; this.mat = new THREE.MeshBasicMaterial({ map: this.tex, toneMapped: false }); } const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 9 / 16), this.mat); m.position.set(x, y, z); m.rotation.y = ry; par.add(m); return m; },
-  update(dt) { const I = IN.cur, p = player.pos(), near = I ? I.tv : this.big && dist2({ x: this.big.x, z: this.big.z }, p) < 130; if (!near || G.menu) return; this.step(dt); this.tick -= dt; if (this.tick <= 0) { this.tick = .09; this.draw(this.cv, 480, 270, true); this.tex.needsUpdate = true; } }
+  update(dt) { const I = IN.cur, p = player.pos(), d = I || !this.big ? 0 : dist2(this.big, p), near = I ? I.tv : this.big && d < 130; if (!near || G.menu) return; this.step(dt); this.tick -= dt; if (this.tick <= 0 && (I || cam.position.z > this.big.z && (cam.position.x - this.big.x) * Math.sin(CAM.yaw) + (cam.position.z - this.big.z) * Math.cos(CAM.yaw) < 6)) { this.tick = d > 80 ? .3 : d > 40 ? .16 : .09; this.draw(this.cv, 480, 270, true); this.tex.needsUpdate = true; } }
 };
 {
   // дома, в кафе и в клубе
