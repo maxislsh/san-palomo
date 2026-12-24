@@ -117,7 +117,19 @@ function quad(mat, a, b, c, d, color, uv = [0, 0, 1, 0, 1, 1, 0, 1]) { // a,b,c,
   for (const v of [a, b, c, d]) { g.p.push(...v); g.n.push(n[0] / l, n[1] / l, n[2] / l); g.c.push(color.r, color.g, color.b); }
   g.u.push(...uv); g.i.push(s, s + 1, s + 2, s, s + 2, s + 3);
 }
+// ящик со скруглёнными рёбрами: те же 24 вершины, но грани чуть меньше, а между ними фаска с плавным светом
+const SBI = [];
+function softBox(w, h, d, k = 1) {
+  const g = new THREE.BoxGeometry(w, h, d), [m, m2, m3] = [w, h, d].map(Math.abs).sort((a, b) => a - b); if (m < .035 || m < .4 && m2 > 1.9) return g; const r = Math.min(.085, m * .27) * k * (m < .3 && m3 > 1.9 ? .45 : 1), // стены и панели не трогаем: на стыках были бы щели
+    P = g.attributes.position, N = g.attributes.normal;
+  if (!SBI.length) { // порядок вершин у всех ящиков одинаковый, поэтому фаски считаем один раз
+    const K = {}, id = g.index.array; for (let i = 0; i < 24; i++) { const c = [P.getX(i) > 0 ? 1 : 0, P.getY(i) > 0 ? 1 : 0, P.getZ(i) > 0 ? 1 : 0].join(''); (K[c] = K[c] || [])[Math.abs(N.getX(i)) > .5 ? 0 : Math.abs(N.getY(i)) > .5 ? 1 : 2] = i; } SBI.push(...id); const s = q => +q ? 1 : -1, tri = (a, b, c, n) => { const V = [a, b, c].map(i => [[P.getX(i) > 0 ? 1 : -1, P.getY(i) > 0 ? 1 : -1, P.getZ(i) > 0 ? 1 : -1], [N.getX(i), N.getY(i), N.getZ(i)]].reduce((p, q) => p.map((v, j) => v * .9 + q[j] * .1))), e = V[1].map((v, j) => v - V[0][j]), f = V[2].map((v, j) => v - V[0][j]); const D = (e[1] * f[2] - e[2] * f[1]) * n[0] + (e[2] * f[0] - e[0] * f[2]) * n[1] + (e[0] * f[1] - e[1] * f[0]) * n[2]; SBI.push(...(D > 0 ? [a, b, c] : [a, c, b])); };
+    for (const c in K) { const n = [...c].map(s); tri(...K[c], n); for (let x = 0; x < 3; x++) if (c[x] === '0') { const o = c.slice(0, x) + '1' + c.slice(x + 1), [u, v] = [0, 1, 2].filter(q => q !== x), nn = n.map((q, j) => j === x ? 0 : q); tri(K[c][u], K[o][u], K[o][v], nn); tri(K[c][u], K[o][v], K[c][v], nn); } }
+  }
+  for (let i = 0; i < 24; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i); P.setXYZ(i, Math.abs(N.getX(i)) > .5 ? x : x - Math.sign(x) * r, Math.abs(N.getY(i)) > .5 ? y : y - Math.sign(y) * r, Math.abs(N.getZ(i)) > .5 ? z : z - Math.sign(z) * r); } g.setIndex(SBI); return g;
+}
 function box(x, y, z, w, h, d, color, mat = 'plain', us = 1, topMat) { // y — низ
+  if (mat === 'plain' && !topMat && Math.min(w, h, d) > .06 && Math.max(w, h, d) < 14) { const g = softBox(w, h, d, 1.4), P = g.attributes.position, N = g.attributes.normal, b = buf(mat, x, z), s = b.p.length / 3; for (let i = 0; i < 24; i++) { const X = P.getX(i), Y = P.getY(i) + h / 2, Z = P.getZ(i), a = Math.abs(N.getX(i)) > .5, t = Math.abs(N.getY(i)) > .5; b.p.push(x + X, y + Y, z + Z); b.n.push(N.getX(i), N.getY(i), N.getZ(i)); b.c.push(color.r, color.g, color.b); b.u.push((a ? Z : X) / us, (t ? Z : Y) / us); } for (const q of SBI) b.i.push(s + q); return; }
   const x0 = x - w / 2, x1 = x + w / 2, z0 = z - d / 2, z1 = z + d / 2, y1 = y + h, a = w / us, b = d / us, t = h / us;
   quad(mat, [x0, y, z1], [x1, y, z1], [x1, y1, z1], [x0, y1, z1], color, [0, 0, a, 0, a, t, 0, t]);
   quad(mat, [x1, y, z0], [x0, y, z0], [x0, y1, z0], [x1, y1, z0], color, [0, 0, a, 0, a, t, 0, t]);
@@ -373,7 +385,8 @@ function mergeGeo(parts) { // [{g,c,m?}] -> одна геометрия с цв�
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setIndex(id); return g;
 }
 const mx = (x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) => new THREE.Matrix4().compose(V3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), V3(sx, sy, sz));
-const cyl = (a, b, h, n = 7) => new THREE.CylinderGeometry(a, b, h, n), bx3 = (a, b, c) => new THREE.BoxGeometry(a, b, c), ico = (r, d = 0) => new THREE.IcosahedronGeometry(r, d);
+// у цилиндра с шестью и более гранями боков добавляем, чтобы круглое было круглым; 3–5 граней оставляем как задумано
+const cyl = (a, b, h, n = 7) => { const r = Math.max(a, b); return new THREE.CylinderGeometry(a, b, h, n < 6 || r < .07 ? n : Math.max(n, r > .3 ? 24 : r > .12 ? 14 : 9)); }, bx3 = (a, b, c) => softBox(a, b, c), ico = (r, d = 0) => new THREE.IcosahedronGeometry(r, d && r < .8 ? d + 2 : d);
 const PG = {
   palm() { const a = [], tr = col('#97795a'), t2 = col('#7d6249'), g1 = col('#4f8a35'), g2 = col('#79a944'); let x = 0; for (let k = 0; k < 6; k++) { a.push({ g: cyl(.17 - k * .012, .21 - k * .012, 1.35, 6), c: k % 2 ? tr : t2, m: mx(x, .65 + k * 1.3, 0, 0, 0, -.03 - k * .02) }); x += .05 + k * .03; } for (let f = 0; f < 11; f++) { const an = f / 11 * TAU, L = 5, dr = f % 2 ? .5 : .95, ps = [], ix = [], ns = []; for (let k = 0; k <= L; k++) { const t = k / L, d = t * 3.3, y = 8 + Math.sin(t * 2.2) * .8 - t * t * 2.6 * dr, w = Math.sin(Math.min(1, t * 1.25 + .12) * Math.PI) * .5; for (const s of [-1, 0, 1]) { ps.push(x + Math.cos(an) * d - Math.sin(an) * w * s, y - Math.abs(s) * .22, Math.sin(an) * d + Math.cos(an) * w * s); ns.push(-Math.sin(an) * s * .5, .85, Math.cos(an) * s * .5); } if (k < L) { const b = k * 3; for (const q of [0, 1]) ix.push(b + q, b + q + 1, b + q + 3, b + q + 1, b + q + 4, b + q + 3); } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(ps, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(ns, 3)); g.setIndex(ix); a.push({ g, c: f % 2 ? g1 : g2 }); } return mergeGeo(a); },
   tree() { const G = [col('#4d7a34'), col('#5f8f3d'), col('#6f9c46')]; return mergeGeo([{ g: cyl(.16, .28, 3, 6), c: col('#6e5138'), m: mx(0, 1.5, 0) }, { g: ico(1.9, 1), c: G[0], m: mx(0, 4.1, 0, 0, 0, 0, 1, .85, 1) }, { g: ico(1.35, 1), c: G[1], m: mx(1.1, 4.9, .4) }, { g: ico(1.2, 1), c: G[2], m: mx(-.9, 5.1, -.5) }]); },
