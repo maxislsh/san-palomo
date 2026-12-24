@@ -54,7 +54,7 @@ INS.push({ id: 'liner6', name: 'Лайнер «Королевский флеш»
 /* ---------- помощники ---------- */
 // догнать и остановить машину: она едет кругом по точкам
 function* chase6(v, name, text) {
-  const m = addMark(v, 1, 0xff8f5a, { arrow: true }); setObj(text, v); let hot = false, t = 0, far = 0; while (!CP.fast && v.hp > v.s.hp * .3) { const dt = yield, d = dist2(player.pos(), v); t += dt; if (d < 80 || hot) ui.bar(name, clamp((v.hp / v.s.hp - .3) / .7, 0, 1), GLD6); if (!hot && (d < 40 || v.hp < v.s.hp)) { hot = true; v.ai.polite = 0; v.ai.vc = 11; } if (hot || t > 25) v.ai.v = d > 130 ? 11 : d > 70 ? 16 : 20; far = hot && d > 270 ? far + dt : 0; if (far > 9) fail('Он ушёл'); }
+  const m = addMark(v, 1, 0xff8f5a, { arrow: true }); setObj(text, v); let hot = false, t = 0, far = 0; while (!CP.fast && v.hp > v.s.hp * .3 && v.ai) { const dt = yield; if (!v.ai) break; const d = dist2(player.pos(), v); t += dt; if (d < 80 || hot) ui.bar(name, clamp((v.hp / v.s.hp - .3) / .7, 0, 1), GLD6); if (!hot && (d < 40 || v.hp < v.s.hp)) { hot = true; v.ai.polite = 0; v.ai.vc = 11; } if (hot || t > 25) v.ai.v = d > 130 ? 11 : d > 70 ? 16 : 20; far = hot && d > 270 ? far + dt : 0; if (far > 9) fail('Он ушёл'); }
   ui.bar(null); rmMark(m); v.ai = null; v.thr = 0; v.hb = true; v.god = true; v.foe = false; let k = 0; while (!CP.fast && v.speed > 2 && k < 4) k += yield;
 }
 // украсть карту: держаться за спиной, не попадаясь на глаза

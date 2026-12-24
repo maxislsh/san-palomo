@@ -7,7 +7,7 @@ Object.assign(WEAP, {
 });
 WEAP.bat.melee = true; WEAP.smg.long = WEAP.shotgun.long = true; WLIST.splice(0, 99, 'fist', 'knife', 'bat', 'pistol', 'revolver', 'smg', 'shotgun', 'mg', 'rifle', 'grenade', 'molotov', 'rpg');
 const WKEYS = [['fist', 'knife', 'bat'], ['pistol', 'revolver'], ['smg', 'mg'], ['shotgun'], ['rifle'], ['grenade', 'molotov'], ['rpg']], AMMO = { pistol: 18, revolver: 8, smg: 45, shotgun: 8, mg: 60, rifle: 5, grenade: 2, molotov: 2, rpg: 1, knife: 1, bat: 1 };
-const weaponGeo = (w, B, k, s, wd) => ({
+let weaponGeo = (w, B, k, s, wd) => ({
   knife: () => [B(.03, .13, .035, k, 0, -.03, .02), B(.012, .2, .035, CHROME, 0, -.18, .03)], revolver: () => [B(.034, .24, .035, CHROME, 0, -.12, .08), B(.055, .08, .06, CHROME, 0, -.03, .065), B(.035, .06, .13, wd, 0, .02, .01)],
   mg: () => [B(.06, .5, .1, k, 0, -.16, .07), B(.03, .4, .03, s, 0, -.56, .08), B(.14, .16, .16, col('#4d5636'), .02, -.14, -.05), B(.05, .3, .1, k, 0, .22, .05), B(.02, .02, .16, s, .05, -.66, 0), B(.02, .02, .16, s, -.05, -.66, 0)],
   rifle: () => [B(.035, .74, .035, s, 0, -.46, .08), B(.05, .5, .07, wd, 0, -.06, .05), B(.05, .26, .11, wd, 0, .26, .03), B(.045, .24, .05, k, 0, -.06, .14)],
