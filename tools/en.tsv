@@ -7201,3 +7201,21 @@ Alt справа	Right Alt
 Перезарядить	Reload
 кнопку с круглой стрелкой	the circular arrow button
 Автоприцел: сам наводится на врагов	Auto-aim: locks onto enemies
+стик	stick
+стрелки	arrows
+наклон телефона	tilting the phone
+Телефон не дал доступ к датчику наклона. Поставил стрелки.	The phone denied access to the tilt sensor. Switched to arrows.
+Коснись экрана: телефон спросит доступ к наклону	Tap the screen: the phone will ask for tilt access
+Газ держится сам. Сбросить: коснись газа, тормоза или ручника	Gas is locked on. To release it, tap gas, brake or handbrake
+<p>Веди кнопку пальцем. Коснись, чтобы изменить размер.</p><div><button class="f">Пешком</button><button class="c">В машине</button></div><label hidden><span>Размер</span><input type="range" min=".6" max="1.7" step=".05"></label><div><button class="z">Вернуть как было</button><button class="ok">Готово</button></div>	<p>Drag a button with your finger. Tap it to change its size.</p><div><button class="f">On foot</button><button class="c">In a car</button></div><label hidden><span>Size</span><input type="range" min=".6" max="1.7" step=".05"></label><div><button class="z">Reset</button><button class="ok">Done</button></div>
+Руль	Steering
+Чувствительность наклона	Tilt sensitivity
+Держу ровно: запомнить	I'm holding it level: remember
+Запомнил. Так машина едет прямо.	Got it. This is straight ahead.
+Двойное касание газа держит его само	Double-tap gas to lock it on
+Свои места кнопок	Button layout
+Размер всех кнопок	Size of all buttons
+Вибрация	Vibration
+Ручник	Handbrake
+Датчик наклона недоступен. Поставил стрелки	Tilt sensor is unavailable. Switched to arrows
+Телефон: руль, кнопки, вибрация	Phone: steering, buttons, vibration
