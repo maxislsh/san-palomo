@@ -7278,3 +7278,10 @@ Alt справа	Right Alt
 Патроны кончились: {0}	Out of ammo: {0}
 Машина горит! Выпрыгивай, пока не рвануло	Your car is on fire! Bail out before it blows
 Вот ты где!	There you are!
+{0} к/с · просадки до {1} · чёткость {2} · деталей {3}{4}	{0} fps · dips to {1} · sharpness {2} · draws {3}{4}
+{0} к/с	{0} fps
+Частота кадров	Frame rate
+30, беречь заряд	30, save battery
+наибольшая	maximum
+короткий	short
+подробный	detailed
