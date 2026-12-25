@@ -7545,3 +7545,33 @@ Alt справа	Right Alt
 В гараже «Вега Моторс» двое мужчин спорили, кто из них Марко. Победил Марко.	At Vega Motors two men argued over which of them was Marko. Marko won.
 Три Макса Веги ограбили город одновременно. Настоящий им помешал. Очевидцы запутались и пошли домой.	Three Max Vegas robbed the city at the same time. The real one stopped them. Witnesses got confused and went home.
 Летний театр на восточном берегу снова открыт. Просим зрителей приходить со своими лицами.	The summer theatre on the east shore is open again. Please bring your own face.
+чёрный	black
+белый	white
+серый	grey
+розовый	pink
+красный	red
+коричневый	brown
+оранжевый	orange
+жёлтый	yellow
+зелёный	green
+бирюзовый	teal
+синий	blue
+фиолетовый	purple
+Рация полиции: «Потеряли. Перекрыть квартал, ищем: {0}»	Police radio: "Lost him. Seal off the block, looking for: {0}"
+«{0}», {1} цвет	"{0}", {1}
+неизвестный	unknown suspect
+пеший, {0} верх	on foot, {0} top
+Загримироваться	Put on make-up
+Вывернуть куртку	Turn the jacket inside out
+Накладываю грим	Putting on make-up
+Выворачиваю куртку	Turning the jacket inside out
+Не вышло: тебя видят	No good: they can see you
+Приметы изменились. Иди спокойно и не попадайся вплотную	Your description has changed. Walk calmly and don't get right up close
+Полиция: «Вот он, приметы те же!»	Police: "That's him, same description!"
+Тебя узнали вблизи	You were recognized up close
+Полицейский смотрит на толпу и не видит тебя	The officer looks at the crowd and doesn't see you
+Полицейский смотрит и не узнаёт. Не подходи вплотную	The officer looks and doesn't recognize you. Don't get right up close
+Тебя видят	They see you
+Не узнают	Not recognized
+Ты в толпе	Lost in the crowd
+Ищут: {0}	Wanted: {0}
