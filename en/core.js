@@ -62,7 +62,7 @@ const snd = {
     this.eng = c.createGain(); this.eng.gain.value = 0;
     const lp = this.engLP = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 500;
     this.o1 = c.createOscillator(); this.o1.type = 'sawtooth'; this.o2 = c.createOscillator(); this.o2.type = 'square';
-    const g2 = c.createGain(); g2.gain.value = .5; this.o1.connect(lp); this.o2.connect(g2); g2.connect(lp); lp.connect(this.eng); this.eng.connect(this.sfx);
+    const g2 = c.createGain(); g2.gain.value = .5; this.eg2 = g2; this.o1.connect(lp); this.o2.connect(g2); g2.connect(lp); lp.connect(this.eng); this.eng.connect(this.sfx);
     this.o1.start(); this.o2.start();
     // визг шин, ветер/прибой, сирена, вертолёт
     this.skid = this.loop('bandpass', 1900, 5); this.surf = this.loop('lowpass', 420, .5); this.heli = this.loop('lowpass', 180, 3); this.rainG = this.loop('highpass', 2400, .3);
@@ -99,10 +99,11 @@ const snd = {
   fanfare() { if (!this.ctx) return; const t = this.ctx.currentTime; [[0, 392], [.14, 523], [.28, 659], [.42, 784], [.7, 659], [.84, 1047]].forEach(([d, f]) => { this.tone(f, .5, .16, 'sawtooth', 0, t + d); this.tone(f / 2, .5, .14, 'triangle', 0, t + d); }); },
   sad() { if (!this.ctx) return; const t = this.ctx.currentTime; [[0, 330], [.25, 311], [.5, 262], [.8, 196]].forEach(([d, f]) => this.tone(f, .7, .16, 'sawtooth', 0, t + d)); },
   set(g, v, k = .08) { if (this.ctx && g) g.gain.setTargetAtTime(v, this.ctx.currentTime, k); },
-  engine(on, rpm, load, bike) {
-    if (!this.ctx) return; const t = this.ctx.currentTime, f = (bike ? 62 : 38) + rpm * (bike ? 190 : 118);
+  engine(on, rpm, load, bike, V) { // V голос машины: [высота, хрип, глухость, громкость, рокот]
+    if (!this.ctx) return; const t = this.ctx.currentTime, q = V || [bike ? 1.6 : 1, .5, 1, 1, 0], f = (V ? 36 + rpm * 122 : (bike ? 62 : 38) + rpm * (bike ? 190 : 118)) * (V ? q[0] : 1) * (1 + (rpm < .15 ? Math.sin(t * 31) * .012 : 0));
+    if (this.eg2) this.eg2.gain.setTargetAtTime(.25 + q[1] * .6, t, .1); if (V && !this.rumb && on) this.rumb = this.loop('lowpass', 120, 2); if (this.rumb) this.set(this.rumb, on && V ? q[4] * (.1 + load * .12 + rpm * .06) * (.75 + .25 * Math.sin(t * f * .8)) : 0, .05);
     this.o1.frequency.setTargetAtTime(f, t, .05); this.o2.frequency.setTargetAtTime(f * .502, t, .05);
-    this.engLP.frequency.setTargetAtTime(260 + rpm * 900 + load * 700, t, .08); this.set(this.eng, on ? .07 + load * .07 : 0);
+    this.engLP.frequency.setTargetAtTime((260 + rpm * 900 + load * 700) * q[2], t, .08); this.set(this.eng, on ? (.07 + load * .07) * q[3] : 0);
   },
   siren(v, time) { if (!this.ctx) return; this.set(this.sir, v * .13, .1); this.sirO.frequency.setTargetAtTime(760 + 330 * Math.sin(time * (time % 9 > 6 ? 16 : 3.2)), this.ctx.currentTime, .03); },
 
