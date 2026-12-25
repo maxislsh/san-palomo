@@ -81,7 +81,7 @@ G.fr = {};
 const PALS = {
   L: {}, t: 0, inv: 200, love: null,
   now: () => (G.day || 1) * 24 + G.hour, s: id => G.fr[id] || (G.fr[id] = { l: 0, talk: 0, gift: 0, perk: 0, n: 0, q: 0 }),
-  fresh() { G.fr = {}; for (const k in this.L) { this.L[k].gone || this.L[k].remove(); } this.L = {}; }, load(s) { this.fresh(); G.fr = s.fr || {}; },
+  fresh() { G.fr = {}; for (const k in this.L) { if (this.L[k] && !this.L[k].gone) this.L[k].remove(); } this.L = {}; }, load(s) { this.fresh(); G.fr = s.fr || {}; },
   where(id) { const h = G.hour, S = FRIENDS[id].S; return S.find(([a, b]) => h >= a && h < b || h + 24 >= a && h + 24 < b) || null; },
   couple() { return Object.keys(G.fr).find(k => G.fr[k].love) || null; },
   rank(id) { const s = this.s(id), f = FRIENDS[id].f; return s.love ? 'you are together' : (f ? FLVF : FLV)(s.l); },
