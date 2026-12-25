@@ -15,7 +15,7 @@ const GUN = {
   mul() { return 1 + this.heat * 1.5; },
   update(dt) {
     if (G.time - this.t > .11) { const f = 1 - Math.exp(-dt * 7), u = this.up * f, s = this.side * f; if (Math.abs(inp.dy) + Math.abs(inp.dx) > 6) { this.up *= .7; this.side *= .7; } else { CAM.pitch -= u; CAM.yaw -= s; } this.up -= u; this.side -= s; this.heat = Math.max(0, this.heat - dt * 2.4); } this.kb = damp(this.kb, 0, 13, dt); this.dot();
-    for (const p of G.peds) if (p.sup > 0) p.sup = Math.max(0, p.sup - dt * .55);
+    this.lost(dt); for (const p of G.peds) if (p.sup > 0) p.sup = Math.max(0, p.sup - dt * .55);
   },
   dot() { const v = Math.round(this.heat * 10) / 10; if (v === this.dv) return; this.dv = v; $('cross').style.setProperty('--b', (v * 9).toFixed(0) + 'px'); },
   /* ---------- попадания ---------- */
@@ -32,6 +32,14 @@ const GUN = {
   },
   fall(p, dir, v) { p.fell = G.time + 5; if (p.tc) TAC.stop(p); p.mode = 'down'; p.dn = .35; p.vx = dir.x * v; p.vz = dir.z * v; },
   disarm(p) { const w = p.w; pickup(w, p.x + .7, p.z + .3, Math.ceil((AMMO[w] || 10) * .6), 40, { y: p.y + 1 }); p.setW('fist'); if (p.tc) TAC.stop(p); p.st = 'flee'; p.fl = 10; p.h = Math.atan2(p.x - player.x, p.z - player.z); snd.crash(4, p); p.say('My arm!'); },
+  // враг из задания застрял за стеной или воротами и давно не видит игрока: выводим его на открытое место
+  lt: 0, lost(dt) {
+    if ((this.lt -= dt) > 0) return; this.lt = 1; if (!M.cur || G.cut || IN.cur || player.dead) return; const P = player.pos(); for (const p of G.peds) {
+      if (p.st !== 'fight' || !p.mk || p.friend || p.god || p.hold || p.riding || p.sit || p.tcar || p.held || this.big(p) || p.target && p.target !== player || Math.abs(p.y - P.y) > 5) { p.lz = 0; continue; } const d = dist2(p, P); if (d > 60 || !blocked(p.x, p.y + 1.5, p.z, P.x, P.y + 1.2, P.z)) { p.lz = 0; continue; }
+      if (!p.lz) { p.lx = p.x; p.ly = p.z; } p.lz = (p.lz || 0) + 1; if (Math.hypot(p.x - p.lx, p.z - p.ly) > 7) { p.lz = 0; continue; } if (p.lz < 14) continue;
+      for (let i = 0; i < 24; i++) { const a = CAM.yaw + Math.PI + rnd(-1.9, 1.9), r = rnd(9, 18), x = P.x + Math.sin(a) * r, z = P.z + Math.cos(a) * r, y = groundAt(x, z, P.y + 1); if (Math.abs(y - P.y) > 2 || y < SEA + .2 || !PK_.free(x, y, z) || !TAC.clear(P.x, P.y, P.z, x, z)) continue; if (p.tc) TAC.stop(p); p.x = x; p.z = z; p.y = y; p.vx = p.vz = 0; p.lz = 0; p.h = a + Math.PI; p.say('There you are!'); break; }
+    }
+  },
   // пули рядом: прижимается к земле, выглядывать страшно, целится хуже
   near(o, dir, max, from) { if (from !== player) return; for (const p of G.peds) { if (p.st !== 'fight' || p.friend || p === from) continue; const dx = p.x - o.x, dy = p.y + 1.1 - o.y, dz = p.z - o.z, t = dx * dir.x + dy * dir.y + dz * dir.z; if (t < 2 || t > max + 2) continue; if (Math.hypot(dx - dir.x * t, dy - dir.y * t, dz - dir.z * t) > 1.5) continue; p.sup = Math.min(1.5, (p.sup || 0) + .22); if (p.sup > .8 && p.tc?.m === 'peek' && !this.big(p)) { p.tc.m = 'hide'; p.tc.t = rnd(1, 2); if (chance(.3)) TAC.say(p, ['Pinned down! Can\'t peek out!', 'Can\'t raise my head!', 'He\'s got us pinned!']); } } }
 };
