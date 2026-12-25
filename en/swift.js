@@ -31,7 +31,7 @@ const SWIFT = {
   small() {
     if (!this.S) this.collect(); const F = scene.fog.far, K = OPT.hi ? 130 : PERF.L > 2 ? 45 : 65, C = cam.position; for (const m of this.S) { const b = m.geometry.boundingSphere; if (!b) continue; const v = _v.copy(b.center).applyMatrix4(m.matrixWorld), d = v.distanceTo(C), e = m.matrixWorld.elements, r = b.radius * Math.max(Math.hypot(e[0], e[1], e[2]), Math.hypot(e[4], e[5], e[6])); m.layers.set(d - r > F || d > 40 && d > r * K ? 1 : 0); }
   },
-  pre() { if (this.n++ % 10 === 0 && !PHOTO.on) this.small(); for (const c of G.cars) this.car(c); this.blobs(); R3.info.autoReset = false; this.calls = R3.info.render.calls; R3.info.reset(); },
+  pre() { const cp = cam.position, jump = Math.abs(cp.x - this.px) + Math.abs(cp.z - this.pz) > 25; this.px = cp.x; this.pz = cp.z; if ((this.n++ % 10 === 0 || jump) && !PHOTO.on) this.small(); /* после переноса считаем сразу, иначе миг без земли */ for (const c of G.cars) this.car(c); this.blobs(); R3.info.autoReset = false; this.calls = R3.info.render.calls; R3.info.reset(); },
   /* ---------- счётчик ---------- */
   mark(raw) { if (raw > .001 && raw < .5) this.ft[this.fi++ % 240] = raw; },
   worst() { const a = [...this.ft].filter(v => v).sort((x, y) => y - x); return a.length ? Math.round(1 / a[Math.floor(a.length * .02)]) : 0; },

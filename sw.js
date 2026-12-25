@@ -1,5 +1,5 @@
 // Игра без сети: сначала берём свежие файлы, а если сети нет, то последние сохранённые
-const C = 'palomo-50';
+const C = 'palomo-51';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('palomo-') && n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

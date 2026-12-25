@@ -7713,3 +7713,71 @@ Alt справа	Right Alt
 Подружиться с 5 жителями	Befriend 5 residents
 Курьер по дружбе	Friendly courier
 Выполнить 5 просьб жителей	Do 5 favours for residents
+Властелин секунд	Lord of the seconds
+Лучшее время на всех шести трассах	Best time on all six tracks
+Характер мотора	Engine character
+Заводской	Stock
+Ровный на любых оборотах.	Even at any revs.
+Тяговитый	Torquey
+Рвёт с места и вытягивает из медленных поворотов, но выдыхается на прямой.	Launches hard and pulls out of slow corners, but runs out of breath on the straights.
+Оборотистый	High-revving
+Внизу спит, наверху визжит. Самая высокая скорость, если есть где разогнаться.	Asleep at the bottom, screaming at the top. The highest speed, if you have room to build it.
+Турбо	Turbo
+Держи газ: через секунду давит в спину. Отпустишь, и давление уйдёт.	Hold the gas: in a second it shoves you in the back. Lift off and the pressure is gone.
+Резина	Tyres
+Дорожная	Road
+На каждый день: везде понемногу.	For every day: a bit of everything.
+Слики	Slicks
+Липнут к сухому асфальту. В дождь и на песке машина становится мылом.	Stick to dry asphalt. In the rain and on sand the car turns into a bar of soap.
+Дождевые	Rain
+Воду режут, как нож. На сухом чуть хуже дорожных.	Cut water like a knife. Slightly worse than road tyres in the dry.
+Зубастые	Knobbly
+Песок, трава и снег им как асфальт. А вот асфальт им как песок.	Sand, grass and snow feel like asphalt. And asphalt feels like sand.
+Дрифтовые	Drift
+Корма едет сама по себе. Для заносов и хорошего настроения.	The rear end lives its own life. For slides and good mood.
+Заводская	Stock
+Обычная: немного кренится, немного терпит.	Ordinary: leans a little, tolerates a little.
+Мягкая	Soft
+Плывёт над ямами и прощает прыжки, но в поворотах задумчива.	Floats over potholes and forgives jumps, but takes its time in corners.
+Спортивная	Sport
+Руль отвечает сразу, кузов не кренится. Каждый прыжок отдаётся в спине.	The steering answers at once and the body stays flat. You feel every jump in your back.
+Раллийная	Rally
+Длинный ход: песок, кочки и прыжки. На асфальте чуть ленивее.	Long travel: sand, bumps and jumps. A little lazier on asphalt.
+Разгон	Acceleration
+Скорость	Speed
+Сухая дорога	Dry road
+Грунт и снег	Dirt and snow
+Прыжки и кочки	Jumps and bumps
+без доработок	no upgrades
+Прямая	The Straight
+Из конца в конец города, ни одного поворота. Здесь решает мотор	From one end of the city to the other without a single corner. The engine decides here
+Лесенка	The Staircase
+Поворот на каждом квартале. Нужны тяга и цепкая резина	A corner on every block. You need torque and grippy tyres
+Серпантин	The Serpentine
+Холмы над городом, обрывы без перил	Hills above the city, cliffs without railings
+Мокрая ночь	Wet Night
+Ливень и неон. Слики оставь дома	Downpour and neon. Leave the slicks at home
+Песчаное кольцо	Sand Ring
+Без дороги, по пустыне, два круга. Держись вех	No road, two laps through the desert. Follow the poles
+Белая дорога	White Road
+Укатанный снег и ни одного отбойника	Packed snow and not a single crash barrier
+{0}, {1}-е место	{0}, place {1}
+не пройдено	not finished
+Трассы на время	Time trials
+Один на один с часами. Под каждую трассу своя настройка: загляни в тюнинг.	Just you and the clock. Every track wants its own setup: visit the tuning menu.
+Твой рекорд: {0}, {1}.	Your record: {0}, {1}.
+Рекорда пока нет.	No record yet.
+Ехать на своей: «{0}»	Drive your own: «{0}»
+Взять «Фурию» напрокат	Rent a Furia
+Ехать на прокатной «Фурии»	Drive a rented Furia
+На время: {0}	Time trial: {0}
+На время	Time trial
+Ты вне трассы. Вернись, иначе машину поставит эвакуатор	You are off the track. Get back or the tow truck will place your car
+Лучшее время города!	Best time in the city!
+Твой рекорд!	Your new record!
+до рекорда {0} с	{0} s off the record
+Это новый рекорд.	This is a new record.
+Рекорд: {0}.	Record: {0}.
+Время: {0}. {1}	Time: {0}. {1}
+Ещё раз	Once more
+Вернуться в гараж	Back to the garage

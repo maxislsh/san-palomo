@@ -190,3 +190,8 @@ body.arena #hud,body.arena #touch{visibility:hidden}#menu.arena{background:none!
 .touch #coach{font-size:18px;padding:8px 14px;max-width:44vw;bottom:auto;top:calc(104px + var(--st))}@media(orientation:portrait){.touch #coach{max-width:80vw;top:calc(276px + var(--st))}}
 .pulse{animation:cpulse 1s ease-in-out infinite!important}@keyframes cpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,198,92,.95)}50%{box-shadow:0 0 0 13px rgba(255,198,92,.12),0 0 0 3px var(--sun)}}@media(prefers-reduced-motion:reduce){.pulse{animation:none!important;box-shadow:0 0 0 4px var(--sun)}}
 #want{font:700 15px/1.15 var(--n);padding:3px 8px;border-radius:3px;background:rgba(8,20,19,.72);color:#ffe2a0;max-width:230px;text-align:right;margin-top:3px;align-self:flex-end}#want.r{color:#ff9d86}#want.g{color:#a8f0b8}#want[hidden]{display:none}.touch #want{font-size:13px;max-width:170px}
+
+.spk{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;margin:0 0 6px;font:600 16px/1.1 var(--n)}
+.spk div{display:grid;gap:3px}.spk i{position:relative;height:8px;background:rgba(0,0,0,.4);border-radius:2px}
+#ml .spk u{height:100%;border-radius:2px;background:var(--sand)}#ml .spk .up u{background:#5fe08a}#ml .spk .dn u{background:#ff7a5f}
+.spk s{position:absolute;top:-2px;width:2px;height:12px;background:#fff}
