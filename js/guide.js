@@ -36,7 +36,7 @@ const FAST = {
   cost(q) { return this.been(q) ? 0 : PHONE.cost(q); },
   go(q) {
     if (this.why(q)) return; const c = this.cost(q); if (G.money < c) { snd.sad(); $('mapcd').querySelector('small').textContent = 'Не хватает денег на дорогу'; return; } const r = PHONE.road(q.x, q.z), car = player.car; BM.close(); if (c) cash(-c);
-    fade(() => { GANG.stowCrew(); G.hour += dist2(q, player.pos()) / 700; if (G.hour >= 24) { G.hour -= 24; nextDay(); } const y = groundAt(r[0], r[1], 60) + .1, h = Math.atan2(q.x - r[0], q.z - r[1]); if (car && !car.gone && car.hp > 0) { Object.assign(car, { x: r[0], z: r[1], y, h: r[2], vx: 0, vz: 0, vy: 0, yaw: 0, thr: 0, st: 0, grounded: true }); player.x = r[0]; player.z = r[1]; player.y = y; CAM.yaw = r[2]; } else placeP(r[0], y, r[1], h); camInit = false; FAST.t = 0; NAV.way = null; NAV.path = null; NAV.t = 0; if (!TOUCH) lockMouse(); });
+    fade(() => { GANG.stowCrew(); G.hour += dist2(q, player.pos()) / 700; if (G.hour >= 24) { G.hour -= 24; nextDay(); } const y = groundLow(r[0], r[1]) + .1, h = Math.atan2(q.x - r[0], q.z - r[1]); if (car && !car.gone && car.hp > 0) { Object.assign(car, { x: r[0], z: r[1], y, h: r[2], vx: 0, vz: 0, vy: 0, yaw: 0, thr: 0, st: 0, grounded: true }); player.x = r[0]; player.z = r[1]; player.y = y; CAM.yaw = r[2]; } else placeP(r[0], y, r[1], h); camInit = false; FAST.t = 0; NAV.way = null; NAV.path = null; NAV.t = 0; if (!TOUCH) lockMouse(); });
   }
 };
 
@@ -62,7 +62,7 @@ const FAST = {
 }
 
 /* ---------- короткие уроки: что нажимать. {act} и другие слова в скобках превращаются в клавиши игрока ---------- */
-const LTOK = { act: ['KeyE', 'надпись внизу экрана'], jump: ['Space', 'стрелку вверх'], cov: ['KeyX', 'стрелку вниз'], grab: ['KeyG', 'надпись над кнопками'], car: ['KeyF', 'кнопку с машиной'], hand: ['Space', 'кнопку «Р»'], phone: ['KeyB', 'кнопку с телефоном'], kit: ['KeyH', 'зелёную аптечку'], run: ['ShiftLeft', 'стик до упора'], map: ['KeyM', 'круг слева вверху'], rel: ['KeyR', 'имя оружия'], aim: ['правую кнопку мыши', 'кнопку прицела'] };
+const LTOK = { act: ['KeyE', 'надпись внизу экрана'], jump: ['Space', 'стрелку вверх'], cov: ['KeyX', 'стрелку вниз'], grab: ['KeyG', 'надпись над кнопками'], car: ['KeyF', 'кнопку с машиной'], hand: ['Space', 'кнопку «Р»'], phone: ['KeyB', 'кнопку с телефоном'], kit: ['KeyH', 'зелёную аптечку'], run: ['ShiftLeft', 'стик до упора'], map: ['KeyM', 'круг слева вверху'], rel: ['KeyR', 'кнопку с круглой стрелкой'], aim: ['правую кнопку мыши', 'кнопку прицела'] };
 const LESS = [
   { id: 'cov', n: 'Укрытия и бой', need: 'm2', L: ['У стены, машины или ящика нажми {cov}: Макс прижмётся к укрытию.', 'Держи {aim}: Макс выглянет, выстрелит и спрячется обратно.', 'Подойди к врагу сзади пригнувшись и нажми {grab}: получится захват или тихое снятие.', 'Ранили? Нажми {kit}, если есть аптечка. Их продаёт аптека.'] },
   { id: 'park', n: 'Паркур', need: 'm1', L: ['Беги: держи {run}.', 'У забора, машины или стены нажми {jump}: Макс перемахнёт или заберётся.', 'На стене нажми {jump} ещё раз, чтобы оттолкнуться в другую сторону.', 'Лестницы и мостики ведут на крыши: там спокойнее всего уходить от полиции.'] },

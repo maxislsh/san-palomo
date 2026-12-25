@@ -37,8 +37,10 @@ const EASY = {
   A: [0, .55, 1], N: ['выкл', 'лёгкая', 'сильная'], get a() { return this.A[OPT.dh ?? (TOUCH ? 2 : 1)]; },
   // на скорости руль поворачивается мягче, а в середину возвращается быстро
   wheel(c) { return c.s.boat || c.s.heli || c.s.plane ? 6 : c.st * c.steer < 0 || Math.abs(c.st) < Math.abs(c.steer) ? 6 + 4 * this.a : 6 - 2.6 * this.a * clamp(c.speed / 32, 0, 1); },
+  // палец на экране никогда не стоит ровно: у середины руль не трогаем
+  stick(x) { if (!TOUCH || PAD.on || Math.abs(x) === 1) return x; const a = Math.abs(x); return a < .15 ? 0 : Math.sign(x) * ((a - .15) / .85) ** 1.25; },
   // 0..1: насколько крепче держать дорогу. Заодно ровняет машину вдоль улицы, если руль отпущен
-  drive(c, vf, dt) { const a = this.a; if (!a || c.s.boat || c.s.sled || c.s.heli || c.s.plane) return 0; if (Math.abs(c.st) < .05 && vf > 8 && c.grounded && inCity(c.x, c.z)) { const d = angDiff(c.h, Math.round(c.h / (Math.PI / 2)) * Math.PI / 2); if (Math.abs(d) < .16) { c.h += d * Math.min(1, dt * 1.7 * a); c.yaw *= 1 - Math.min(1, dt * 3 * a); } } return a; },
+  drive(c, vf, dt) { const a = this.a; if (!a || c.s.boat || c.s.sled || c.s.heli || c.s.plane) return 0; if (Math.abs(c.st) < .05 && vf > 8 && c.grounded && inCity(c.x, c.z)) { const d = angDiff(c.h, Math.round(c.h / (Math.PI / 2)) * Math.PI / 2); if (Math.abs(d) < .03) { c.h += d * Math.min(1, dt * 1.7 * a); c.yaw *= 1 - Math.min(1, dt * 3 * a); } } return a; },
   // маршрут для водителя: если почти так же близко можно доехать вперёд, назад не разворачиваем
   route(p, d) { const A = findPath(p, d), c = player.car; if (!c || !A.length) return A; const S = Math.sin(c.h), C = Math.cos(c.h), beh = q => (q.x - p.x) * S + (q.z - p.z) * C < 0; if (!beh(A[0])) return A; const a = { x: p.x + S * 38, z: p.z + C * 38 }; if (!isRoad(a.x, a.z)) return A; const B = findPath(a, d); if (!B.length || beh(B[0])) return A; const len = L => { let n = 0, o = p; for (const q of [...L, d]) { n += dist2(o, q); o = q; } return n; }; return len(B) < len(A) + 75 ? B : A; },
   // пешком: если мышь не трогают, камера не спеша заходит за спину

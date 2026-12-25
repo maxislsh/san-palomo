@@ -178,3 +178,4 @@ body.arena #hud,body.arena #touch{visibility:hidden}#menu.arena{background:none!
 #toasts button{pointer-events:auto;border:0;text-align:left;font:600 calc(18px*var(--tx,1))/1.2 var(--n);padding:7px 12px;min-height:0;border-radius:4px}#toasts .new{background:var(--sun)!important;color:#3a2400}
 #ml .jh{font:400 17px/1 var(--d);color:var(--sun);margin:10px 0 2px}#ml .how{font-size:calc(20px*var(--tx,1));line-height:1.35;padding-left:26px}#ml .how li{margin:10px 0}
 @media(orientation:landscape){.touch #nav{top:calc(62px + var(--st))}}
+#tRel{display:none}.mag #tRel{display:grid;right:calc(118px*var(--k,1) + var(--sr));bottom:calc(112px*var(--k,1) + var(--sb));width:calc(58px*var(--k,1));height:calc(58px*var(--k,1))}#tRel.low{border-color:var(--sun);background:rgba(184,57,31,.75)}#tRel.run{background:conic-gradient(var(--sun) var(--r,0deg),rgba(16,48,45,.75) 0)}.incar #tRel,.cut #tRel{display:none}

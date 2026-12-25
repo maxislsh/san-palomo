@@ -104,6 +104,8 @@ function groundAt(x, z, y = 0) {
   for (const b of boxesNear(x, z, .1)) if (x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1 && y >= b.y1 - .7) { const t = b.gable ? lerp(b.gable[1], b.gable[0], Math.abs(z - b.gable[2]) / b.gable[3]) : b.y1; if (t > h) h = t; }
   return h;
 }
+// земля там, где высота неизвестна: эстакада, мост или навес над головой не считаются, нужна дорога под ними
+function groundLow(x, z) { const t = terrainH(x, z); if (t < SEA) return groundAt(x, z, 60); let up = false; for (const b of boxesNear(x, z, .1)) if (x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1) { if (b.y0 > t + 3) up = true; else if (b.y1 > t + 1) return groundAt(x, z, 60); } return groundAt(x, z, up ? t + 1.4 : 60); }
 const onRoad = (x, z) => inCity(x, z) || x > 1450 && inNeva(x, z) || croadDist(x, z) < 8 || PAVED.some(p => x > p[0] && z > p[1] && x < p[2] && z < p[3]);
 function croadDist(x, z) { if (x > 1450) return NV.road(x, z); const i = Math.round((x - HX0) / HC), j = Math.round((z - HZ0) / HC); return i < 0 || j < 0 || i >= HNX || j >= HNZ ? 999 : HR[j * HNX + i] + 11; }
 const isWater = (x, z, y) => y < SEA - .5 && terrainH(x, z) < SEA - .4;

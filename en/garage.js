@@ -45,7 +45,7 @@ const GAR = {
   live(e) { return G.cars.find(c => c.own === e && c.hp > 0); },
   name: e => VT[e.t].name, cost: e => Math.round((VT[e.t].price * .5 + (e.spent || 0) * .4) / 10) * 10, fix: e => Math.max(100, Math.round(((VT[e.t].price * .15) + (e.spent || 0) * .08) / 10) * 10),
   // собрать машину по записи
-  spawn(e, x, z, h) { let c = this.live(e); if (!c) { c = new Car(e.t, x, z, h, { color: e.c }); c.own = e; c.keep = true; this.fit(c, e); if (e.hp > .02) c.hp = c.s.hp * e.hp; } if (c.x !== x || c.z !== z) { c.x = x; c.z = z; } c.h = h; c.y = groundAt(x, z, 50); c.vx = c.vz = c.vy = c.yaw = 0; c.sync(0); G.gar.last = e.id; return c; },
+  spawn(e, x, z, h) { let c = this.live(e); if (!c) { c = new Car(e.t, x, z, h, { color: e.c }); c.own = e; c.keep = true; this.fit(c, e); if (e.hp > .02) c.hp = c.s.hp * e.hp; } if (c.x !== x || c.z !== z) { c.x = x; c.z = z; } c.h = h; c.y = groundLow(x, z); c.vx = c.vz = c.vy = c.yaw = 0; c.sync(0); G.gar.last = e.id; return c; },
   fit(c, e) {
     const v = VT[c.type], n = e.eng || 0, s = c.s = Object.assign({}, v); s.acc *= 1 + .13 * n; s.max *= 1 + .07 * n; s.grip += (e.tyr || 0) * .9 + (e.sp || 0) * .25; c.max0 = s.max; c.armor = e.arm ? 1 - .27 * e.arm : 0; c.color = e.c; c.low = e.low || 0; c.nos = e.nos ? c.nos ?? 1 : undefined;
     c.paint.material = tuneMat(e); for (const w of c.wheels) w.geometry = e.rim ? rimGeo(c.type, e.rim) : carGeo(c.type).wheel;
