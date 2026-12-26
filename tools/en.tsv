@@ -8665,3 +8665,319 @@ $1200 каждый день	$1200 every day
 Довести остров до последней ступени и устроить праздник	Bring the island to its last stage and throw a party
 Универмаг	Department store
 срочно	urgent
+Помочь подземному городу под метро	Help the underground city below the metro
+Ниже некуда	Rock bottom
+Спуститься в подземный город через служебную дверь на станции метро	Go down to the underground city through the service door at a metro station
+Свой на Дне	One of the Bottom
+Закончить все шесть дел подземного города	Finish all six jobs in the underground city
+Билет не нужен	No ticket needed
+Найти все жетоны 1962 года	Find all the 1962 tokens
+Крот с опытом	Experienced mole
+Открыть все тайники подземелья	Open every stash in the underground
+Машинист	Train driver
+Провести 5 рейсов по тоннелю	Drive 5 tunnel runs
+Действующий тоннель	Live tunnel
+Рынок «Дно»	The Bottom market
+Старое депо	Old depot
+Грибная ферма	Mushroom farm
+Коллектор	Storm drain
+Бункер 1962	Bunker 1962
+Тихая станция	Silent station
+Нижний Паломо	Lower Palomo
+ПОСТОРОННИМ\nВХОД ВОСПРЕЩЕН	STAFF ONLY\nNO ENTRY
+Служебная дверь: спуститься в тоннели	Service door: go down to the tunnels
+Тоннели действующие. Услышишь гул, прячься в нишу	The tunnels are live. If you hear a rumble, hide in a niche
+Из воды кто-то рычит. Низко и недовольно	Something growls from the water. Low and unhappy
+Все жетоны 1962 года у тебя. Отнеси их Эхо на Тихую станцию	You have every 1962 token. Take them to Echo at the Silent station
+Жетон 1962 года: {0} из {1}	1962 token: {0} of {1}
+Поезд! Прячься в нишу или проход	Train! Hide in a niche or a passage
+Поезд задел тебя. Ниши тут не для красоты	The train clipped you. The niches aren't for decoration
+Подняться на станцию «{0}»	Go up to {0} station
+Сначала закончи дело	Finish the job first
+Открыть тайник	Open the stash
+Сорвать светящийся гриб	Pick the glowing mushroom
+Грибов в рюкзаке: {0}. Мама Тина берёт по $60	Mushrooms in your backpack: {0}. Mama Tina pays $60 each
+Гудок	Horn
+Схема подземелья	Underground map
+Тайники {0}/{1}, жетоны 1962 года {2}/{3}, грибы в рюкзаке {4}. Красная линия: здесь ходят поезда.	Stashes {0}/{1}, 1962 tokens {2}/{3}, mushrooms in your backpack {4}. Red line: trains run here.
+Подземный город	Underground city
+Комбинезон машиниста	Train driver overalls
+Мама Тина	Mama Tina
+Дед Рельс	Grandpa Rail
+Профессор Гриб	Professor Mushroom
+Эхо	Echo
+Кондуктор	The Conductor
+Поговорить с парнем в очках	Talk to the guy in glasses
+Мама Тина: еда, патроны, грибы	Mama Tina: food, ammo, mushrooms
+Поговорить с Шурупом	Talk to Screw
+Поговорить с Дедом Рельсом	Talk to Grandpa Rail
+Поговорить с Профессором Грибом	Talk to Professor Mushroom
+Поговорить с Эхо	Talk to Echo
+Наверху опять дождь? А у нас всегда сухо. Почти.	Raining up there again? It's always dry down here. Almost.
+Суп сегодня густой. Ложка стоит.	The soup's thick today. The spoon stands up.
+Тише. Слышишь? Семнадцатый прошёл.	Quiet. Hear that? There goes the seventeen.
+Я сюда на минуту зашёл. В девяносто восьмом.	I just popped in for a minute. In ninety-eight.
+Небо? Видел. Переоценено.	The sky? Seen it. Overrated.
+Кондуктор опять цену поднял. За воздух!	The Conductor raised the price again. For air!
+Гриб не кричит. Гриб сияет.	A mushroom doesn't shout. A mushroom glows.
+Депо снова наше. Даже пахнет лучше.	The depot is ours again. It even smells better.
+НИША	NICHE
+ВЫХОД: {0}	EXIT: {0}
+РЫНОК «ДНО»	THE BOTTOM MARKET
+ДЕПО	DEPOT
+ГРИБЫ	MUSHROOMS
+КОЛЛЕКТОР	STORM DRAIN
+ОБЪЕКТ 1962	OBJECT 1962
+ТИХАЯ	SILENT
+ПЛОЩАДЬ ОСНОВАТЕЛЕЙ	FOUNDERS' SQUARE
+СУП	SOUP
+ЛАМПЫ	LAMPS
+ПИРОЖКИ	PIES
+ВИНТЫ	SCREWS
+КНИГИ	BOOKS
+МАСТЕРСКАЯ\nШУРУПА	SCREW'S\nWORKSHOP
+КАМОРКА	DEN
+КОНТРОЛЬ БИЛЕТОВ\nВОЗДУХ ПЛАТНЫЙ	TICKET CONTROL\nAIR IS NOT FREE
+НЕ СТОЙ НА РЕЛЬСАХ	DO NOT STAND ON THE RAILS
+НЕ ЕСТЬ. НЕ ДЫШАТЬ. НЕ ЗЛИТЬ	DON'T EAT. DON'T INHALE. DON'T ANNOY
+НЕ КОРМИТЬ\nТО, ЧЕГО НЕТ	DO NOT FEED\nWHAT ISN'T THERE
+ОРУЖЕЙНАЯ	ARMORY
+АРХИВ	ARCHIVE
+ГОРОД ВНИЗУ\nПРИНАДЛЕЖИТ ТЕМ,\nКТО В НЕМ ЖИВЕТ	THE CITY BELOW\nBELONGS TO THOSE\nWHO LIVE IN IT
+Провожатый	The guide
+Свет на Дне	Lights on the Bottom
+Белый крокодил	The white crocodile
+Объект 1962	Object 1962
+Последний поезд	The last train
+Рейс машиниста	Driver's run
+Осмотреть дверь	Inspect the door
+Кнопки с цифрами и надпись: «Часы. Птицы. Вагон». Дверь не работает: нет тока	Number buttons and a sign: "Clock. Birds. Wagon." The door is dead: no power
+Каморка: выспаться и сохраниться	Den: sleep and save
+Оружейная: патроны	Armory: ammo
+Полка пуста. Завтра Шуруп принесёт ещё	The shelf is empty. Screw will bring more tomorrow
+Патроны ко всему оружию и бронежилет	Ammo for every weapon and a vest
+Погладить Беляша	Pet Dumpling
+Беляш зажмурился. Это хороший знак	Dumpling closed his eyes. That's a good sign
+Беляш подставил шею. Рука на месте	Dumpling offered his neck. Your hand is still there
+Беляш чихнул. Рынок пригнулся	Dumpling sneezed. The market ducked
+Тайник {0} из {1}: +${2} и патроны	Stash {0} of {1}: +${2} and ammo
+Ты кто такой? Без провожатого тут не ходят. Найди Шурупа, он ждёт у входа.	And who are you? Nobody walks here without a guide. Find Screw, he's waiting by the entrance.
+Прилавок Мамы Тины	Mama Tina's counter
+Для своих скидка. Суп помешивать не бросаю.	A discount for our own. Still stirring the soup.
+Суп горячий, патроны сухие. Грибы беру дорого.	Hot soup, dry ammo. I pay well for mushrooms.
+Сдать грибы: {0}	Sell mushrooms: {0}
+Суп «Дно»: здоровье +60	Bottom soup: health +60
+Грибной пирог: здоровье до 100	Mushroom pie: full health
+Ящик патронов: ко всему оружию	Ammo crate: for every weapon
+Жилет из рельсовой стали: броня 100	Rail steel vest: armor 100
+Знаешь, что наверху самое странное? Там никто не здоровается.	You know the strangest thing about up there? Nobody says hello.
+Я здороваюсь.	I say hello.
+Ты теперь снизу. Тебе положено.	You're from below now. You're supposed to.
+Беляш съел веник. Ходит довольный.	Dumpling ate a broom. He looks pleased.
+Без крокодила скучно. Но доставка вовремя.	It's dull without the crocodile. But deliveries are on time.
+Растите.	You're growing.
+Тут триста человек. У каждого своя причина не подниматься.	Three hundred people live here. Each has a reason not to go up.
+А ваша?	And yours?
+Наверху я была поваром в мэрии. Мэр просил солить меньше. Во всём.	Up there I was the cook at city hall. The mayor asked for less salt. In everything.
+Я собрал радио из трёх чайников. Ловит только чайники.	I built a radio out of three kettles. It only picks up kettles.
+Полезно.	Useful.
+Если рельсы гудят, у тебя четыре секунды. Проверял. Не советую проверять.	If the rails hum, you have four seconds. I checked. I don't recommend checking.
+Моя мечта: лифт отсюда прямо к морю. Пока есть кнопка.	My dream is an elevator from here straight to the sea. So far I have the button.
+Лучший рейс: {0} из 100. Лимит в тоннеле никто не отменял.	Best run: {0} of 100. Nobody cancelled the tunnel speed limit.
+Состав на парах. Повезёшь людей?	She's got steam up. Will you take the people for a ride?
+до $1500	up to $1500
+Сорок лет я водил пустой поезд по кругу. Во сне. Теперь вожу полный. Наяву.	For forty years I drove an empty train in circles. In my sleep. Now I drive a full one. Awake.
+Мотовоз девятьсот третий. Ему бы угля, пути и одного человека, который не боится темноты.	Engine nine-oh-three. All she needs is coal, track and one person who isn't afraid of the dark.
+Скоро будет.	Soon.
+Все так говорят. А ты иди, иди.	That's what they all say. Go on, go.
+Эти грибы светятся от хорошего отношения. И немного от фосфора.	These mushrooms glow from kindness. And a little from phosphorus.
+Их можно есть?	Can you eat them?
+Один раз можно всё.	You can eat anything once.
+Рви только бирюзовые. За ночь вырастут новые. Тина платит честно.	Pick only the turquoise ones. New ones grow overnight. Tina pays fair.
+Меня уволили из университета. Я сказал ректору, что гриб умнее. Привёл доказательства.	The university fired me. I told the dean a mushroom was smarter. I had proof.
+Стой. Не звени. Двенадцать. Я слышу, что их двенадцать.	Stop. Don't jingle. Twelve. I can hear there are twelve.
+Жетоны шестьдесят второго года. Все.	Tokens from sixty-two. All of them.
+Ими платили за первый поезд. Он так и не пришёл. Мама ждала его здесь, на этой платформе, и пела, чтобы не страшно.	They were for the first train. It never came. Mom waited for it here, on this platform, and sang so it wouldn't be scary.
+Поэтому вы поёте?	Is that why you sing?
+Поэтому я жду. Возьми. Это её касса. Ей бы понравилось, что билеты наконец пробили.	That's why I wait. Take this. It's her cash box. She'd be glad the tickets finally got punched.
+Все жетоны	All the tokens
+Касса Тихой станции: +$12000	Silent station cash box: +$12000
+Я не вижу. Зато знаю, что у тебя левый ботинок громче правого.	I can't see. But I know your left shoe is louder than your right.
+Здесь лучший звук в городе. Каждая нота возвращается. Люди так не умеют.	Best sound in the city. Every note comes back. People can't do that.
+На стене птицы. Мне сказали, их шесть. Я слышу семь.	There are birds on the wall. They tell me six. I hear seven.
+Ищи жетоны шестьдесят второго года. У тебя их {0}, а всего двенадцать.	Look for tokens from sixty-two. You have {0}, and there are twelve.
+Дверь 1962	Door 1962
+Набрано: {0}. На двери написано: «Часы. Птицы. Вагон».	Entered: {0}. The door says: "Clock. Birds. Wagon."
+Неверно. Дверь вздохнула. Подсказки: который час на площади, сколько птиц на стене, какой номер у вагона.	Wrong. The door sighed. Hints: the time on the square, the birds on the wall, the number on the wagon.
+Стой! Ты не контролёр? Контролёры не спускаются пешком. Они спускаются в плохом настроении.	Stop! You're not an inspector? Inspectors don't walk down. They come down in a bad mood.
+Макс. Я просто открыл дверь.	Max. I just opened a door.
+Все так начинают. Я Шуруп. Там, за тоннелем, живёт триста человек. Рынок, грибы, школа. Город под городом.	Everyone starts that way. I'm Screw. Past the tunnel live three hundred people. A market, mushrooms, a school. A city under the city.
+И никто не знает?	And nobody knows?
+Знают. Просто не верят. Иди за мной. Загудят рельсы, прыгай в нишу. Не думай, прыгай.	They know. They just don't believe it. Follow me. If the rails hum, jump into a niche. Don't think, jump.
+Иди за Шурупом к рынку «Дно»	Follow Screw to the Bottom market
+В нишу! Быстро!	Into the niche! Quick!
+Не отставай!	Keep up!
+Сюда!	Over here!
+Тут рядом!	It's close!
+Подойди к прилавку Мамы Тины	Go to Mama Tina's counter
+Шуруп! Опять с улицы кого-то привёл. Он хоть ест?	Screw! Bringing strangers in off the street again. Does he at least eat?
+Ем.	I eat.
+Тогда свой. Садись. Это Дно. Не обижайся на название, ниже просто уже некуда.	Then he's one of us. Sit down. This is the Bottom. Don't mind the name, there's just nowhere lower.
+Она тут главная. Хотя говорит, что главный суп.	She's in charge here. Though she says the soup is.
+Осторожнее с Контролёрами. Их Кондуктор держит депо и берёт деньги за проход, за свет и за воздух. Скоро возьмёт за тишину.	Watch out for the Inspectors. Their Conductor holds the depot and charges for passage, for light and for air. Next he'll charge for silence.
+А если не платить?	And if we don't pay?
+Вот и посмотрим. Поешь сначала.	We'll see. Eat first.
+Кондуктор прислал счёт за электричество. Двадцать тысяч. Я послала ему ложку.	The Conductor sent a bill for electricity. Twenty thousand. I sent him a spoon.
+Какую ложку?	What spoon?
+Пустую. Чтобы понял, что он...	An empty one. So he'd understand that he...
+Свет погас по всему подземелью	The lights went out across the underground
+...Понял. Быстро он.	...Understood. That was quick.
+Он вырубил три щитка: в коллекторе, на ферме и у себя в депо. Включишь все три, и он до нас больше не дотянется. Я перекину провод.	He cut three switchboards: in the storm drain, at the farm and in his own depot. Turn on all three and he can't reach us again. I'll move the cable.
+Щиток в коллекторе	Storm drain switchboard
+Щиток на грибной ферме	Mushroom farm switchboard
+Щиток в депо	Depot switchboard
+Иди на грибную ферму	Go to the mushroom farm
+Иди в депо Контролёров	Go to the Inspectors' depot
+Молодой человек, у меня в темноте двое в фуражках топчут редкий вид!	Young man, two people in caps are trampling a rare species of mine in the dark!
+Контролёры?	Inspectors?
+Поганки.	Toadstools.
+Посторонний! Предъявите билет!	Trespasser! Show your ticket!
+Разберись с Контролёрами	Deal with the Inspectors
+Найди и включи: {0}	Find and switch on: {0}
+(по рации) Есть первый! Свет в трубах! Крысы аплодируют.	(on the radio) That's one! Light in the pipes! The rats are clapping.
+Рынок снова светится	The market is lit again
+Вернись к Маме Тине	Go back to Mama Tina
+Горит! И чайник, и гирлянда, и глаза у людей. Держи. Собрали всем рынком.	It's on! The kettle, the garland and people's eyes. Here. The whole market chipped in.
+(по громкой связи) Говорит Кондуктор. Граждане пассажиры. Кто-то едет без билета. Я его найду. Я всегда нахожу.	(on the loudspeaker) This is the Conductor. Attention, passengers. Someone is riding without a ticket. I'll find him. I always do.
+Голос приятный.	Nice voice.
+Он раньше сказки по радио читал. С плохим концом.	He used to read fairy tales on the radio. With bad endings.
+Макс, у нас в коллекторе пропадает еда. Три корзины за неделю. И один сапог.	Max, food keeps vanishing in the storm drain. Three baskets in a week. And one boot.
+Крысы?	Rats?
+Крысы не рычат басом. Шуруп говорит, там белый крокодил. Я говорю, что Шуруп мало спит.	Rats don't growl in bass. Screw says there's a white crocodile. I say Screw doesn't sleep enough.
+Он белый, огромный и смотрит! Если спустить воду, он не сможет прятаться. Там два вентиля на дальней стороне, через мостки. Только в воду не лезь.	He's white, he's huge and he stares! Drain the water and he can't hide. There are two valves on the far side, across the bridges. Just stay out of the water.
+Крокодил! Держись подальше от воды	Crocodile! Keep away from the water
+Иди в коллектор	Go to the storm drain
+...Шуруп хорошо спит.	...Screw sleeps just fine.
+Перейди по мосткам и закрути вентиль: {0} из 2	Cross the bridges and close the valve: {0} of 2
+Вентиль	Valve
+Подойди к решётке: крокодил там	Go to the grate: the crocodile is there
+На шее цепочка. «Беляш. Цирк Гранде». Так ты артист.	A chain on his neck. "Dumpling. Grande Circus." So you're a performer.
+(по рации) Цирк уехал двадцать лет назад! Его забыли! Он тут один всё это время!	(on the radio) The circus left twenty years ago! They forgot him! He's been alone here all this time!
+Поэтому и сапог. Скучно одному.	Hence the boot. Boring on your own.
+Что делать с Беляшом?	What to do with Dumpling?
+Он смотрит. В глазах манеж и двадцать лет темноты.	He's looking at you. In his eyes, a circus ring and twenty years of dark.
+Взять на рынок	Take him to the market
+поселится в пруду у торговых рядов	he'll live in the pond by the stalls
+Позвонить в зоопарк	Call the zoo
+дадут $4000 за редкого зверя	they'll pay $4000 for a rare animal
+Выпустить в Гнилые топи	Release him in the Rotten Swamp
+там тепло и есть с кем поговорить	it's warm and there's someone to talk to
+Ты привёл ЭТО. На мой рынок.	You brought THAT. To my market.
+Он из цирка. Умеет танцевать.	He's from the circus. He can dance.
+...Пусть танцует у пруда. И чтобы лапы вытирал!	...He can dance by the pond. And he wipes his paws!
+В зоопарке его моют щёткой. Два раза в день. Мне бы так.	At the zoo they scrub him with a brush. Twice a day. Lucky him.
+Там ему хлопают.	They applaud him there.
+Ну вот. Опять артист.	There you go. A performer again.
+Уплыл и не оглянулся?	Swam off and never looked back?
+Оглянулся. Помахал. Хвостом.	He looked back. He waved. With his tail.
+Воспитанный. А ты говорил, сапог.	Good manners. And you said a boot.
+Макс! Помнишь дверь «Объект 1962»? После щитков туда пошёл ток. Она ждёт код!	Max! Remember the "Object 1962" door? Since the switchboards it has power. It wants a code!
+Какой?	Which one?
+Три цифры. На двери надпись: «Часы. Птицы. Вагон». Строители прятали код в самом городе, чтобы не забыть. Потом забыли, где прятали.	Three digits. The door says: "Clock. Birds. Wagon." The builders hid the code in the city so they wouldn't forget it. Then they forgot where.
+Значит, ищем часы.	So we're looking for a clock.
+Кондуктор тоже ищет. Там что-то, чего он боится. Бумаги.	The Conductor is looking too. There's something in there he's afraid of. Papers.
+Часы на рынке	The market clock
+Стрелки встали ровно на четырёх. Первая цифра: 4	The hands stopped at exactly four. First digit: 4
+Мозаика на Тихой станции	Mosaic at the Silent station
+По стене летят птицы. Одна, две... шесть. Вторая цифра: 6	Birds fly across the wall. One, two... six. Second digit: 6
+Старый вагон в депо	The old wagon in the depot
+На борту номер: 7. Третья цифра: 7	A number on the side: 7. Third digit: 7
+Осмотреть: {0}	Inspect: {0}
+Набрать код	Enter the code
+Набери код на двери «Объект 1962»	Enter the code on the "Object 1962" door
+Сколько времени на рыночных часах?	What time is it on the market clock?
+Сколько птиц на Тихой станции?	How many birds at the Silent station?
+Какой номер у вагона в депо?	What's the number on the depot wagon?
+Найди цифры кода: {0} из 3. {1}	Find the code digits: {0} of 3. {1}
+Дверь открылась. Пахнет пылью и чернилами	The door opened. It smells of dust and ink
+Найди архив в бункере	Find the archive in the bunker
+Документы	Documents
+(читает) «Подземный город передаётся тем, кто его построил, и их детям. Навсегда. Мэр Паломо, 1962».	(reading) "The underground city is given to those who built it, and to their children. Forever. Mayor of Palomo, 1962."
+(по рации) То есть мы не сквоттеры? Мы... хозяева?!	(on the radio) So we're not squatters? We're... the owners?!
+(по громкой связи) Положите бумагу на место, пассажир. Она без штампа.	(on the loudspeaker) Put the paper back, passenger. It isn't stamped.
+Он в архиве! Проверка документов!	He's in the archive! Document check!
+Прорвись из бункера	Fight your way out of the bunker
+Отнеси бумагу Шурупу на рынок	Take the paper to Screw at the market
+Я сделал сорок копий. И одну из меди. Это не сожрут.	I made forty copies. And one in copper. They can't eat that.
+А патроны в бункере чьи?	And whose ammo is in the bunker?
+Твои. Приходи каждый день, я буду подкладывать.	Yours. Come by every day, I'll keep adding more.
+Кондуктор прочёл бумагу. Отменил билеты? Нет. Ввёл новый: «За право иметь право».	The Conductor read the paper. Cancelled the tickets? No. Added a new one: "For the right to have rights."
+Где он?	Where is he?
+В депо. С охраной. У него плащ с медной сеткой, пули не берут.	In the depot. With guards. His coat has copper mesh, bullets don't get through.
+Зато медь проводит ток! В депо три рубильника. Замани его на рельсы и дёрни. Пути под напряжением, и он тоже!	But copper conducts! There are three switches in the depot. Lure him onto the rails and pull one. The tracks go live, and so does he!
+Сам на рельсы не вставай. Мне ещё тебя кормить.	Don't stand on the rails yourself. I still have to feed you.
+Иди в депо через проход с рынка	Enter the depot through the market passage
+Депо закрыто на переучёт! Переучитываем тебя!	The depot is closed for inventory! You're on the list!
+Пробейся через охрану	Fight through the guards
+Вторая смена	Second shift
+Билет. Предъяви билет. У всех должен быть билет! Иначе кто мы? Просто люди в темноте?	Ticket. Show your ticket. Everyone must have a ticket! Otherwise who are we? Just people in the dark?
+Просто люди. Нормально же.	Just people. That's fine.
+Осторожно. Двери закрываются.	Caution. The doors are closing.
+Замани Кондуктора на рельсы и дёрни рубильник	Lure the Conductor onto the rails and pull a switch
+Билет!	Ticket!
+Проезд платный! Бой тоже!	The ride costs! So does the fight!
+Осторожно, двери!	Mind the doors!
+Следующая станция: никакая!	Next station: none!
+Дёрнуть рубильник	Pull the switch
+Рельсы под напряжением!	The rails are live!
+А-а-а! Штраф!	Aaagh! Fine!
+Кондуктора тряхнуло! Стреляй!	The Conductor got shocked! Shoot!
+Уйди с рельсов!	Get off the rails!
+Всё. Приехали. Я двадцать лет искал, кому передать смену. Никто не брал. Тогда я начал брать сам.	That's it. End of the line. For twenty years I looked for someone to take my shift. Nobody took it. So I started taking things myself.
+Вы сказки по радио читали.	You read fairy tales on the radio.
+Помните?..	You remember?..
+Тина помнит. Говорит, концы плохие. Перепишите.	Tina does. She says the endings are bad. Rewrite them.
+Один билет есть. Детский. Возьмите. Он настоящий.	I have one ticket. A child's one. Take it. It's real.
+Он пришёл сюда. Сел. Попросил суп. Заплатил.	He came here. Sat down. Asked for soup. Paid.
+И что вы?	And you?
+Налила. Теперь по вечерам он читает детям. Конец хороший, я проверяю.	I poured it. Now he reads to the kids in the evenings. Happy endings, I check.
+Депо свободно! Дед Рельс плачет и смазывает поезд!	The depot is free! Grandpa Rail is crying and oiling the train!
+Мотовоз готов. Сорок лет готов. Пути чистые, депо наше. А повести некому: у меня глаза уже не для тоннелей.	The engine is ready. Ready for forty years. The track is clear, the depot is ours. But there's no one to drive: my eyes aren't for tunnels anymore.
+Я машины вожу. Быстро.	I drive cars. Fast.
+Поезд быстро не надо. Поезд надо вовремя. На красный тормози. Развилка: смотри на стрелку. Зверь на путях: гудок. И людей вези, а не дрова.	A train doesn't need fast. It needs on time. Brake on red. At a fork, watch the arrow. An animal on the track: horn. And carry people, not firewood.
+Куда едем?	Where are we going?
+Кругом. Они сорок лет ждут, чтобы просто поехать.	Around. They've waited forty years just to go for a ride.
+Мягко. Ни одна чашка не звякнула. Мальчик мой, ты машинист.	Smooth. Not one cup rattled. My boy, you're a train driver.
+Чашки, конечно, жалко. Но доехали! Доехали, слышите?!	Pity about the cups. But we made it! You hear, we made it!
+Я услышала его ещё за поворотом. Это он. Поезд, которого ждала мама.	I heard it from around the bend. That's the one. The train Mom was waiting for.
+Стол накрыт. Все на платформу! Макс, тебе комбинезон. Не спорь, мы по росту шили.	The table is set. Everyone to the platform! Max, these overalls are yours. Don't argue, we sewed them to size.
+И каморка в красном вагоне! Там кровать, чайник и радио. Радио ловит чайник!	And a den in the red wagon! A bed, a kettle and a radio. The radio picks up the kettle!
+Спасибо. Наверху столько не дают.	Thank you. You don't get this much up there.
+Наверху столько и нет.	There isn't this much up there.
+Безупречно	Flawless
+Рейс выполнен	Run complete
+Доехали	We made it
+{0}: оценка {1} из 100	{0}: score {1} of 100
+ПУТЬ →	TRACK →
+← ПУТЬ	← TRACK
+СТАНЦИЯ «ДНО»	THE BOTTOM STATION
+Левый стик вперёд: ход, назад: тормоз	Left stick forward: power, back: brake
+W ход, S тормоз, A и D стрелка, E гудок	W power, S brake, A and D switch, E horn
+Держи до 60 км/ч и тормози заранее	Stay under 60 km/h and brake early
+Слишком быстро: пассажиров болтает	Too fast: the passengers are swaying
+зелёный, вперёд	green, go
+красный через {0} м: остановись	red in {0} m: stop
+Проехал на красный!	You ran a red light!
+направо	right
+налево	left
+развилка через {0} м, стрелка: {1}	fork in {0} m, switch: {1}
+Не та стрелка: снесли заграждение	Wrong switch: you smashed the barrier
+путь свободен	track is clear
+зверь на путях, {0} м: гуди!	animal on the track, {0} m: honk!
+Кабан обиделся. Он крепче, чем кажется	The boar is offended. He's tougher than he looks
+станция через {0} м: остановись у таблички	station in {0} m: stop at the sign
+Путь свободен, прибавь ход	Track is clear, speed up
+Пассажиры довольны	Happy passengers
+Пассажиры сошли и пошли пешком	The passengers got off and walked
+Проскочил платформу. Сдаём назад	You overshot the platform. Backing up
+Пассажиры ждут. Прибавь ход	The passengers are waiting. Speed up

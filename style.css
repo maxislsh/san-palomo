@@ -207,3 +207,4 @@ body.arena #hud,body.arena #touch{visibility:hidden}#menu.arena{background:none!
 @media(orientation:landscape){.touch.fit #menu:not(.x):not(.wide) .card{width:min(390px,47vw)!important}.touch.fit #menu{padding:8px calc(12px + var(--sr)) 8px 0;background:none;align-items:center}.touch .skl{grid-template-columns:1fr 1fr;gap:10px 22px}.touch #menu:not(.wide) .card{max-height:calc(100dvh - 16px)}}
 @media(max-height:430px) and (orientation:landscape){#ml.tiles{grid-template-columns:repeat(7,1fr)!important}}
 @media(orientation:portrait){.touch #menu:not(.wide):not(.x){place-items:end center;padding:8px 8px calc(8px + var(--sb))}.touch:not(.fit) #menu:not(.wide) .card{max-height:calc(88dvh - var(--st))}#ml.tiles{grid-template-columns:repeat(3,1fr)!important}}
+#menu.pad3 #ml{grid-template-columns:repeat(5,1fr)}#menu.pad3 #ml button{justify-content:center;font-size:24px}
