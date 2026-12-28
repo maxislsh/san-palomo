@@ -30,17 +30,25 @@ const hit = k => { if (inp.hits[k]) { inp.hits[k] = false; return true; } return
 const GAMEKEYS = new Set(['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab']);
 /* свои клавиши: KB.m переводит нажатую клавишу в ту, которую ждёт игра */
 const KB = { m: {}, c(e) { const k = e.code; return k in this.m ? this.m[k] : k; } };
+/* сколько угодно клавиш разом: держим каждую отдельно, короткий тап не теряется между кадрами,
+   из двух встречных (A и D, W и S) слушаем нажатую последней */
+Object.assign(inp, { ord: {}, nw: {}, up: {}, n: 0, jb: 0 });
+const typing = () => /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || ''), playing = () => G.on && !G.menu && !G.paused;
+const letGo = c => { inp.keys[c] = false; delete inp.up[c]; };
 addEventListener('keydown', e => {
-  if (GAMEKEYS.has(e.code) && !/BUTTON|INPUT/.test(document.activeElement?.tagName || '')) e.preventDefault();
-  const c = KB.c(e); if (!c) return; if (!e.repeat) inp.hits[c] = true;
-  inp.keys[c] = true;
+  const play = playing() && !typing(), a = document.activeElement; if (play && a?.tagName === 'BUTTON') a.blur(); // иначе пробел жмёт старую кнопку
+  // браузерные сочетания не должны перебивать игру: Alt уводит в меню окна, Ctrl с буквой открывает своё
+  if (GAMEKEYS.has(e.code) && (play || !/BUTTON|INPUT/.test(a?.tagName || '')) || play && (/^(Alt|Quote|Slash)/.test(e.code) || e.altKey && e.code !== 'F4' && e.code !== 'Tab' || e.ctrlKey && /^(Key[^RCVWTN]|Space|Digit)/.test(e.code))) e.preventDefault();
+  const c = KB.c(e); if (!c) return; if (!e.repeat) { inp.hits[c] = true; inp.nw[c] = 1; } if (!inp.keys[c]) inp.ord[c] = ++inp.n;
+  inp.keys[c] = true; delete inp.up[c];
 });
-addEventListener('keyup', e => { const c = KB.c(e); if (c) inp.keys[c] = false; });
-addEventListener('blur', () => { inp.keys = {}; inp.fire = inp.aim = false; });
+addEventListener('keyup', e => { const c = KB.c(e); if (/^Alt/.test(e.code) && playing()) e.preventDefault(); if (!c) return; if (inp.nw[c] && playing()) inp.up[c] = 1; else letGo(c); });
+addEventListener('blur', () => { inp.keys = {}; inp.nw = {}; inp.up = {}; inp.fire = inp.aim = false; });
 function pollInput() {
-  const k = inp.keys, on = c => k[c] ? 1 : 0;
-  inp.x = clamp((on('KeyD') || on('ArrowRight')) - (on('KeyA') || on('ArrowLeft')) + inp.tx + PAD.x, -1, 1);
-  inp.y = clamp((on('KeyW') || on('ArrowUp')) - (on('KeyS') || on('ArrowDown')) + inp.ty + PAD.y, -1, 1);
+  for (const c in inp.up) if (inp.up[c] > 1) letGo(c); else inp.up[c] = 2; inp.nw = {};
+  const k = inp.keys, axis = (p, m) => { const f = q => Math.max(...q.map(c => k[c] ? 1 + (inp.ord[c] || 0) : 0)), a = f(p), b = f(m); return a === b ? 0 : a > b ? 1 : -1; };
+  inp.x = clamp(axis(['KeyD', 'ArrowRight'], ['KeyA', 'ArrowLeft']) + inp.tx + PAD.x, -1, 1);
+  inp.y = clamp(axis(['KeyW', 'ArrowUp'], ['KeyS', 'ArrowDown']) + inp.ty + PAD.y, -1, 1);
   inp.run = !!(k.ShiftLeft || k.ShiftRight) || Math.hypot(inp.tx, inp.ty) > .85 || PAD.run;
   inp.space = !!k.Space || inp.tHand;
 }

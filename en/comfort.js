@@ -53,15 +53,25 @@ const KEYS = {
   phys(c) { return OPT.keys?.[c] || c; },
   lab(c) { return this.nm(this.phys(c)); },
   nm(p) { return { Space: 'Space', ShiftLeft: 'Shift', ShiftRight: 'Right Shift', ControlLeft: 'Ctrl', ControlRight: 'Right Ctrl', AltLeft: 'Alt', AltRight: 'Right Alt', CapsLock: 'Caps Lock', Backquote: '`', Minus: '-', Equal: '=', BracketLeft: '[', BracketRight: ']', Semicolon: ';', Quote: "'", Backslash: '\\', Comma: ',', Period: '.', Slash: '/', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→' }[p] || p.replace(/^(Key|Digit)/, '').replace(/^Numpad/, 'Num '); },
-  build() { const K = OPT.keys || {}, m = {}; for (const c in K) m[K[c]] = c; for (const c in K) if (!(c in m)) m[c] = null; KB.m = m; inp.keys = {}; },
+  build() { const K = OPT.keys || {}, m = {}; for (const c in K) m[K[c]] = c; for (const c in K) if (!(c in m)) m[c] = null; KB.m = m; inp.keys = {}; inp.up = {}; inp.nw = {}; },
   set(c, p) { const K = Object.assign({}, OPT.keys), old = this.phys(c), other = this.L.map(q => q[0]).find(q => q !== c && this.phys(q) === p); K[c] = p; if (other) K[other] = old; for (const k in K) if (K[k] === k) delete K[k]; OPT.keys = K; store.set('opt', OPT); this.build(); },
   // буквы в подсказках: «жми E» показываем той клавишей, что выбрал игрок
   txt(t) { if (typeof t !== 'string' || TOUCH || !OPT.keys || !Object.keys(OPT.keys).length) return t; return t.replace(/(^|[\s(«])([B-HJ-Z])(?=[\s,.:;)»!?]|$)/g, (s, a, b) => 'Key' + b in OPT.keys ? a + this.lab('Key' + b) : s); },
+  // живая проверка: показывает всё, что клавиатура отдаёт прямо сейчас
+  test(back) {
+    const H = new Set(), o = document.createElement('div'), n = document.createElement('p'); o.className = 'ktest'; let best = 0;
+    const draw_ = () => { o.replaceChildren(...[...H].map(c => { const s = document.createElement('span'); s.textContent = this.nm(c); return s; })); if (!H.size) o.textContent = 'Hold several keys at once'; n.textContent = `Most at once: ${best}`; };
+    const dn = e => { if (!n.isConnected || $('menu').hidden) return off(); if (e.code === 'Escape') return off(); e.preventDefault(); e.stopImmediatePropagation(); H.add(e.code); best = Math.max(best, H.size); draw_(); }, up = e => { e.preventDefault(); H.delete(e.code); draw_(); }, bl = () => { H.clear(); draw_(); };
+    const off = () => { removeEventListener('keydown', dn, true); removeEventListener('keyup', up, true); removeEventListener('blur', bl); };
+    addEventListener('keydown', dn, true); addEventListener('keyup', up, true); addEventListener('blur', bl);
+    const p = document.createElement('p'); p.textContent = 'If a key does not show up here while you hold others, your keyboard itself is not sending it. Move that action to another key.';
+    openMenu('Key check', 'Press the way you do in the game.', [o, n, p, ['Back', '', () => { off(); this.menu(back); }]]); draw_();
+  },
   menu(back) {
     let w = null; const off = () => { removeEventListener('keydown', cap, true); w = null; }, rows = () => this.L.map(([c, n]) => { const b = document.createElement('button'), s = document.createElement('span'); b.textContent = n; s.textContent = this.lab(c); b.append(s); b.onclick = () => { off(); draw_(); const i = this.L.findIndex(q => q[0] === c), B = $('ml').querySelector('.keys').children[i]; B.classList.add('on'); B.lastChild.textContent = 'press a key…'; w = c; addEventListener('keydown', cap, true); }; return b; });
     const cap = e => { if (!w || $('menu').hidden) return off(); e.preventDefault(); e.stopImmediatePropagation(); const c = w; off(); if (e.code !== 'Escape' && !/^(Tab|Enter|F\d+|Meta.*|Digit\d)$/.test(e.code)) { this.set(c, e.code); snd.ctx && snd.ui(); } else if (e.code !== 'Escape') { $('mp').hidden = false; $('mp').textContent = 'The game or the browser uses that key. Pick another one.'; } draw_(); };
     const draw_ = () => { $('ml').querySelector('.keys').replaceChildren(...rows()); }, d = document.createElement('div'); d.className = 'keys';
-    openMenu('Keys', 'Click a row, then press the new key. If it is taken, the two actions swap.', [d, ['Put it back', '', () => { off(); OPT.keys = null; store.set('opt', OPT); this.build(); draw_(); }], ['Back', '', () => { off(); back(); }]]); draw_();
+    openMenu('Keys', 'Click a row, then press the new key. If it is taken, the two actions swap.', [d, ['Key check', 'how many presses register at once', () => { off(); this.test(back); }], ['Put it back', '', () => { off(); OPT.keys = null; store.set('opt', OPT); this.build(); draw_(); }], ['Back', '', () => { off(); back(); }]]); draw_();
   }
 };
 KEYS.build();

@@ -8982,3 +8982,9 @@ W ход, S тормоз, A и D стрелка, E гудок	W power, S brake, 
 Проскочил платформу. Сдаём назад	You overshot the platform. Backing up
 Пассажиры ждут. Прибавь ход	The passengers are waiting. Speed up
 Лёд трещит! Скорее назад за руль	The ice is cracking! Back behind the wheel
+Зажми несколько клавиш разом	Hold several keys at once
+Больше всего сразу: {0}	Most at once: {0}
+Если клавиша здесь не появляется, пока держишь другие, её не пропускает сама клавиатура. Поменяй это действие на другую клавишу.	If a key does not show up here while you hold others, your keyboard itself is not sending it. Move that action to another key.
+Проверка клавиш	Key check
+Нажимай так же, как в игре.	Press the way you do in the game.
+сколько нажатий видно разом	how many presses register at once
