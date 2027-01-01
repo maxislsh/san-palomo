@@ -8988,3 +8988,368 @@ W ход, S тормоз, A и D стрелка, E гудок	W power, S brake, 
 Проверка клавиш	Key check
 Нажимай так же, как в игре.	Press the way you do in the game.
 сколько нажатий видно разом	how many presses register at once
+Золотой час	Golden hour
+Лунный	Moonlit
+Выцветший	Faded
+Комикс	Comic
+Кислота	Acid
+Руки вверх	Hands up
+Рассказ о рыбе	Fish story
+Присел	Crouch
+широкий	wide
+портрет	portrait
+дальний	telephoto
+ровно	level
+влево	left
+вправо	right
+круто	steep
+как сейчас	as is
+рассвет	dawn
+полдень	noon
+закат	sunset
+без рамки	no frame
+кино	cinema
+полароид	polaroid
+квадрат	square
+журнал	magazine
+Лесная модель	Forest model
+Олень ближе тридцати пяти метров. Иди шагом.	A deer within thirty-five meters. Walk, don't run.
+Зубастый портрет	Toothy portrait
+Волк ближе двадцати пяти метров. Лучше живым. Тебе.	A wolf within twenty-five meters. Preferably alive. You, that is.
+Улыбнитесь!	Smile!
+Крокодил в топях, ближе двадцати метров.	A swamp crocodile within twenty meters.
+Машина-птица	Bird car
+Своя машина в полёте: включи камеру прямо в прыжке.	Your own car in flight: open the camera mid-jump.
+Почётный караул	Guard of honor
+Три полицейские машины с мигалками в одном кадре.	Three police cars with flashing lights in one shot.
+Винтокрылый	Rotor bird
+Полицейский или чужой вертолёт в воздухе.	A police or hostile helicopter in the air.
+Горячий кадр	Hot shot
+Взрыв, пока он ещё не погас.	An explosion before it fades.
+Гарантия не покрывает	Not covered by warranty
+Сгоревшая машина.	A burnt-out car.
+Город под ногами	City underfoot
+Ночной город с высоты больше шестидесяти метров.	The night city from above sixty meters.
+Мокрый асфальт	Wet asphalt
+Улица во время дождя.	A street in the rain.
+Где все?	Where is everybody?
+Туман.	Fog.
+По расписанию	On schedule
+Поезд надземки.	An elevated train.
+Час пик	Rush hour
+Шесть прохожих в одном кадре.	Six passersby in one shot.
+Танцуют все	Everybody dance
+Танцующий человек, но не ты.	Someone dancing, but not you.
+Не для семейного альбома	Not for the family album
+Вооружённый враг, который целится в тебя.	An armed enemy aiming at you.
+Ты и прохожий рядом, ближе трёх метров друг от друга.	You and a passerby within three meters of each other.
+Закатный берег	Sunset shore
+Пляж вечером, от шести до восьми.	The beach in the evening, from six to eight.
+Полный вперёд	Full ahead
+Лодка или катер на воде.	A boat on the water.
+После полуночи	After midnight
+Сходка «Полуночников»: три машины в кадре.	A Night Owls meet: three cars in the shot.
+Свой свет	Your own light
+Твоя машина с неоном, ночью.	Your car with neon, at night.
+Автосалон	Showroom
+Три «Фурии» или «Кометы» в одном кадре.	Three Furias or Komets in one shot.
+Объектив: 	Lens: 
+Горизонт: 	Horizon: 
+Свет: 	Light: 
+Рамка: 	Frame: 
+Фотоохота	Photo hunt
+Альбом	Album
+Назад к камере	Back to camera
+снято	done
+Журнал «Паломо в кадре» покупает снимки. Сдано: {0} из {1}.	“Palomo in Focus” magazine buys photos. Delivered: {0} of {1}.
+Последние снимки: {0}. Хранится до 24, старые уходят первыми.	Latest photos: {0}. Up to 24 are kept, the oldest go first.
+Пусто. Сними что-нибудь, и снимок появится здесь.	Empty. Take a photo and it will show up here.
+{0}, день {1}	{0}, day {1}
+ПАЛОМО	PALOMO
+В КАДРЕ	IN FOCUS
+Большое интервью о погонях и парковке	The big interview on chases and parking
+Журнал купит этот кадр: «{0}», ${1}	The magazine will buy this shot: “{0}”, ${1}
+Журнал купил: {0}. +${1} ({2} из {3})	The magazine bought: {0}. +${1} ({2} of {3})
+Просто кадр	Just a shot
+Вся фотоохота сдана! Премия $10 000 и жилет фотографа в шкафу	Photo hunt complete! A $10,000 bonus and a photographer's vest in your wardrobe
+Снять задания журнала: фотоохота	Shoot the magazine's photo hunt
+Жилет фотографа	Photographer's vest
+Внештатный фотограф	Freelance photographer
+Продать журналу 8 снимков	Sell 8 photos to the magazine
+Золотой объектив	Golden lens
+Сдать всю фотоохоту	Complete the whole photo hunt
+Рая Сирена	Raya Siren
+Пилот	Pilot
+Костюм каскадёра	Stunt suit
+Бензовоз	Fuel tanker
+Золото на колёсах	Gold on wheels
+Бронированный фургон с тремя машинами охраны рвётся к аэродрому.	An armored van with three escort cars is racing for the airfield.
+Слышишь рацию? Фургон с золотом музея угнали. Патрули отстали ещё на мосту.	Hear the radio? A van with the museum's gold got hijacked. The patrols fell behind back at the bridge.
+А меня, значит, ещё не ждут.	And nobody is expecting me yet, I take it.
+У них три машины охраны и самолёт на аэродроме. Не дай доехать. Стреляй по задним дверям, там замок слабый.	They have three escort cars and a plane at the airfield. Don't let them get there. Shoot the rear doors, the lock is weak.
+Не сбавлять	Don't slow down
+В автобусе бомба: поедешь медленнее сорока, и она сработает.	There's a bomb on the bus: drop below forty and it goes off.
+Автобус. Двенадцать пассажиров и бомба под полом. Водитель выпрыгнул. Кто-то должен держать газ.	A bus. Twelve passengers and a bomb under the floor. The driver jumped out. Somebody has to keep the gas down.
+Почему когда говорят «кто-то», все смотрят на меня?	Why does everyone look at me when they say “somebody”?
+Не ниже сорока километров в час. Паяльник уже едет к тебе с кусачками. Поворачивай мягко: там бабушка с тортом.	No slower than forty. Solder is already on the way to you with wire cutters. Turn gently: there's a grandma with a cake in there.
+Небесный груз	Cargo from the sky
+Вертолёт уносит контейнер и сбрасывает на дорогу горящие бочки.	A helicopter is carrying off a container and dropping burning barrels on the road.
+Они украли контейнер с лекарствами. Вертолётом. Просто зацепили и понесли.	They stole a container of medicine. With a helicopter. Just hooked it and flew.
+У меня нет вертолёта.	I don't have a helicopter.
+У тебя есть дорога, она идёт прямо под ними. Держись рядом и стреляй. И смотри на красные круги: туда падают бочки.	You have a road, and it runs right under them. Stay close and shoot. And watch the red circles: that's where the barrels land.
+Бензовоз без тормозов	Tanker without brakes
+Догнать, перепрыгнуть в кабину и увести двадцать тонн бензина от города к морю.	Catch up, jump into the cab and steer twenty tons of fuel away from the city to the sea.
+Бензовоз катится с холмов. Тормозов нет, водителя тоже. Внизу город.	A tanker is rolling down from the hills. No brakes, no driver either. The city is below.
+Скажи, что есть план.	Tell me there's a plan.
+Поравняйся и прыгай на подножку. Потом вези его к морю, на пирс. Тормозить не выйдет, так что просто... не врезайся.	Pull alongside and jump onto the step. Then take it to the sea, to the pier. Braking won't work, so just... don't hit anything.
+Город падает	The city is falling
+Подрывники взрывают улицу позади тебя. Вывези папку с доказательствами.	Demolition men are blowing up the street behind you. Get the evidence folder out.
+Помнишь людей, которые сносили кварталы? Остались самые обидчивые. Они заминировали всю улицу, лишь бы эта папка не доехала.	Remember the people who were tearing down blocks? The touchiest ones are left. They mined the whole street just so this folder wouldn't make it.
+А папка почему-то уже у меня в руках.	And for some reason the folder is already in my hands.
+Потому что ты быстро ездишь. Не останавливайся. Взрывы пойдут следом, а впереди будет... всякое.	Because you drive fast. Don't stop. The blasts will follow you, and up ahead there will be... all sorts of things.
+Рейс без расписания	Unscheduled flight
+Грузовой самолёт взлетает прямо с шоссе. Влететь в него по рампе, пока он на земле.	A cargo plane is taking off right from the highway. Fly into it up the ramp while it's still on the ground.
+Последний. Тот, кто продавал им золото, лекарства и взрывчатку. Улетает. Прямо сейчас, с шоссе в пустыне.	The last one. The man who sold them gold, medicine and explosives. He's flying out. Right now, from a desert highway.
+Рампа открыта?	Is the ramp open?
+Макс, нет.	Max, no.
+Рампа открыта, Рая?	Is the ramp open, Raya?
+...Открыта. Они сбрасывают лишний груз, чтобы взлететь. Шлем хоть надень.	...It's open. They're dumping cargo to get airborne. At least put a helmet on.
+Фургон Раи Сирены	Raya Siren's van
+Двадцать лет она отвечала в полиции на звонки. Теперь звонит сама, когда полиция не успевает.	She answered police calls for twenty years. Now she makes the calls when the police can't keep up.
+{0}, {1} с	{0}, {1} s
+сначала предыдущая	finish the previous one first
+Машина: та, на которой ты приехал, если она быстрая. Иначе Рая даст свой перехватчик.	Car: the one you came in, if it's fast. Otherwise Raya lends you her interceptor.
+Поехали	Let's go
+ Твой рекорд: {0}.	 Your record: {0}.
+Золото: до {0} секунд. Серебро: до {1}.{2}	Gold: under {0} seconds. Silver: under {1}.{2}
+Большая погоня	Big chase
+{0}: {1} с · +${2}	{0}: {1} s · +${2}
+Костюм каскадёра ждёт в шкафу	The stunt suit is waiting in your wardrobe
+Рая: «Есть ещё одно дело. {0}. Заезжай»	Raya: “There's one more job. {0}. Drop by”
+Останови фургон, пока он не доехал до аэродрома	Stop the van before it reaches the airfield
+Стреляй и тарань: охрана целится в тебя, фургон только убегает	Shoot and ram: the escort aims at you, the van just runs
+Левая кнопка мыши стреляет на ходу. Тарань охрану в бок	Left mouse button shoots on the move. Ram the escort's sides
+{0} с · {1} м	{0} s · {1} m
+Фургон доехал до самолёта	The van reached the plane
+Фургон оторвался	The van got away
+Задние двери распахнулись, слитки летят на дорогу!	The rear doors burst open, gold bars are flying onto the road!
+Ещё немного, он еле держится!	A bit more, it's barely holding!
+Фургон встал! Забирай золото, пока не прилетел их вертолёт	The van stopped! Grab the gold before their helicopter arrives
+Подъезжай к задним дверям фургона	Drive up to the van's rear doors
+Золото в багажнике. Слышишь винты?	The gold is in the trunk. Hear the rotors?
+Увези золото к Рае	Take the gold to Raya
+Ой, мой торт!	Oh, my cake!
+Молодой человек, не дрова везёте!	Young man, you're not hauling firewood!
+А следующая остановка будет?	Will there be a next stop?
+Я выхожу! А, нет. Не выхожу.	I'm getting off! Oh, no. I'm not.
+Мама, это как в кино!	Mom, it's like in the movies!
+Сынок, помедленнее! Ах да...	Slow down, sonny! Oh, right...
+Держись рядом с пикапом Паяльника	Stay next to Solder's pickup
+Держи скорость выше 40	Keep your speed above 40
+Стрелка спидометра ниже 40, и бомба начнёт отсчёт	If the needle drops below 40, the bomb starts counting
+Дорога закончилась, а бомба нет	The road ran out, the bomb didn't
+Вернись на маршрут: там дорогу для тебя расчистили	Get back on the route: the road was cleared for you there
+Скорость упала, бомба сработала	Speed dropped, the bomb went off
+БЫСТРЕЕ! Бомба	FASTER! Bomb
+Бомба спокойна	The bomb is calm
+Пассажир: «{0}»	Passenger: “{0}”
+Паяльник: «Вижу тебя! Держись ровно рядом, я передам кусачки»	Solder: “I see you! Hold steady right beside me, I'll pass the cutters”
+{0} с · кусачки {1}%	{0} s · cutters {1}%
+Паяльник: «Красный провод? Синий? А, он тут один. Готово! Выкидывай её!»	Solder: “Red wire? Blue? Oh, there's only one. Done! Throw it out!”
+Остановись: пассажиры хотят обнять землю	Stop: the passengers want to hug the ground
+Торт цел! Кусочек водителю!	The cake survived! A slice for the driver!
+Сбей вертолёт с контейнером	Shoot down the helicopter with the container
+Держись под ним и стреляй. Красные круги объезжай	Stay under it and shoot. Drive around the red circles
+Держись под вертолётом и стреляй левой кнопкой мыши. Красные круги объезжай	Stay under the helicopter and shoot with the left mouse button. Drive around the red circles
+Вертолёт ушёл в море	The helicopter made it out to sea
+Вертолёт оторвался	The helicopter got away
+Трос лопнул! Контейнер падает	The cable snapped! The container is falling
+Подъезжай к контейнеру	Drive up to the container
+Догони бензовоз и держись борт о борт	Catch the tanker and stay side by side
+Держись рядом!	Stay close!
+Поравняйся с кабиной	Draw level with the cab
+Бензовоз докатился до города	The tanker rolled into the city
+Ты в кабине! Педаль тормоза отвалилась. Только руль	You're in the cab! The brake pedal fell off. Steering only
+К морю!	To the sea!
+Уведи бензовоз к морю	Steer the tanker to the sea
+Цистерна держится	The tank is holding
+{0} с · {1} км/ч	{0} s · {1} km/h
+Не туда! Держись меток	Wrong way! Follow the markers
+Бензовоз ушёл в сторону города	The tanker went toward the city
+Прыгай! Дальше он сам	Jump! It'll manage from here
+Гони! Улица взрывается следом	Floor it! The street is blowing up behind you
+Падает щит! Объезд по зелёной метке	A billboard is falling! Detour by the green marker
+СКИДКИ РУХНУЛИ	DISCOUNTS CRASHED
+Газовая труба!	Gas pipe!
+Трубы катятся справа!	Pipes rolling from the right!
+Трамплин! Не тормози!	Ramp! Don't brake!
+Падает башня! Объезд по зелёной метке	A tower is falling! Detour by the green marker
+Ящики с крана!	Crates from the crane!
+Последний заряд!	Last charge!
+Взрывы догнали	The blasts caught up
+Взрывы позади	Blasts behind you
+{0} с · {1}%	{0} s · {1}%
+Рая: «Папка цела? Ты цел? В таком порядке и запишу»	Raya: “Folder intact? You intact? I'll write it down in that order”
+Влети в самолёт по рампе	Fly into the plane up the ramp
+Рампа пока закрыта. Догоняй и уворачивайся: они сбрасывают груз	The ramp is still closed. Catch up and dodge: they're dumping cargo
+Самолёт взлетел без тебя	The plane took off without you
+Рампа открывается! Держись ровно за хвостом и жми газ	The ramp is opening! Stay right behind the tail and hit the gas
+До взлёта	Until takeoff
+Самолёт слишком далеко	The plane is too far
+Ты въехал в мой самолёт. На машине. Во время взлёта.	You drove into my plane. In a car. During takeoff.
+А ты взлетал с шоссе. Мы оба сегодня нарушили правила движения.	And you were taking off from a highway. We both broke traffic rules today.
+Ладно. Я сажусь. Во всех смыслах.	Fine. I'm going down. In every sense.
+(по рации) Макс? Я всё слышала. Двадцать лет на линии, и впервые не знаю, как это записать.	(on the radio) Max? I heard everything. Twenty years on the line, and for the first time I don't know how to write this up.
+Фургон Раи: большие погони	Raya's van: big chases
+Большие погони	Big chases
+Дублёр не нужен	No stunt double needed
+Закончить все шесть погонь Раи	Finish all six of Raya's chases
+Чистое золото	Pure gold
+Золото во всех шести погонях	Gold in all six chases
+Винты вниз	Rotors down
+Сбить три вертолёта в погонях	Shoot down three helicopters in chases
+РАЯ СЛУШАЕТ	RAYA IS LISTENING
+Закрыть большие погони Раи	Complete Raya's big chases
+Знакомый номер	Familiar plate
+Свой на пустыре	One of the lot
+Гроза светофоров	Terror of traffic lights
+Король перекрёстков	King of crossroads
+Хозяин ночи	Master of the night
+До порта и обратно	To the port and back
+Широкие улицы, много машин	Wide streets, lots of traffic
+Неоновая петля	Neon loop
+Даунтаун, повороты на каждом квартале	Downtown, a turn on every block
+Вдоль моря	Along the sea
+Длинная прямая: держи газ и нервы	A long straight: keep the gas down and your nerves steady
+Чёрный серпантин	Black serpentine
+Холмы без фонарей, обрывы без перил	Hills without streetlights, cliffs without rails
+Мята	Mint
+Эта малышка весит как холодильник, а едет как сплетня.	This baby weighs like a fridge and travels like gossip.
+Ставишь свою против моей?	Putting yours up against mine?
+Забирай. Только мой кубик на зеркале не трогай, он удачный. Был.	Take it. Just don't touch my dice on the mirror, they're lucky. Were.
+Мятная свежесть! Чувствуешь холодок в кармане?	Minty fresh! Feel the chill in your pocket?
+Шуба	Fur Coat
+Мальчик, эта машина старше твоих прав.	Kid, this car is older than your license.
+Я не обгоняю. Я раздвигаю.	I don't overtake. I part the traffic.
+Сорок лет никто... Ладно. Бархат в салоне не кури.	Forty years nobody... Fine. Don't smoke in the velvet.
+Не плачь. Твою машину я сдам на диван.	Don't cry. I'll trade your car for a couch.
+Комар	Mosquito
+З-з-здравствуй! Слышишь звук? Это я уже финишировал.	H-h-hello! Hear that sound? That's me already finishing.
+Два колеса против четырёх. Честно? Нет. Весело? Да!	Two wheels against four. Fair? No. Fun? Yes!
+Прихлопнули... Бери мотоцикл. Шлем оставь, там наклейки.	Swatted... Take the bike. Leave the helmet, it has my stickers.
+Укусил и улетел!	Bit you and flew off!
+Соль и Перец	Salt and Pepper
+Мы едем вдвоём.	We ride together.
+Она держит тебя, я держу финиш. Обгонишь одну, проиграешь другой.	She holds you, I hold the finish. Pass one and you lose to the other.
+Белая твоя. Чёрную не отдам. Ну, мы так договорились: я решаю.	The white one's yours. The black one stays. That's what we agreed: I decide.
+Пересолили мы тебе вечер?	Did we oversalt your evening?
+Бивень	Tusk
+Три тонны. Четыреста лошадей. Тормозов нет, я их продал.	Three tons. Four hundred horses. No brakes, I sold them.
+На серпантине перил нет. Тебе это важно. Мне нет.	There are no rails on the serpentine. That matters to you. Not to me.
+Ха! Вот это езда! Забирай, только корми её вовремя.	Ha! Now that's driving! Take it, just feed it on time.
+Что-то хрустнуло. Это был ты?	Something crunched. Was that you?
+Полночь	Midnight
+Говорят, ты собираешь машины. У меня одна. И я на ней ни разу не видела чужих фонарей.	They say you collect cars. I have one. And I've never seen anyone's taillights from it.
+Длинная трасса, весь город. Поехали, пока не рассвело.	A long route, the whole city. Let's go before dawn.
+Так вот как выглядит чужой свет впереди. Красиво. Она твоя, хозяин ночи.	So that's what someone else's lights look like ahead. Beautiful. It's yours, master of the night.
+Ещё рано. Приходи, когда стемнеет сильнее.	Too early. Come back when it gets darker.
+Весь город	The whole city
+Холмы, даунтаун и берег за один заезд	Hills, downtown and the shore in one run
+Куртка полуночника	Night Owl jacket
+Искра-Плюс	Spark Plus
+Тапок	Slipper
+Кефир	Kefir
+Болт	Bolt
+Шёпот	Whisper
+Пуговица	Button
+Барбос	Barbos
+Пирс	Pier
+Оружейная Бруно	Bruno's Gun Shop
+«Жирный Пеликан»	The Fat Pelican
+Северные ворота	North Gate
+Клуб гонщиков	Racers' Club
+Полуночники теперь зовут тебя иначе: «{0}»	The Night Owls call you something else now: “{0}”
+{0} из «Полуночников» мигает фарами. Поравняйся и посигналь	{0} of the Night Owls is flashing their lights. Pull alongside and honk
+Вызов на дороге	Road challenge
+Пустырь «Полуночников»	The Night Owls' lot
+Днём тут только следы шин и чайки. Гонщики съезжаются после половины девятого вечера.	By day there are only tire marks and seagulls. Racers gather after half past eight in the evening.
+Подождать до вечера	Wait until evening
+Полуночники	Night Owls
+, до звания «{0}» ещё {1}	, {1} more to “{0}”
+{0}. Уважение: {1}{2}.	{0}. Respect: {1}{2}.
+Заезд на машину: {0}	Race for the car: {0}
+нужно уважение {0}	needs {0} respect
+Спринт: {0}	Sprint: {0}
+Забрать выигранную машину	Collect the car you won
+Хозяева ночи	Masters of the night
+Своей машины рядом нет: для спринта дадут клубную «Фурию», для заезда на машину нужна своя.	Your car isn't nearby: for a sprint you'll get the club's Furia, a race for the car needs your own.
+{0}. Едут четверо, правил нет, полиция не в курсе. Пока.	{0}. Four racers, no rules, the police don't know. Yet.
+Ставка ${0}	Bet ${0}
+победа: +${0}	win: +${0}
+Не хватает денег на такую ставку.	Not enough money for that bet.
+, своя	, yours
+Машина: «{0}»{1}.	Car: “{0}”{1}.
+Машина: клубная «Фурия».	Car: the club's Furia.
+Победи каждого, и его машина станет твоей.	Beat each of them and their car becomes yours.
+ и ещё одна	 and one more
+Побеждён.	Beaten.
+Ждёт тебя сегодня.	Waiting for you today.
+Станет говорить, когда уважение дойдёт до {0}.	Will talk when your respect reaches {0}.
+ Держит твоих машин: {0}.	 Holds your cars: {0}.
+{0}. {1}. Победитель забирает машину проигравшего.	{0}. {1}. The winner takes the loser's car.
+Поставить: «{0}»	Put up: “{0}”
+Поставить свою машину	Put up your own car
+проиграешь, и она уедет	lose and it drives away
+приезжай на своей	come in your own car
+Поставить деньги	Put up money
+Не хватает денег на ставку.	Not enough money for the bet.
+Проигранную машину можно отыграть: выиграй следующий заезд у того же гонщика.	A lost car can be won back: win the next race against the same racer.
+Выигранные машины	Cars you won
+В гараже нет места. Продай там что-нибудь или продай выигранное здесь.	The garage is full. Sell something there or sell your winnings here.
+Марко пригонит их в гараж.	Marco will drive them to the garage.
+В гараж: «{0}»	To the garage: “{0}”
+Продать «{0}»	Sell “{0}”
+, и проигранное вернулось	, and what you lost is back
+В гараже нет места: машина ждёт на пустыре	The garage is full: the car is waiting at the lot
+Она уже в гараже	It's already in the garage
+«{0}» теперь твоя{1}. {2}	“{0}” is yours now{1}. {2}
+{0} забирает твою машину «{1}». Отыграй её в следующем заезде	{0} takes your “{1}”. Win it back in the next race
+{0} забирает ставку	{0} takes the bet
+Ты съехал с трассы. Возвращайся к меткам	You left the route. Get back to the markers
+Облава! Полиция узнала про заезд. Гонка продолжается	Raid! The police found out about the race. The race goes on
+Пока-пока!	Bye-bye!
+Не зевай!	Look alive!
+Это мой ряд!	That's my lane!
+Эй! Куда?	Hey! Where to?
+Ну держись теперь!	Now hold on!
+Красиво прошёл!	Nice pass!
+Ночь твоя!	The night is yours!
+, рекорд	, record
+{0} с{1}{2}	{0} s{1}{2}
+{0} хочет заезд на машину. Приезжай на пустырь ночью	{0} wants to race for the car. Come to the lot at night
+Красиво говоришь. Едешь так же?	Nice talk. Do you drive like that too?
+Ключи приготовь.	Get your keys ready.
+Поехали.	Let's go.
+Перец	Pepper
+Машина твоя!	The car is yours!
+Ты проиграл	You lost
+Весь клуб сигналит тебе. +$25 000	The whole club is honking for you. +$25,000
+Куртка полуночника ждёт в шкафу	The Night Owl jacket is waiting in your wardrobe
+Кто первый: {0}	Who's first: {0}
+{0}: «Кто первый до места „{1}“? Дорога любая!»	{0}: “Who's first to “{1}”? Any road!”
+{0} м · {1}: {2} м	{0} m · {1}: {2} m
+Ты первый!	You're first!
+Ладно, запомню номер!	Fine, I'll remember that plate!
+Приезжай на пустырь, там таких любят!	Come to the lot, they love people like you there!
+Ещё раз? Нет? Ну и правильно.	Again? No? Good call.
+{0} уже на месте	{0} is already there
+{0}: «Бензин закончился? Или смелость?»	{0}: “Out of gas? Or out of nerve?”
+Полуночники: ночные гонки	Night Owls: night races
+Ночная смена	Night shift
+Выиграть 10 заездов «Полуночников»	Win 10 Night Owls races
+Ключи на стол	Keys on the table
+Выиграть первую машину в заезде на машину	Win your first car in a race for the car
+Победить всех шестерых хозяев ночи	Beat all six masters of the night
+ПОЛУНОЧНИКИ	NIGHT OWLS
+Принять вызов: {0}	Accept the challenge: {0}
+Стать хозяином ночи у «Полуночников»	Become master of the night with the Night Owls
