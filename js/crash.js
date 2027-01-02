@@ -57,11 +57,12 @@ const DNT = {
   },
   eject(c, f) { // через лобовое стекло
     const v = c.pv || [c.vx, c.vz], S = Math.sin(c.h), C = Math.cos(c.h), at = () => { for (const q of [c.s.L / 2 + .9, c.s.L / 2 + .3]) { const x = c.x + S * q, z = c.z + C * q; if (PK_.free(x, c.y + .3, z)) return [x, c.y + .9, z]; } return [c.x, c.y + c.s.roof + .1, c.z]; };
-    if (c === player.car) { if (f < 26 - 3 * (DIF.k > 1) || M.cur && !M.cur.side || c.s.police && f < 30 || player.safe > 0 || G.cut || chance(.35)) return; this.shatter(c, 'f'); const p = at(); player.exitCar(true); player.x = p[0]; player.y = p[1]; player.z = p[2]; player.vx = v[0] * .5; player.vz = v[1] * .5; player.vy = 4; player.mode = 'down'; player.dnT = 1.7; player.hurt((f - 16) * 1.7, null, true); toastOnce('eject', 'Через лобовое! На такой скорости в стену лучше не надо'); ACH.ev('eject'); return; }
+    if (c === player.car) { if (f < 26 - 3 * (DIF.k > 1) || M.cur && (!M.cur.side || M.cur.nocam) || c.s.police && f < 30 || player.safe > 0 || G.cut || chance(.35)) return; this.shatter(c, 'f'); const p = at(); player.exitCar(true); player.x = p[0]; player.y = p[1]; player.z = p[2]; player.vx = v[0] * .5; player.vz = v[1] * .5; player.vy = 4; player.mode = 'down'; player.dnT = 1.7; player.hurt((f - 16) * 1.7, null, true); toastOnce('eject', 'Через лобовое! На такой скорости в стену лучше не надо'); ACH.ev('eject'); return; }
     if (c.ai?.k !== 'traffic' || c.s.police || c.s.em || chance(.5)) return; this.shatter(c, 'f'); const p = at(), q = new Ped(pick(CIV), p[0], p[2], { team: 'civ', h: c.h, hp: 60 }); q.y = p[1]; q.vx = v[0] * .5; q.vz = v[1] * .5; q.vy = 4; q.mode = 'down'; q.dn = -1; q.st = 'flee'; q.fl = 8; q.hurt(Math.min(55, (f - 12) * 3), null); q.say(pick(['Мой ремень!..', 'Я же пристегнул… пакет с продуктами', 'Ох…'])); c.ai = null;
   },
   /* ---------- колёса ---------- */
   pop(c, i) {
+    if (c.arQ) return; // на арене колёса держатся
     if (!c.wheels[i] || c.s.bike) return; c.tp = c.tp || [0, 0, 0, 0]; if (c.tp[i]) return; c.tp[i] = 1; const w = c.wheels[i]; w.scale.set(1.18, .9, .9); w.position.y -= .035; this.lean(c); snd.noise(.22, 1700, .8, c, 'highpass'); const p = this.wor(c, w.position.x, .3, w.position.z); FX.smoke(...p, 5, .75, .7); if (!c.dg) c.tph = c.hp; if (c === player.car) toastOnce('tire', 'Колесо пробито: машину тянет вбок, скорость ниже. Чинят в покраске и в гараже');
   },
   lean(c) { const t = c.tp; c.tn = t[0] + t[1] + t[2] + t[3]; c.pl = (t[0] + t[2] - t[1] - t[3]) * .5; c.ln = -(t[0] + t[2] - t[1] - t[3]) * .018; c.lp = (t[0] + t[1] - t[2] - t[3]) * .01; },
